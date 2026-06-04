@@ -1,0 +1,480 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { z } from "zod";
+import type { appointmentBookingDataSchema } from "@/schemas/sections";
+import { theaAppointmentBookingDefaults } from "@/data/thea-appointments-sections";
+import AppointmentServiceIcon from "@/components/sections/appointments/AppointmentServiceIcon";
+
+type Content = z.infer<typeof appointmentBookingDataSchema>;
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** Stable locale/timezone so SSR and client format dates the same way. */
+const APPT_DATE_LOCALE = "en-US";
+const APPT_DATE_TIME_ZONE = "UTC";
+
+function getUtcTodayParts() {
+  const now = new Date();
+  return {
+    year: now.getUTCFullYear(),
+    month: now.getUTCMonth(),
+    date: now.getUTCDate(),
+  };
+}
+
+function getUtcStartOfToday() {
+  const { year, month, date } = getUtcTodayParts();
+  return new Date(Date.UTC(year, month, date));
+}
+
+function CheckIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M7 12.5l3 3 7-7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CalendarCheckIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M9 14.5l2 2 4-4.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function buildCalendarDays(year: number, month: number) {
+  const firstDay = new Date(Date.UTC(year, month, 1)).getUTCDay();
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const cells: Array<{ day: number | null; dateKey: string | null }> = [];
+
+  for (let i = 0; i < firstDay; i += 1) {
+    cells.push({ day: null, dateKey: null });
+  }
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const dateKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    cells.push({ day, dateKey });
+  }
+  return cells;
+}
+
+function formatSummaryDate(dateKey: string) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.toLocaleDateString(APPT_DATE_LOCALE, {
+    timeZone: APPT_DATE_TIME_ZONE,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+function formatMonthLabel(year: number, month: number) {
+  return new Date(Date.UTC(year, month, 1)).toLocaleDateString(APPT_DATE_LOCALE, {
+    timeZone: APPT_DATE_TIME_ZONE,
+    month: "long",
+    year: "numeric",
+  });
+}
+
+export default function AppointmentBookingSection({ content }: { content: Content }) {
+  const breadcrumbSteps =
+    content.breadcrumbSteps && content.breadcrumbSteps.length > 0
+      ? content.breadcrumbSteps
+      : theaAppointmentBookingDefaults.breadcrumbSteps;
+  const title = content.title?.trim() || theaAppointmentBookingDefaults.title;
+  const description =
+    content.description?.trim() || theaAppointmentBookingDefaults.description;
+  const step1Title = content.step1Title?.trim() || theaAppointmentBookingDefaults.step1Title;
+  const step2Title = content.step2Title?.trim() || theaAppointmentBookingDefaults.step2Title;
+  const step3Title = content.step3Title?.trim() || theaAppointmentBookingDefaults.step3Title;
+  const timezoneNote =
+    content.timezoneNote?.trim() || theaAppointmentBookingDefaults.timezoneNote;
+  const availableSlotsLabel =
+    content.availableSlotsLabel?.trim() || theaAppointmentBookingDefaults.availableSlotsLabel;
+  const firstNameLabel =
+    content.firstNameLabel?.trim() || theaAppointmentBookingDefaults.firstNameLabel;
+  const lastNameLabel =
+    content.lastNameLabel?.trim() || theaAppointmentBookingDefaults.lastNameLabel;
+  const emailLabel = content.emailLabel?.trim() || theaAppointmentBookingDefaults.emailLabel;
+  const phoneLabel = content.phoneLabel?.trim() || theaAppointmentBookingDefaults.phoneLabel;
+  const phonePlaceholder =
+    content.phonePlaceholder?.trim() || theaAppointmentBookingDefaults.phonePlaceholder;
+  const reasonLabel = content.reasonLabel?.trim() || theaAppointmentBookingDefaults.reasonLabel;
+  const confirmButtonLabel =
+    content.confirmButtonLabel?.trim() || theaAppointmentBookingDefaults.confirmButtonLabel;
+  const successMessage =
+    content.successMessage?.trim() || theaAppointmentBookingDefaults.successMessage;
+  const errorMessage =
+    content.errorMessage?.trim() || theaAppointmentBookingDefaults.errorMessage;
+  const services =
+    content.services?.length > 0 ? content.services : theaAppointmentBookingDefaults.services;
+  const timeSlots =
+    content.timeSlots?.length > 0 ? content.timeSlots : theaAppointmentBookingDefaults.timeSlots;
+
+  const utcToday = getUtcTodayParts();
+  const [calendarMonth, setCalendarMonth] = useState(utcToday.month);
+  const [calendarYear, setCalendarYear] = useState(utcToday.year);
+  const [selectedServiceId, setSelectedServiceId] = useState(services[0]?.id ?? "");
+  const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
+  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
+  const [feedback, setFeedback] = useState("");
+
+  const calendarDays = useMemo(
+    () => buildCalendarDays(calendarYear, calendarMonth),
+    [calendarYear, calendarMonth],
+  );
+
+  const selectedService = services.find((s) => s.id === selectedServiceId) ?? services[0];
+
+  function shiftMonth(delta: number) {
+    const next = new Date(Date.UTC(calendarYear, calendarMonth + delta, 1));
+    setCalendarMonth(next.getUTCMonth());
+    setCalendarYear(next.getUTCFullYear());
+  }
+
+  function isPastDate(dateKey: string) {
+    const [year, month, day] = dateKey.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date < getUtcStartOfToday();
+  }
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!selectedService || !selectedDateKey || !selectedTime) {
+      setStatus("err");
+      setFeedback("Please select a service, date, and time before confirming.");
+      return;
+    }
+
+    setStatus("loading");
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const firstName = String(fd.get("firstName") ?? "").trim();
+    const lastName = String(fd.get("lastName") ?? "").trim();
+    const email = String(fd.get("email") ?? "").trim();
+    const phone = String(fd.get("phone") ?? "").trim();
+    const reason = String(fd.get("reason") ?? "").trim();
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    const message = [
+      `Service: ${selectedService.title} (${selectedService.duration} • ${selectedService.price})`,
+      `Date: ${formatSummaryDate(selectedDateKey)}`,
+      `Time: ${selectedTime}`,
+      reason ? `Reason: ${reason}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      const res = await fetch("/api/v1/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          phone,
+          company: "Appointment booking",
+          inquiryType: "Appointment",
+          message,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus("err");
+        setFeedback((json?.error?.message as string) || errorMessage);
+        return;
+      }
+      setStatus("ok");
+      setFeedback(successMessage);
+      form.reset();
+    } catch {
+      setStatus("err");
+      setFeedback(errorMessage);
+    }
+  }
+
+  const summaryDate =
+    selectedDateKey && selectedTime
+      ? `${formatSummaryDate(selectedDateKey)} • ${selectedTime}`
+      : "Select date & time";
+
+  return (
+    <section className="adam-appointment">
+      <div className="adam-appointment__shell">
+        <nav className="adam-appointment__breadcrumb" aria-label="Booking progress">
+          {breadcrumbSteps.map((step, index) => (
+            <span key={step} className="adam-appointment__breadcrumb-item">
+              {index > 0 ? (
+                <span className="adam-appointment__breadcrumb-sep" aria-hidden="true">
+                  &gt;
+                </span>
+              ) : null}
+              <span
+                className={
+                  index === breadcrumbSteps.length - 1
+                    ? "adam-appointment__breadcrumb-current"
+                    : undefined
+                }
+              >
+                {step}
+              </span>
+            </span>
+          ))}
+        </nav>
+
+        <header className="adam-appointment__header">
+          <h1 className="adam-appointment__title">{title}</h1>
+          <p className="adam-appointment__description">{description}</p>
+        </header>
+
+        <div className="adam-appointment__steps">
+          <section className="adam-appointment__card" aria-labelledby="adam-appt-step-1">
+            <h2 className="adam-appointment__step-title" id="adam-appt-step-1">
+              <span className="adam-appointment__step-num">1</span>
+              {step1Title}
+            </h2>
+            <div className="adam-appointment__services">
+              {services.map((service) => {
+                const isSelected = service.id === selectedServiceId;
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    className={`adam-appointment__service${isSelected ? " is-selected" : ""}`}
+                    onClick={() => setSelectedServiceId(service.id)}
+                    aria-pressed={isSelected}
+                    suppressHydrationWarning
+                  >
+                    <span className="adam-appointment__service-icon-wrap">
+                      <AppointmentServiceIcon
+                        name={service.icon}
+                        className="adam-appointment__service-icon"
+                      />
+                    </span>
+                    <span className="adam-appointment__service-copy">
+                      <span className="adam-appointment__service-name">{service.title}</span>
+                      <span className="adam-appointment__service-meta">
+                        {service.duration} • {service.price}
+                      </span>
+                    </span>
+                    {isSelected ? (
+                      <span className="adam-appointment__service-check" aria-hidden="true">
+                        <CheckIcon className="adam-appointment__service-check-icon" />
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="adam-appointment__card" aria-labelledby="adam-appt-step-2">
+            <h2 className="adam-appointment__step-title" id="adam-appt-step-2">
+              <span className="adam-appointment__step-num">2</span>
+              {step2Title}
+            </h2>
+            <div className="adam-appointment__schedule">
+              <div className="adam-appointment__calendar">
+                <div className="adam-appointment__calendar-head">
+                  <button
+                    type="button"
+                    className="adam-appointment__calendar-nav"
+                    onClick={() => shiftMonth(-1)}
+                    aria-label="Previous month"
+                    suppressHydrationWarning
+                  >
+                    ‹
+                  </button>
+                  <p className="adam-appointment__calendar-label">
+                    {formatMonthLabel(calendarYear, calendarMonth)}
+                  </p>
+                  <button
+                    type="button"
+                    className="adam-appointment__calendar-nav"
+                    onClick={() => shiftMonth(1)}
+                    aria-label="Next month"
+                    suppressHydrationWarning
+                  >
+                    ›
+                  </button>
+                </div>
+                <div className="adam-appointment__calendar-weekdays">
+                  {WEEKDAYS.map((day) => (
+                    <span key={day} className="adam-appointment__calendar-weekday">
+                      {day}
+                    </span>
+                  ))}
+                </div>
+                <div className="adam-appointment__calendar-grid">
+                  {calendarDays.map((cell, index) => {
+                    if (!cell.day || !cell.dateKey) {
+                      return (
+                        <span
+                          key={`empty-${index}`}
+                          className="adam-appointment__calendar-day is-empty"
+                          aria-hidden="true"
+                        />
+                      );
+                    }
+                    const disabled = isPastDate(cell.dateKey);
+                    const isSelected = selectedDateKey === cell.dateKey;
+                    return (
+                      <button
+                        key={cell.dateKey}
+                        type="button"
+                        className={`adam-appointment__calendar-day${isSelected ? " is-selected" : ""}`}
+                        disabled={disabled}
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedDateKey(cell.dateKey)}
+                        suppressHydrationWarning
+                      >
+                        {cell.day}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="adam-appointment__slots">
+                <p className="adam-appointment__slots-label">{availableSlotsLabel}</p>
+                <div className="adam-appointment__slots-grid">
+                  {timeSlots.map((slot) => {
+                    const isSelected = selectedTime === slot;
+                    return (
+                      <button
+                        key={slot}
+                        type="button"
+                        className={`adam-appointment__slot${isSelected ? " is-selected" : ""}`}
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedTime(slot)}
+                        suppressHydrationWarning
+                      >
+                        {slot}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="adam-appointment__timezone">{timezoneNote}</p>
+              </div>
+            </div>
+          </section>
+
+          <div className="adam-appointment__step3">
+            <section className="adam-appointment__card" aria-labelledby="adam-appt-step-3">
+              <h2 className="adam-appointment__step-title" id="adam-appt-step-3">
+                <span className="adam-appointment__step-num">3</span>
+                {step3Title}
+              </h2>
+              <form
+                id="adam-appt-booking-form"
+                className="adam-appointment__form"
+                onSubmit={onSubmit}
+              >
+                <div className="adam-appointment__form-row">
+                  <label className="adam-appointment__field">
+                    <span className="adam-appointment__field-label">{firstNameLabel}</span>
+                    <input
+                      name="firstName"
+                      type="text"
+                      required
+                      autoComplete="given-name"
+                      suppressHydrationWarning
+                    />
+                  </label>
+                  <label className="adam-appointment__field">
+                    <span className="adam-appointment__field-label">{lastNameLabel}</span>
+                    <input
+                      name="lastName"
+                      type="text"
+                      required
+                      autoComplete="family-name"
+                      suppressHydrationWarning
+                    />
+                  </label>
+                </div>
+                <label className="adam-appointment__field">
+                  <span className="adam-appointment__field-label">{emailLabel}</span>
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    suppressHydrationWarning
+                  />
+                </label>
+                <label className="adam-appointment__field">
+                  <span className="adam-appointment__field-label">{phoneLabel}</span>
+                  <input
+                    name="phone"
+                    type="tel"
+                    required
+                    autoComplete="tel"
+                    placeholder={phonePlaceholder}
+                    suppressHydrationWarning
+                  />
+                </label>
+                <label className="adam-appointment__field">
+                  <span className="adam-appointment__field-label">{reasonLabel}</span>
+                  <textarea
+                    name="reason"
+                    rows={4}
+                    placeholder="Brief description of your symptoms or concerns..."
+                    suppressHydrationWarning
+                  />
+                </label>
+
+                {feedback ? (
+                  <p
+                    className={`adam-appointment__feedback${status === "err" ? " is-error" : " is-success"}`}
+                    role="status"
+                  >
+                    {feedback}
+                  </p>
+                ) : null}
+              </form>
+            </section>
+
+            <div className="adam-appointment__summary" aria-label="Appointment summary">
+              <div className="adam-appointment__summary-copy">
+                <span className="adam-appointment__summary-icon-wrap" aria-hidden="true">
+                  <CalendarCheckIcon className="adam-appointment__summary-icon" />
+                </span>
+                <div>
+                  <p className="adam-appointment__summary-service">
+                    {selectedService?.title ?? "Select a service"}
+                  </p>
+                  <p className="adam-appointment__summary-datetime">{summaryDate}</p>
+                </div>
+              </div>
+              <button
+                type="submit"
+                form="adam-appt-booking-form"
+                className="adam-appointment__confirm"
+                disabled={status === "loading"}
+                suppressHydrationWarning
+              >
+                {status === "loading" ? "Submitting…" : confirmButtonLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
