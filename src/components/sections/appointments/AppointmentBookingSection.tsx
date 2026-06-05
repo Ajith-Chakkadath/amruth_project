@@ -132,6 +132,7 @@ export default function AppointmentBookingSection({ content }: { content: Conten
   const [selectedServiceId, setSelectedServiceId] = useState(services[0]?.id ?? "");
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [activeStep, setActiveStep] = useState(1);
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -152,6 +153,14 @@ export default function AppointmentBookingSection({ content }: { content: Conten
     const [year, month, day] = dateKey.split("-").map(Number);
     const date = new Date(Date.UTC(year, month - 1, day));
     return date < getUtcStartOfToday();
+  }
+
+  function goToStep(step: number) {
+    setActiveStep(step);
+    document.getElementById(`adam-appt-step-${step}`)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -218,24 +227,35 @@ export default function AppointmentBookingSection({ content }: { content: Conten
     <section className="adam-appointment">
       <div className="adam-appointment__shell">
         <nav className="adam-appointment__breadcrumb" aria-label="Booking progress">
-          {breadcrumbSteps.map((step, index) => (
-            <span key={step} className="adam-appointment__breadcrumb-item">
-              {index > 0 ? (
-                <span className="adam-appointment__breadcrumb-sep" aria-hidden="true">
-                  &gt;
-                </span>
-              ) : null}
+          {breadcrumbSteps.map((step, index) => {
+            const stepNumber = index + 1;
+            const isActive = activeStep === stepNumber;
+            return (
               <span
-                className={
-                  index === breadcrumbSteps.length - 1
-                    ? "adam-appointment__breadcrumb-current"
-                    : undefined
-                }
+                key={step}
+                className={`adam-appointment__breadcrumb-item${isActive ? " is-active" : ""}`}
               >
-                {step}
+                {index > 0 ? (
+                  <span className="adam-appointment__breadcrumb-sep" aria-hidden="true">
+                    &gt;
+                  </span>
+                ) : null}
+                <button
+                  type="button"
+                  className={
+                    isActive
+                      ? "adam-appointment__breadcrumb-link adam-appointment__breadcrumb-current"
+                      : "adam-appointment__breadcrumb-link"
+                  }
+                  aria-current={isActive ? "step" : undefined}
+                  onClick={() => goToStep(stepNumber)}
+                  suppressHydrationWarning
+                >
+                  {step}
+                </button>
               </span>
-            </span>
-          ))}
+            );
+          })}
         </nav>
 
         <header className="adam-appointment__header">
@@ -244,7 +264,11 @@ export default function AppointmentBookingSection({ content }: { content: Conten
         </header>
 
         <div className="adam-appointment__steps">
-          <section className="adam-appointment__card" aria-labelledby="adam-appt-step-1">
+          <section
+            className="adam-appointment__card"
+            aria-labelledby="adam-appt-step-1"
+            onClick={() => setActiveStep(1)}
+          >
             <h2 className="adam-appointment__step-title" id="adam-appt-step-1">
               <span className="adam-appointment__step-num">1</span>
               {step1Title}
@@ -257,7 +281,10 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                     key={service.id}
                     type="button"
                     className={`adam-appointment__service${isSelected ? " is-selected" : ""}`}
-                    onClick={() => setSelectedServiceId(service.id)}
+                    onClick={() => {
+                      setSelectedServiceId(service.id);
+                      setActiveStep(1);
+                    }}
                     aria-pressed={isSelected}
                     suppressHydrationWarning
                   >
@@ -284,7 +311,11 @@ export default function AppointmentBookingSection({ content }: { content: Conten
             </div>
           </section>
 
-          <section className="adam-appointment__card" aria-labelledby="adam-appt-step-2">
+          <section
+            className="adam-appointment__card"
+            aria-labelledby="adam-appt-step-2"
+            onClick={() => setActiveStep(2)}
+          >
             <h2 className="adam-appointment__step-title" id="adam-appt-step-2">
               <span className="adam-appointment__step-num">2</span>
               {step2Title}
@@ -295,7 +326,10 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                   <button
                     type="button"
                     className="adam-appointment__calendar-nav"
-                    onClick={() => shiftMonth(-1)}
+                    onClick={() => {
+                      shiftMonth(-1);
+                      setActiveStep(2);
+                    }}
                     aria-label="Previous month"
                     suppressHydrationWarning
                   >
@@ -307,7 +341,10 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                   <button
                     type="button"
                     className="adam-appointment__calendar-nav"
-                    onClick={() => shiftMonth(1)}
+                    onClick={() => {
+                      shiftMonth(1);
+                      setActiveStep(2);
+                    }}
                     aria-label="Next month"
                     suppressHydrationWarning
                   >
@@ -341,7 +378,10 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                         className={`adam-appointment__calendar-day${isSelected ? " is-selected" : ""}`}
                         disabled={disabled}
                         aria-pressed={isSelected}
-                        onClick={() => setSelectedDateKey(cell.dateKey)}
+                        onClick={() => {
+                          setSelectedDateKey(cell.dateKey);
+                          setActiveStep(2);
+                        }}
                         suppressHydrationWarning
                       >
                         {cell.day}
@@ -362,7 +402,10 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                         type="button"
                         className={`adam-appointment__slot${isSelected ? " is-selected" : ""}`}
                         aria-pressed={isSelected}
-                        onClick={() => setSelectedTime(slot)}
+                        onClick={() => {
+                          setSelectedTime(slot);
+                          setActiveStep(2);
+                        }}
                         suppressHydrationWarning
                       >
                         {slot}
@@ -375,7 +418,11 @@ export default function AppointmentBookingSection({ content }: { content: Conten
             </div>
           </section>
 
-          <div className="adam-appointment__step3">
+          <div
+            className="adam-appointment__step3"
+            onFocusCapture={() => setActiveStep(3)}
+            onClick={() => setActiveStep(3)}
+          >
             <section className="adam-appointment__card" aria-labelledby="adam-appt-step-3">
               <h2 className="adam-appointment__step-title" id="adam-appt-step-3">
                 <span className="adam-appointment__step-num">3</span>

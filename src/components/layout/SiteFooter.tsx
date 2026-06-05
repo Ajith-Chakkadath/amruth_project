@@ -35,11 +35,11 @@ function resolveLegalLink(item: string | FooterMetaLink): FooterMetaLink {
 function ContactIcon({ type }: { type: "location" | "phone" | "mail" }) {
   if (type === "phone") {
     return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
         <path
-          d="M6.5 4h3l1.5 5-2 1.5a11 11 0 0 0 5 5L17.5 13l5 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4.5 6.5a2 2 0 0 1 2-2.5z"
+          d="M7.25 4.5h2.35l1.15 3.85-1.55 1.15a9.5 9.5 0 0 0 4.35 4.35l1.15-1.55 3.85 1.15v2.35a1.75 1.75 0 0 1-1.75 1.75A13.25 13.25 0 0 1 5.5 6.25 1.75 1.75 0 0 1 7.25 4.5z"
           stroke="currentColor"
-          strokeWidth="1.75"
+          strokeWidth="1.65"
           strokeLinejoin="round"
         />
       </svg>
@@ -47,21 +47,27 @@ function ContactIcon({ type }: { type: "location" | "phone" | "mail" }) {
   }
   if (type === "mail") {
     return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-        <rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" strokeWidth="1.75" />
-        <path d="M3 8l9 6 9-6" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+        <rect x="3.5" y="6.5" width="17" height="11" rx="2" stroke="currentColor" strokeWidth="1.65" />
+        <path
+          d="M3.5 8.5 12 14l8.5-5.5"
+          stroke="currentColor"
+          strokeWidth="1.65"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
       <path
-        d="M12 21s7-5.2 7-10a7 7 0 1 0-14 0c0 4.8 7 10 7 10z"
+        d="M12 20.25s5.75-4.05 5.75-8.75a5.75 5.75 0 1 0-11.5 0c0 4.7 5.75 8.75 5.75 8.75z"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.65"
         strokeLinejoin="round"
       />
-      <circle cx="12" cy="11" r="2.5" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="12" cy="11.5" r="2" stroke="currentColor" strokeWidth="1.65" />
     </svg>
   );
 }

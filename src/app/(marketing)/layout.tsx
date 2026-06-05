@@ -1,12 +1,12 @@
 import {
   defaultApplyNowModal,
-  defaultFooterColumns,
   defaultFooterMeta,
   defaultHeaderActions,
   defaultNavItems,
 } from "@/data/site-defaults";
 import { getSiteGlobalCached } from "@/lib/content/site-global";
 import { resolveHeaderBrand } from "@/lib/header-brand";
+import { resolveFooterContent } from "@/lib/resolve-site-footer";
 import ConditionalSiteFooter from "@/components/layout/ConditionalSiteFooter";
 import { type FooterColumn } from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
@@ -27,10 +27,10 @@ export default async function MarketingLayout({
     (global?.headerBrand as string | undefined) ??
       (global?.footerMeta as { brand?: string } | undefined)?.brand,
   );
-  const footerColumns: FooterColumn[] =
-    (global?.footerColumns as FooterColumn[] | undefined) ?? defaultFooterColumns;
-  const footerMeta =
-    (global?.footerMeta as typeof defaultFooterMeta) ?? defaultFooterMeta;
+  const { columns: footerColumns, meta: footerMeta } = resolveFooterContent(
+    global?.footerColumns as FooterColumn[] | undefined,
+    global?.footerMeta as typeof defaultFooterMeta | undefined,
+  );
   const applyNowModal = {
     ...defaultApplyNowModal,
     ...((global?.applyNowModal as Partial<typeof defaultApplyNowModal> | undefined) ?? {}),

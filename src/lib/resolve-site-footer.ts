@@ -1,0 +1,60 @@
+import type { FooterColumn } from "@/components/layout/SiteFooter";
+import { defaultFooterColumns, defaultFooterMeta } from "@/data/site-defaults";
+
+export type SiteFooterMeta = typeof defaultFooterMeta;
+
+function isLegacyTheaFooter(
+  columns: FooterColumn[] | undefined,
+  meta: SiteFooterMeta | undefined,
+): boolean {
+  const brand = (meta?.brand ?? "").toLowerCase();
+  const copyright = (meta?.copyright ?? "").toLowerCase();
+  const description = (meta?.description ?? "").toLowerCase();
+
+  if (brand.includes("thea") || copyright.includes("thea")) return true;
+  if (description.includes("medical distribution") || description.includes("medical store")) {
+    return true;
+  }
+
+  const titles = (columns ?? []).map((column) => (column.title ?? "").toLowerCase());
+  if (titles.some((title) => title === "categories" || title === "support")) return true;
+
+  for (const column of columns ?? []) {
+    if (!("links" in column) || !Array.isArray(column.links)) continue;
+    const labels = column.links.map((link) => link.label.toLowerCase());
+    if (
+      labels.some((label) =>
+        ["pharmaceuticals", "equipment", "consumables"].includes(label),
+      )
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/** Maps legacy THEA site-global footer data to Adam Clinic reference defaults. */
+export function resolveFooterContent(
+  storedColumns: FooterColumn[] | undefined,
+  storedMeta: SiteFooterMeta | undefined,
+): { columns: FooterColumn[]; meta: SiteFooterMeta } {
+  const columns = storedColumns?.length ? storedColumns : defaultFooterColumns;
+  const meta: SiteFooterMeta = {
+    ...defaultFooterMeta,
+    ...(storedMeta ?? {}),
+    legal:
+      storedMeta?.legal && storedMeta.legal.length > 0
+        ? storedMeta.legal
+        : defaultFooterMeta.legal,
+  };
+
+  if (isLegacyTheaFooter(columns, meta)) {
+    return {
+      columns: defaultFooterColumns,
+      meta: defaultFooterMeta,
+    };
+  }
+
+  return { columns, meta };
+}

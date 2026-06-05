@@ -12,6 +12,7 @@ import {
   defaultSeoDefaults,
 } from "@/data/site-defaults";
 import { resolveHeaderBrand } from "@/lib/header-brand";
+import { resolveFooterContent } from "@/lib/resolve-site-footer";
 import { normalizeSitePath } from "@/lib/site-path";
 import SiteFooter, { type FooterColumn } from "@/components/layout/SiteFooter";
 
@@ -117,9 +118,11 @@ export default function SiteGlobalEditClient() {
         const d = json.data;
         if (cancelled) return;
 
-        const footer = parseFooterColumns(
-          (d.footerColumns as FooterColumn[] | undefined) ?? defaultFooterColumns,
+        const resolvedFooter = resolveFooterContent(
+          d.footerColumns as FooterColumn[] | undefined,
+          d.footerMeta as typeof defaultFooterMeta | undefined,
         );
+        const footer = parseFooterColumns(resolvedFooter.columns);
 
         setHeaderBrand(
           resolveHeaderBrand(
@@ -130,22 +133,16 @@ export default function SiteGlobalEditClient() {
         );
         setNavItems((d.navItems as NavItem[]) ?? defaultNavItems);
         setPages((pagesJson.data ?? []) as PageSummary[]);
-        setFooterBrand((d.footerMeta?.brand as string) ?? defaultFooterMeta.brand);
-        setFooterDescription(
-          (d.footerMeta?.description as string) ?? defaultFooterMeta.description,
-        );
+        setFooterBrand(resolvedFooter.meta.brand);
+        setFooterDescription(resolvedFooter.meta.description);
         setLinkColumnTitle(footer.linkColumnTitle);
         setLinkColumnLinks(footer.linkColumnLinks);
         setContactColumnTitle(footer.contactColumnTitle);
         setContactRows(footer.contactRows);
-        setFooterCopyright(
-          (d.footerMeta?.copyright as string) ?? defaultFooterMeta.copyright,
-        );
-        setFooterCtaLabel((d.footerMeta?.ctaLabel as string) ?? defaultFooterMeta.ctaLabel);
-        setFooterCtaHref((d.footerMeta?.ctaHref as string) ?? defaultFooterMeta.ctaHref);
-        setLegalColumnTitle(
-          (d.footerMeta?.legalTitle as string) ?? defaultFooterMeta.legalTitle,
-        );
+        setFooterCopyright(resolvedFooter.meta.copyright);
+        setFooterCtaLabel(resolvedFooter.meta.ctaLabel ?? defaultFooterMeta.ctaLabel);
+        setFooterCtaHref(resolvedFooter.meta.ctaHref ?? defaultFooterMeta.ctaHref);
+        setLegalColumnTitle(resolvedFooter.meta.legalTitle ?? defaultFooterMeta.legalTitle);
         setHeaderContactLabel(
           (d.headerActions?.contactLabel as string) ?? defaultHeaderActions.contactLabel,
         );
@@ -155,10 +152,8 @@ export default function SiteGlobalEditClient() {
         setHeaderInquireHref(
           (d.headerActions?.inquireHref as string) ?? defaultHeaderActions.inquireHref,
         );
-        const storedLegal =
-          (d.footerMeta?.legal as typeof defaultFooterMeta.legal) ?? defaultFooterMeta.legal;
         setLegalLinks(
-          storedLegal.map((item) =>
+          resolvedFooter.meta.legal.map((item) =>
             typeof item === "string" ? { label: item, href: "#" } : { ...item },
           ),
         );
@@ -446,26 +441,33 @@ export default function SiteGlobalEditClient() {
           <div className="admin-section-group" id="adam-footer">
             <h2>Footer</h2>
             <p className="admin-muted" style={{ marginTop: 0 }}>
-              Four-column footer on every page: brand, Quick Links, Legal, and Contact Us, plus a
-              centered copyright line.
+              Matches the site footer reference: four columns (brand, Quick Links, Legal, Contact
+              Us) on a light gray background, with a centered copyright line below a divider.
             </p>
 
-            <label>
-              Brand name
-              <input
-                value={footerBrand}
-                onChange={(e) => setFooterBrand(e.target.value)}
-                placeholder="Adam Clinic"
-              />
-            </label>
-            <label>
-              Brand description
-              <textarea
-                rows={3}
-                value={footerDescription}
-                onChange={(e) => setFooterDescription(e.target.value)}
-              />
-            </label>
+            <div className="admin-section-card">
+              <h3 style={{ margin: "0 0 12px" }}>Brand column</h3>
+              <p className="admin-muted" style={{ margin: "0 0 12px" }}>
+                Logo, clinic name, and short description shown in the first column.
+              </p>
+              <label>
+                Brand name
+                <input
+                  value={footerBrand}
+                  onChange={(e) => setFooterBrand(e.target.value)}
+                  placeholder="Adam Clinic"
+                />
+              </label>
+              <label>
+                Brand description
+                <textarea
+                  rows={3}
+                  value={footerDescription}
+                  onChange={(e) => setFooterDescription(e.target.value)}
+                  placeholder="Leading provider of comprehensive healthcare services with a focus on innovation and excellence."
+                />
+              </label>
+            </div>
 
             <div className="admin-section-card">
               <h3 style={{ margin: "0 0 12px" }}>Quick Links column</h3>
@@ -721,12 +723,33 @@ export default function SiteGlobalEditClient() {
                 placeholder="© 2024 Adam Clinic LLC. All rights reserved."
               />
             </label>
+            <button
+              type="button"
+              className="admin-button-secondary"
+              style={{ marginTop: 8 }}
+              onClick={() => {
+                setFooterBrand(defaultFooterMeta.brand);
+                setFooterDescription(defaultFooterMeta.description);
+                setLinkColumnTitle(DEFAULT_LINK_COLUMN.title);
+                setLinkColumnLinks([...DEFAULT_LINK_COLUMN.links]);
+                setLegalColumnTitle(defaultFooterMeta.legalTitle);
+                setLegalLinks(
+                  defaultFooterMeta.legal.map((item) =>
+                    typeof item === "string" ? { label: item, href: "#" } : { ...item },
+                  ),
+                );
+                setContactColumnTitle(DEFAULT_CONTACT_COLUMN.title);
+                setContactRows([...DEFAULT_CONTACT_COLUMN.contact]);
+                setFooterCopyright(defaultFooterMeta.copyright);
+              }}
+            >
+              Reset entire footer to reference defaults
+            </button>
 
             <div className="admin-footer-preview">
               <h3 style={{ margin: "24px 0 8px" }}>Live preview</h3>
               <p className="admin-muted" style={{ margin: "0 0 12px" }}>
-                Matches the footer on every marketing page (brand, Quick Links, Legal, Contact Us,
-                copyright).
+                Preview uses the same layout and styles as the live site footer.
               </p>
               <div className="admin-footer-preview__frame cx-site">
                 <SiteFooter

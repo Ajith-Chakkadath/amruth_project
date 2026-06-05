@@ -15,7 +15,7 @@ export default function AdamClinicBrandIcon({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <rect width="32" height="32" rx="8" fill="#2563EB" />
+        <rect width="32" height="32" rx="8" fill="#1F89E5" />
         <path
           d="M12.5 13.25V11.75a3.75 3.75 0 0 1 7 0v1.5"
           stroke="#FFFFFF"
