@@ -20718,7 +20718,7 @@ a.cx-contact__hq-value:focus-visible {
   background: var(--adam-footer-bg);
   color: var(--adam-footer-text);
   padding: clamp(52px, 6vw, 60px) 0 0;
-  border-top: none;
+  border-top: 1px solid var(--adam-footer-divider);
 }
 
 .cx-site .site-footer.site-footer--thea .site-footer__inner,
