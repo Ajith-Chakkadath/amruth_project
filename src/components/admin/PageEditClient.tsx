@@ -147,6 +147,17 @@ import {
 import { SECTION_TYPES, type SectionType } from "@/types/section";
 
 type SectionRow = { id: string; type: string; order: number; data: Record<string, unknown> };
+
+type PageState = {
+  slug: string;
+  title: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  status: string;
+  sections: SectionRow[];
+};
 type SectionSaveState = {
   sectionId: string;
   message: string;
@@ -609,16 +620,7 @@ function toAllowedSectionType(value: string): SectionType | null {
 export default function PageEditClient({ slug }: { slug: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState<{
-    slug: string;
-    title: string;
-    seoTitle?: string;
-    seoDescription?: string;
-    ogImage?: string;
-    canonicalPath?: string;
-    status: string;
-    sections: SectionRow[];
-  } | null>(null);
+  const [page, setPage] = useState<PageState | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [sectionSaveState, setSectionSaveState] = useState<SectionSaveState>(null);
   const [publishing, setPublishing] = useState(false);
@@ -737,9 +739,11 @@ export default function PageEditClient({ slug }: { slug: string }) {
       });
       return;
     }
+    if (!page) return;
     const savedSection = json.data.section as SectionRow;
-    const savedPage = json.data.page as typeof page;
+    const savedPage = json.data.page as PageState;
     setPage({
+      ...page,
       ...savedPage,
       sections: savedPage.sections.map((s) => (s.id === savedSection.id ? savedSection : s)),
     });

@@ -26,6 +26,8 @@ type SectionFormProps = {
 
 const CONSULTING_GRID_ICON_OPTIONS = THEA_SERVICES_CATALOG_ICON_OPTIONS;
 
+type ConsultingGridIcon = (typeof theaServicesConsultingGridDefaults.cards)[number]["icon"];
+
 export function ServicesConsultingHeroSectionForm({
   section,
   onSave,
@@ -148,7 +150,7 @@ export function ServicesConsultingGridSectionForm({
               <TheaHomeIconPicker
                 value={cards?.[index]?.icon}
                 onChange={(icon) =>
-                  setValue(`cards.${index}.icon`, icon, { shouldDirty: true })
+                  setValue(`cards.${index}.icon`, icon as ConsultingGridIcon, { shouldDirty: true })
                 }
                 options={CONSULTING_GRID_ICON_OPTIONS}
                 fallbackKey="buy"
