@@ -3,7 +3,7 @@ import { draftMode } from "next/headers";
 import { normalizeAdamHomeSections } from "@/data/adam-home-page-sections";
 import { normalizeStaynexAboutSections } from "@/data/staynex-about-page-sections";
 import { getFallbackPageView } from "@/data/fallback-pages";
-import { defaultPageSeoBySlug } from "@/data/site-defaults";
+import { resolveLegacyPageSeo } from "@/lib/legacy-page-seo";
 import { nanoid } from "nanoid";
 import { cacheTags } from "@/lib/cache-tags";
 import { connectMongo } from "@/lib/mongoose";
@@ -105,19 +105,11 @@ function pageToPublicView(
     effectiveSections = normalizeStaynexAboutSections(effectiveSections, nanoid);
   }
 
-  let seoTitle = page.seoTitle ?? undefined;
-  let seoDescription = page.seoDescription ?? undefined;
-  if (page.slug === "about") {
-    const legacySeo =
-      !seoTitle ||
-      /adam clinic/i.test(seoTitle) ||
-      /adam clinic/i.test(seoDescription ?? "") ||
-      /medical team/i.test(seoDescription ?? "");
-    if (legacySeo) {
-      seoTitle = defaultPageSeoBySlug.about.seoTitle;
-      seoDescription = defaultPageSeoBySlug.about.seoDescription;
-    }
-  }
+  const { seoTitle, seoDescription } = resolveLegacyPageSeo(
+    page.slug,
+    page.seoTitle,
+    page.seoDescription,
+  );
 
   return {
     slug: page.slug,

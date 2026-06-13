@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { defaultPageSeoBySlug, defaultSeoDefaults } from "@/data/site-defaults";
 import "../styles.css";
 
 export const viewport: Viewport = {
@@ -8,11 +9,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Adam Clinic LLC",
-    template: "%s | Adam Clinic LLC",
+    default: defaultPageSeoBySlug.home.seoTitle,
+    template: "%s",
   },
-  description:
-    "Experience world-class healthcare with a personal touch. Adam Clinic LLC provides advanced technology and compassionate care for your well-being.",
+  description: defaultSeoDefaults.defaultDescription,
   metadataBase: new URL(process.env.AUTH_URL ?? "http://localhost:3000"),
 };
 

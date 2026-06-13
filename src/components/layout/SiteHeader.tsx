@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import StaynexBrandIcon from "@/components/brand/StaynexBrandIcon";
 import { normalizeSitePath } from "@/lib/site-path";
-import { defaultHeaderActions, defaultHeaderBrand, defaultNavItems } from "@/data/site-defaults";
+import { resolveHeaderActions } from "@/lib/header-actions";
+import { defaultHeaderBrand, defaultNavItems } from "@/data/site-defaults";
 
 export type NavItem = { label: string; href: string; active?: boolean };
 
@@ -62,13 +63,10 @@ export default function SiteHeader({
         }))
       : FALLBACK_NAV;
 
+  const resolvedActions = resolveHeaderActions(headerActions);
   const brand = brandTitle.trim() || defaultHeaderBrand;
-  const ctaLabel =
-    headerActions?.inquireLabel?.trim() || defaultHeaderActions.inquireLabel;
-  const ctaHref = normalizeSitePath(
-    headerActions?.inquireHref ?? defaultHeaderActions.inquireHref,
-    "/contact",
-  );
+  const ctaLabel = resolvedActions.inquireLabel;
+  const ctaHref = resolvedActions.inquireHref;
 
   return (
     <header className="site-header site-header--institutional site-header--staynex">
@@ -98,16 +96,6 @@ export default function SiteHeader({
                 </Link>
               );
             })}
-
-            <div className="site-nav__mobile-actions">
-              <Link
-                className="site-header__inquire-btn site-header__inquire-btn--mobile"
-                href={ctaHref}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {ctaLabel}
-              </Link>
-            </div>
           </nav>
 
           <div className="site-header__actions">

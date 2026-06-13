@@ -13,6 +13,7 @@ import {
 } from "@/data/site-defaults";
 import { resolveHeaderBrand } from "@/lib/header-brand";
 import { resolveFooterContent } from "@/lib/resolve-site-footer";
+import { resolveHeaderActions } from "@/lib/header-actions";
 import { normalizeSitePath } from "@/lib/site-path";
 import SiteFooter, { type FooterColumn } from "@/components/layout/SiteFooter";
 
@@ -173,12 +174,11 @@ export default function SiteGlobalEditClient() {
         setHeaderContactLabel(
           (d.headerActions?.contactLabel as string) ?? defaultHeaderActions.contactLabel,
         );
-        setHeaderInquireLabel(
-          (d.headerActions?.inquireLabel as string) ?? defaultHeaderActions.inquireLabel,
+        const resolvedHeaderActions = resolveHeaderActions(
+          d.headerActions as Partial<typeof defaultHeaderActions> | undefined,
         );
-        setHeaderInquireHref(
-          (d.headerActions?.inquireHref as string) ?? defaultHeaderActions.inquireHref,
-        );
+        setHeaderInquireLabel(resolvedHeaderActions.inquireLabel);
+        setHeaderInquireHref(resolvedHeaderActions.inquireHref);
         setLegalLinks(
           resolvedFooter.meta.legal.map((item) =>
             typeof item === "string" ? { label: item, href: "#" } : { ...item },
@@ -341,11 +341,14 @@ export default function SiteGlobalEditClient() {
         defaultDescription: seoDefaultDescription.trim() || undefined,
       },
       featureFlags: { clientLogos: clientLogosFlag },
-      headerActions: {
+      headerActions: resolveHeaderActions({
         contactLabel: headerContactLabel.trim() || defaultHeaderActions.contactLabel,
         inquireLabel: headerInquireLabel.trim() || defaultHeaderActions.inquireLabel,
-        inquireHref: headerInquireHref.trim() || defaultHeaderActions.inquireHref,
-      },
+        inquireHref: normalizeSitePath(
+          headerInquireHref.trim() || defaultHeaderActions.inquireHref,
+          defaultHeaderActions.inquireHref,
+        ),
+      }),
     };
 
     try {
@@ -403,14 +406,6 @@ export default function SiteGlobalEditClient() {
               Links appear in the order listed below. Recommended defaults: Home, Properties,
               Services, Investment, About Us, Contact.
             </p>
-            <button
-              type="button"
-              className="admin-button-secondary"
-              style={{ marginBottom: 12 }}
-              onClick={() => setNavItems([...defaultNavItems])}
-            >
-              Reset navigation to Staynex defaults
-            </button>
             {navItems.map((item, index) => (
               <div key={index} className="admin-section-card">
                 <label>
@@ -471,7 +466,9 @@ export default function SiteGlobalEditClient() {
             <div className="admin-section-card" style={{ marginTop: 16 }}>
               <h3 style={{ margin: "0 0 12px" }}>Get in Touch button</h3>
               <p className="admin-muted" style={{ margin: "0 0 12px" }}>
-                White call-to-action in the top-right of the header (desktop) and in the mobile menu.
+                White call-to-action in the top-right of the header on desktop and mobile. Set the
+                link below — this is separate from editing the Contact page content under Admin →
+                Pages → Contact.
               </p>
               <label>
                 Button label
@@ -480,6 +477,30 @@ export default function SiteGlobalEditClient() {
                   onChange={(e) => setHeaderInquireLabel(e.target.value)}
                   placeholder="Get in Touch"
                 />
+              </label>
+              <label>
+                Link to page
+                <select
+                  value={
+                    pages.some((page) => getPageHref(page) === headerInquireHref)
+                      ? headerInquireHref
+                      : ""
+                  }
+                  onChange={(e) => {
+                    if (!e.target.value) return;
+                    setHeaderInquireHref(e.target.value);
+                  }}
+                >
+                  <option value="">Select page…</option>
+                  {pages.map((page) => {
+                    const href = getPageHref(page);
+                    return (
+                      <option key={page.slug} value={href}>
+                        {page.title} ({href})
+                      </option>
+                    );
+                  })}
+                </select>
               </label>
               <label>
                 Button URL

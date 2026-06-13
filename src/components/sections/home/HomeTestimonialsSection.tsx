@@ -40,9 +40,16 @@ export default function HomeTestimonialsSection({
       : theaHomeTestimonialsDefaults.items;
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState<"next" | "prev">("next");
   const active = items[activeIndex] ?? items[0];
   const role = active.role?.trim() || "Client";
   const image = active.image?.trim();
+
+  function showTestimonial(index: number) {
+    if (index === activeIndex) return;
+    setSlideDirection(index > activeIndex ? "next" : "prev");
+    setActiveIndex(index);
+  }
 
   return (
     <section className="staynex-testimonials" id={anchorId ?? "testimonials"}>
@@ -53,29 +60,37 @@ export default function HomeTestimonialsSection({
         </header>
 
         <div className="staynex-testimonials__panel">
-          <QuoteMark />
-          <blockquote className="staynex-testimonials__quote">{active.quote}</blockquote>
-          <footer className="staynex-testimonials__author">
-            <div className="staynex-testimonials__author-text">
-              <cite className="staynex-testimonials__name">{active.name}</cite>
-              <p className="staynex-testimonials__role">{role}</p>
+          <div
+            key={activeIndex}
+            className={`staynex-testimonials__slide staynex-testimonials__slide--${slideDirection}`}
+            aria-live="polite"
+          >
+            <div className="staynex-testimonials__quote-body">
+              <QuoteMark />
+              <blockquote className="staynex-testimonials__quote">{active.quote}</blockquote>
             </div>
-            {image ? (
-              <img
-                className="staynex-testimonials__avatar"
-                src={image}
-                alt=""
-                width={56}
-                height={56}
-                decoding="async"
-                loading="lazy"
-              />
-            ) : (
-              <span className="staynex-testimonials__avatar staynex-testimonials__avatar--initials" aria-hidden="true">
-                {getInitials(active.name)}
-              </span>
-            )}
-          </footer>
+            <footer className="staynex-testimonials__author">
+              <div className="staynex-testimonials__author-text">
+                <cite className="staynex-testimonials__name">{active.name}</cite>
+                <p className="staynex-testimonials__role">{role}</p>
+              </div>
+              {image ? (
+                <img
+                  className="staynex-testimonials__avatar"
+                  src={image}
+                  alt=""
+                  width={56}
+                  height={56}
+                  decoding="async"
+                  loading="lazy"
+                />
+              ) : (
+                <span className="staynex-testimonials__avatar staynex-testimonials__avatar--initials" aria-hidden="true">
+                  {getInitials(active.name)}
+                </span>
+              )}
+            </footer>
+          </div>
         </div>
 
         {items.length > 1 ? (
@@ -87,7 +102,7 @@ export default function HomeTestimonialsSection({
                 className={`staynex-testimonials__dot${index === activeIndex ? " is-active" : ""}`}
                 aria-label={`Show testimonial from ${item.name}`}
                 aria-selected={index === activeIndex}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => showTestimonial(index)}
               />
             ))}
           </div>

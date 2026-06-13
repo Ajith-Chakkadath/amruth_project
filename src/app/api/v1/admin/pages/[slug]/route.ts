@@ -22,6 +22,7 @@ import {
   normalizeStaynexAboutSections,
 } from "@/data/staynex-about-page-sections";
 import { defaultPageSeoBySlug } from "@/data/site-defaults";
+import { isLegacyPageSeo } from "@/lib/legacy-page-seo";
 import { theaPropertiesDirectoryDefaults } from "@/data/thea-properties-sections";
 import {
   theaInvestmentAdvisoryDefaults,
@@ -105,6 +106,22 @@ function normalizeSectionsForCompare(list: PageSection[]) {
   );
 }
 
+async function migrateLegacyPageSeo(
+  existingDoc: InstanceType<typeof Page>,
+  slug: string,
+): Promise<boolean> {
+  const seoDefaults = defaultPageSeoBySlug[slug];
+  if (!seoDefaults) return false;
+
+  const seoTitle = String(existingDoc.seoTitle ?? "");
+  const seoDescription = String(existingDoc.seoDescription ?? "");
+  if (!isLegacyPageSeo(seoTitle, seoDescription)) return false;
+
+  existingDoc.set("seoTitle", seoDefaults.seoTitle);
+  existingDoc.set("seoDescription", seoDefaults.seoDescription);
+  return true;
+}
+
 async function migratePageSections(
   existingDoc: InstanceType<typeof Page>,
   slug: "home" | "about",
@@ -130,21 +147,7 @@ async function migratePageSections(
     existingDoc.set("publishedSections", JSON.parse(JSON.stringify(nextPublished)));
   }
 
-  let seoChanged = false;
-  if (slug === "about") {
-    const seoTitle = String(existingDoc.seoTitle ?? "");
-    const seoDescription = String(existingDoc.seoDescription ?? "");
-    const legacySeo =
-      !seoTitle ||
-      /adam clinic/i.test(seoTitle) ||
-      /adam clinic/i.test(seoDescription) ||
-      /medical team/i.test(seoDescription);
-    if (legacySeo) {
-      existingDoc.set("seoTitle", defaultPageSeoBySlug.about.seoTitle);
-      existingDoc.set("seoDescription", defaultPageSeoBySlug.about.seoDescription);
-      seoChanged = true;
-    }
-  }
+  const seoChanged = await migrateLegacyPageSeo(existingDoc, slug);
 
   if (sectionsChanged || publishedChanged || seoChanged) {
     await existingDoc.save();
@@ -189,8 +192,15 @@ export async function GET(_request: Request, context: RouteContext) {
       return jsonData(existingDoc.toObject());
     }
   } else {
-    const existing = await Page.findOne({ slug }).lean();
-    if (existing) return jsonData(existing);
+    const existingDoc = await Page.findOne({ slug });
+    if (existingDoc) {
+      const seoChanged = await migrateLegacyPageSeo(existingDoc, slug);
+      if (seoChanged) {
+        await existingDoc.save();
+        revalidatePage(slug);
+      }
+      return jsonData(existingDoc.toObject());
+    }
   }
 
   if (slug === "home") {

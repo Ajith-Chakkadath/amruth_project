@@ -129,9 +129,9 @@ export const defaultPageSeoBySlug: Record<
       "Tailored real estate solutions — property buying, selling, leasing, and investment advisory backed by local market intelligence and global best practices.",
   },
   contact: {
-    seoTitle: "Contact Us | Adam Clinic LLC",
+    seoTitle: "Contact Us | Staynex Real Estate LLC",
     seoDescription:
-      "Contact Adam Clinic LLC specialists. Get in touch by phone, email, or send us a message — we're here to help with appointments and patient support.",
+      "Contact Staynex Real Estate LLC. Reach our team by phone, email, or send an inquiry — we're here to help with property listings, viewings, and investment advisory.",
   },
 };
 

@@ -1,3 +1,4 @@
+import { resolveHeaderActions } from "@/lib/header-actions";
 import {
   defaultApplyNowModal,
   defaultFooterMeta,
@@ -39,15 +40,9 @@ export default async function MarketingLayout({
     ...defaultApplyNowModal,
     ...((global?.applyNowModal as Partial<typeof defaultApplyNowModal> | undefined) ?? {}),
   };
-  const storedHeaderActions =
-    (global?.headerActions as Partial<typeof defaultHeaderActions> | undefined) ?? {};
-  const headerActions = {
-    ...defaultHeaderActions,
-    ...storedHeaderActions,
-    inquireLabel: /book now/i.test(storedHeaderActions.inquireLabel ?? "")
-      ? defaultHeaderActions.inquireLabel
-      : (storedHeaderActions.inquireLabel ?? defaultHeaderActions.inquireLabel),
-  };
+  const headerActions = resolveHeaderActions(
+    global?.headerActions as Partial<typeof defaultHeaderActions> | undefined,
+  );
   return (
     <div className="owtc-app cx-site">
       <SiteHeader
