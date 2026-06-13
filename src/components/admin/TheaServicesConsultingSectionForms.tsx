@@ -4,9 +4,11 @@ import { useMemo } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
+import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
 import ServicesConsultingIcon, {
   type ServicesConsultingIconName,
 } from "@/components/sections/services/ServicesConsultingIcon";
+import { THEA_SERVICES_CATALOG_ICON_OPTIONS } from "@/data/thea-services-catalog-icon-options";
 import {
   theaServicesConsultingCtaDefaults,
   theaServicesConsultingGridDefaults,
@@ -22,7 +24,7 @@ type SectionFormProps = {
   saveMessageTone?: "success" | "error";
 };
 
-const CONSULTING_ICONS: ServicesConsultingIconName[] = ["buy", "sell", "lease", "invest"];
+const CONSULTING_GRID_ICON_OPTIONS = THEA_SERVICES_CATALOG_ICON_OPTIONS;
 
 export function ServicesConsultingHeroSectionForm({
   section,
@@ -143,16 +145,20 @@ export function ServicesConsultingGridSectionForm({
             <h4 style={{ marginTop: 0 }}>Card {index + 1}</h4>
             <label>
               Icon
-              <select {...register(`cards.${index}.icon` as const, { required: true })}>
-                {CONSULTING_ICONS.map((icon) => (
-                  <option key={icon} value={icon}>
-                    {icon}
-                  </option>
-                ))}
-              </select>
+              <TheaHomeIconPicker
+                value={cards?.[index]?.icon}
+                onChange={(icon) =>
+                  setValue(`cards.${index}.icon`, icon, { shouldDirty: true })
+                }
+                options={CONSULTING_GRID_ICON_OPTIONS}
+                fallbackKey="buy"
+                renderIcon={(name, className) => (
+                  <ServicesConsultingIcon name={name as ServicesConsultingIconName} className={className} />
+                )}
+              />
             </label>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
-              <ServicesConsultingIcon name={cards?.[index]?.icon ?? "buy"} />
+              <ServicesConsultingIcon name={(cards?.[index]?.icon as ServicesConsultingIconName) ?? "buy"} />
             </div>
             <label>Title<input {...register(`cards.${index}.title` as const, { required: true })} /></label>
             <label>Description<textarea rows={3} {...register(`cards.${index}.description` as const, { required: true })} /></label>

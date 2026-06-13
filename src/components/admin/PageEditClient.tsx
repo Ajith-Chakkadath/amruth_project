@@ -737,13 +737,19 @@ export default function PageEditClient({ slug }: { slug: string }) {
       });
       return;
     }
-    setPage(json.data.page);
+    const savedSection = json.data.section as SectionRow;
+    const savedPage = json.data.page as typeof page;
+    setPage({
+      ...savedPage,
+      sections: savedPage.sections.map((s) => (s.id === savedSection.id ? savedSection : s)),
+    });
     setMessage(null);
     setSectionSaveState({
       sectionId: section.id,
       message: `Section ${section.type} saved.`,
       tone: "success",
     });
+    router.refresh();
   }
 
   async function publish() {

@@ -1,18 +1,9 @@
-import { z } from "zod";
 import { Resend } from "resend";
 import { jsonData, jsonError } from "@/lib/api-response";
+import { contactFormBodySchema } from "@/lib/contact-form-validation";
 import { connectMongo } from "@/lib/mongoose";
 import ContactLead from "@/models/ContactLead";
 import { env } from "@/env";
-
-const bodySchema = z.object({
-  name: z.string().min(1).max(200),
-  email: z.string().email().max(320),
-  phone: z.string().max(120).optional().default(""),
-  company: z.string().max(200).optional().default(""),
-  inquiryType: z.string().max(200).optional().default(""),
-  message: z.string().min(1).max(8000),
-});
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -21,9 +12,10 @@ export async function POST(request: Request) {
   } catch {
     return jsonError("bad_request", "Invalid JSON", 400);
   }
-  const parsed = bodySchema.safeParse(body);
+  const parsed = contactFormBodySchema.safeParse(body);
   if (!parsed.success) {
-    return jsonError("validation_error", "Invalid payload", 422, parsed.error.flatten());
+    const firstMessage = parsed.error.issues[0]?.message ?? "Invalid payload";
+    return jsonError("validation_error", firstMessage, 422, parsed.error.flatten());
   }
 
   await connectMongo();

@@ -3,6 +3,10 @@ import { THEA_SERVICES_CAPABILITY_ICONS } from "@/data/thea-services-icon-option
 
 /** Service card icons shown first in admin (matches reference catalog). */
 export const THEA_SERVICES_CATALOG_REFERENCE_ICONS = [
+  { key: "buy", label: "Property Buying (House/Key)" },
+  { key: "sell", label: "Property Selling (Modern house)" },
+  { key: "lease", label: "Leasing Services (Document/Key)" },
+  { key: "invest", label: "Investment Advisory (Graph/Growth)" },
   { key: "stethoscope", label: "Stethoscope (General Medicine)" },
   { key: "pediatrics", label: "Child face (Pediatrics)" },
   { key: "heart", label: "Heart with pulse (Cardiology)" },

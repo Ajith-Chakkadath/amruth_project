@@ -43,7 +43,7 @@ export const theaContactInquiryDefaults = {
     fullNameLabel: "Full Name",
     fullNamePlaceholder: "John Doe",
     phoneLabel: "Phone Number",
-    phonePlaceholder: "+1 (555) 000-0000",
+    phonePlaceholder: "+971456789012",
     workEmailLabel: "Email Address",
     workEmailPlaceholder: "john@example.com",
     interestLabel: "Requirement Type",

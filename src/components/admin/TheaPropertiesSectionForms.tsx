@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useEffect, useMemo } from "react";
+import { useFieldArray, useForm, type UseFormSetValue } from "react-hook-form";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
 import { theaPropertiesDirectoryDefaults } from "@/data/thea-properties-sections";
@@ -16,6 +16,21 @@ type SectionFormProps = {
 };
 
 const BADGE_VARIANTS = ["sale", "featured", "new", "reduced", "exclusive"] as const;
+
+const PROPERTY_AMENITY_ICONS = [
+  { id: "pool", label: "Pool" },
+  { id: "gym", label: "Gym" },
+  { id: "cinema", label: "Home cinema" },
+  { id: "wine", label: "Wine cellar" },
+  { id: "smart", label: "Smart home" },
+  { id: "spa", label: "Spa / wellness" },
+  { id: "star", label: "Other" },
+] as const;
+
+type PropertyAmenityForm = {
+  icon: string;
+  label: string;
+};
 
 type PropertyBadgeForm = {
   label: string;
@@ -40,10 +55,10 @@ type PropertyFormItem = {
   address?: string;
   bedsLabel?: string;
   bathsLabel?: string;
-  galleryText: string;
+  gallery: string[];
   description?: string;
   descriptionFull?: string;
-  amenitiesText: string;
+  amenities: PropertyAmenityForm[];
   agentName: string;
   agentTitle: string;
   agentImage: string;
@@ -124,8 +139,14 @@ function mapPropertyToForm(property: Record<string, unknown>): PropertyFormItem 
     ctaContactHref: String(property.ctaContactHref ?? ""),
     ctaCallHref: String(property.ctaCallHref ?? ""),
     ctaTourHref: String(property.ctaTourHref ?? ""),
-    galleryText: gallery.join("\n"),
-    amenitiesText: amenities.map((item) => `${item.icon ?? "star"}:${item.label}`).join("\n"),
+    gallery: gallery.filter((url) => url.trim().length > 0),
+    amenities:
+      amenities.length > 0
+        ? amenities.map((item) => ({
+            icon: String(item.icon ?? "star").trim() || "star",
+            label: String(item.label ?? "").trim(),
+          }))
+        : [],
     agentName: agent.name ?? "",
     agentTitle: agent.title ?? "",
     agentImage: agent.image ?? "",
@@ -147,28 +168,26 @@ function mapPropertyToForm(property: Record<string, unknown>): PropertyFormItem 
 function mapFormPropertyToSave(property: Record<string, unknown>) {
   const name = String(property.name ?? "").trim();
   const slug = String(property.slug ?? "").trim() || propertySlugify(name);
-  const galleryText = String(property.galleryText ?? "");
-  const amenitiesText = String(property.amenitiesText ?? "");
 
-  const gallery = galleryText
-    .split("\n")
-    .map((line) => line.trim())
+  const gallery = (Array.isArray(property.gallery) ? property.gallery : [])
+    .map((url) => String(url ?? "").trim())
     .filter(Boolean);
-  const amenities = amenitiesText
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const [icon, ...labelParts] = line.split(":");
-      if (labelParts.length === 0) {
-        return { icon: "star", label: icon.trim() };
-      }
-      return { icon: icon.trim(), label: labelParts.join(":").trim() };
-    });
+  const amenities = (Array.isArray(property.amenities) ? property.amenities : [])
+    .map((item) => {
+      if (!item || typeof item !== "object") return null;
+      const row = item as { icon?: string; label?: string };
+      const label = String(row.label ?? "").trim();
+      if (!label) return null;
+      return {
+        icon: String(row.icon ?? "star").trim() || "star",
+        label,
+      };
+    })
+    .filter((item): item is { icon: string; label: string } => item !== null);
 
   const {
-    galleryText: _galleryText,
-    amenitiesText: _amenitiesText,
+    gallery: _gallery,
+    amenities: _amenities,
     agentName,
     agentTitle,
     agentImage,
@@ -219,6 +238,144 @@ function mapFormPropertyToSave(property: Record<string, unknown>) {
       mapsUrl: String(locationMapsUrl ?? "").trim(),
     },
   };
+}
+
+function PropertyGalleryFields({
+  propertyIndex,
+  gallery,
+  setValue,
+  uploadFolder,
+}: {
+  propertyIndex: number;
+  gallery: string[];
+  setValue: UseFormSetValue<PropertiesDirectoryFormValues>;
+  uploadFolder: string;
+}) {
+  return (
+    <div className="admin-section-card" style={{ marginTop: 12 }}>
+      <h4 style={{ marginTop: 0 }}>Gallery images</h4>
+      <p className="admin-muted" style={{ marginTop: 0 }}>
+        Used on the property detail page. The first image is the main hero; additional images appear
+        in the thumbnail strip.
+      </p>
+      {gallery.length === 0 ? (
+        <p className="admin-muted">No gallery images yet.</p>
+      ) : null}
+      {gallery.map((url, galleryIndex) => (
+        <div key={galleryIndex} className="admin-field-group" style={{ marginBottom: 16 }}>
+          <ImageUploadField
+            label={
+              galleryIndex === 0
+                ? `Gallery image ${galleryIndex + 1} (detail page hero)`
+                : `Gallery image ${galleryIndex + 1}`
+            }
+            value={url}
+            onChange={(value) => {
+              const next = [...gallery];
+              next[galleryIndex] = value;
+              setValue(`properties.${propertyIndex}.gallery`, next, { shouldDirty: true });
+            }}
+            folder={uploadFolder}
+            placeholder="Upload or paste image URL"
+          />
+          <button
+            type="button"
+            className="admin-button-secondary"
+            onClick={() => {
+              const next = gallery.filter((_, idx) => idx !== galleryIndex);
+              setValue(`properties.${propertyIndex}.gallery`, next, { shouldDirty: true });
+            }}
+          >
+            Remove image
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="admin-button-secondary"
+        onClick={() =>
+          setValue(`properties.${propertyIndex}.gallery`, [...gallery, ""], { shouldDirty: true })
+        }
+      >
+        Add gallery image
+      </button>
+    </div>
+  );
+}
+
+function PropertyAmenitiesFields({
+  propertyIndex,
+  amenities,
+  setValue,
+  register,
+}: {
+  propertyIndex: number;
+  amenities: PropertyAmenityForm[];
+  setValue: UseFormSetValue<PropertiesDirectoryFormValues>;
+  register: ReturnType<typeof useForm<PropertiesDirectoryFormValues>>["register"];
+}) {
+  return (
+    <div className="admin-section-card" style={{ marginTop: 12 }}>
+      <h4 style={{ marginTop: 0 }}>Amenities</h4>
+      <p className="admin-muted" style={{ marginTop: 0 }}>
+        Shown on the property detail page with icons.
+      </p>
+      {amenities.length === 0 ? (
+        <p className="admin-muted">No amenities yet.</p>
+      ) : null}
+      {amenities.map((amenity, amenityIndex) => (
+        <div key={amenityIndex} className="admin-field-group" style={{ marginBottom: 12 }}>
+          <label>
+            Icon
+            <select
+              {...register(`properties.${propertyIndex}.amenities.${amenityIndex}.icon` as const, {
+                required: true,
+              })}
+            >
+              {PROPERTY_AMENITY_ICONS.map((icon) => (
+                <option key={icon.id} value={icon.id}>
+                  {icon.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Label
+            <input
+              {...register(
+                `properties.${propertyIndex}.amenities.${amenityIndex}.label` as const,
+                { required: true },
+              )}
+              placeholder="Infinity Pool"
+            />
+          </label>
+          <button
+            type="button"
+            className="admin-button-secondary"
+            onClick={() => {
+              const next = amenities.filter((_, idx) => idx !== amenityIndex);
+              setValue(`properties.${propertyIndex}.amenities`, next, { shouldDirty: true });
+            }}
+          >
+            Remove amenity
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="admin-button-secondary"
+        onClick={() =>
+          setValue(
+            `properties.${propertyIndex}.amenities`,
+            [...amenities, { icon: "pool", label: "" }],
+            { shouldDirty: true },
+          )
+        }
+      >
+        Add amenity
+      </button>
+    </div>
+  );
 }
 
 export function PropertiesDirectorySectionForm({
@@ -301,6 +458,10 @@ export function PropertiesDirectorySectionForm({
     reset,
     formState: { isSubmitting },
   } = useForm<PropertiesDirectoryFormValues>({ defaultValues });
+
+  useEffect(() => {
+    reset(defaultValues);
+  }, [defaultValues, reset]);
 
   const { fields: sortFields, append: appendSort, remove: removeSort } = useFieldArray({
     control,
@@ -512,123 +673,149 @@ export function PropertiesDirectorySectionForm({
         {propertyFields.map((field, index) => (
           <div key={field.id} className="admin-section-card" style={{ marginBottom: 20 }}>
             <h4 style={{ marginTop: 0 }}>Property {index + 1}</h4>
-            <label>
-              Title
-              <input {...register(`properties.${index}.name` as const, { required: true })} />
-            </label>
-            <label>
-              Location
-              <input {...register(`properties.${index}.location` as const, { required: true })} />
-            </label>
-            <label>
-              Price (display)
-              <input {...register(`properties.${index}.price` as const, { required: true })} />
-            </label>
-            <label>
-              Price value (for sorting/filtering)
-              <input
-                type="number"
-                min={0}
-                {...register(`properties.${index}.priceValue` as const, { valueAsNumber: true })}
+
+            <div className="admin-section-card" style={{ marginTop: 0 }}>
+              <h4 style={{ marginTop: 0 }}>Listing card</h4>
+              <p className="admin-muted" style={{ marginTop: 0 }}>
+                Shown on the <code>/properties</code> grid.
+              </p>
+              <label>
+                Title
+                <input {...register(`properties.${index}.name` as const, { required: true })} />
+              </label>
+              <label>
+                Location
+                <input {...register(`properties.${index}.location` as const, { required: true })} />
+              </label>
+              <label>
+                Price (display)
+                <input {...register(`properties.${index}.price` as const, { required: true })} />
+              </label>
+              <label>
+                Price value (for sorting/filtering)
+                <input
+                  type="number"
+                  min={0}
+                  {...register(`properties.${index}.priceValue` as const, { valueAsNumber: true })}
+                />
+              </label>
+              <label>
+                Property type
+                <select {...register(`properties.${index}.propertyType` as const)}>
+                  {(propertyTypes ?? []).map((type) => (
+                    <option key={type.id} value={type.id}>
+                      {type.label} ({type.id})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Beds
+                <input
+                  type="number"
+                  min={0}
+                  {...register(`properties.${index}.beds` as const, { valueAsNumber: true, required: true })}
+                />
+              </label>
+              <label>
+                Baths
+                <input
+                  type="number"
+                  min={0}
+                  {...register(`properties.${index}.baths` as const, { valueAsNumber: true, required: true })}
+                />
+              </label>
+              <label>
+                Sq ft
+                <input
+                  type="number"
+                  min={0}
+                  {...register(`properties.${index}.sqft` as const, { valueAsNumber: true, required: true })}
+                />
+              </label>
+              <label>
+                Parking spaces
+                <input
+                  type="number"
+                  min={0}
+                  {...register(`properties.${index}.parking` as const, { valueAsNumber: true })}
+                />
+              </label>
+              <label>
+                Sort order (lower = newer)
+                <input
+                  type="number"
+                  min={1}
+                  {...register(`properties.${index}.sortOrder` as const, { valueAsNumber: true })}
+                />
+              </label>
+              <label>
+                URL slug
+                <input {...register(`properties.${index}.slug` as const)} placeholder="the-celestial-pavilion-villa" />
+              </label>
+              <label>
+                Detail link (auto-generated from slug if empty)
+                <input
+                  {...register(`properties.${index}.detailHref` as const)}
+                  placeholder="/properties/the-celestial-pavilion-villa"
+                />
+              </label>
+              <input type="hidden" {...register(`properties.${index}.image` as const)} />
+              <ImageUploadField
+                label="Listing card image"
+                value={properties?.[index]?.image ?? ""}
+                onChange={(value) =>
+                  setValue(`properties.${index}.image`, value, { shouldDirty: true })
+                }
+                folder={`sections/${section.type}`}
+                placeholder="Upload the thumbnail shown on the listings grid"
               />
-            </label>
-            <label>
-              Property type
-              <select {...register(`properties.${index}.propertyType` as const)}>
-                {(propertyTypes ?? []).map((type) => (
-                  <option key={type.id} value={type.id}>
-                    {type.label} ({type.id})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Beds
-              <input
-                type="number"
-                min={0}
-                {...register(`properties.${index}.beds` as const, { valueAsNumber: true, required: true })}
-              />
-            </label>
-            <label>
-              Baths
-              <input
-                type="number"
-                min={0}
-                {...register(`properties.${index}.baths` as const, { valueAsNumber: true, required: true })}
-              />
-            </label>
-            <label>
-              Sq ft
-              <input
-                type="number"
-                min={0}
-                {...register(`properties.${index}.sqft` as const, { valueAsNumber: true, required: true })}
-              />
-            </label>
-            <label>
-              Parking spaces
-              <input
-                type="number"
-                min={0}
-                {...register(`properties.${index}.parking` as const, { valueAsNumber: true })}
-              />
-            </label>
-            <label>
-              Sort order (lower = newer)
-              <input
-                type="number"
-                min={1}
-                {...register(`properties.${index}.sortOrder` as const, { valueAsNumber: true })}
-              />
-            </label>
-            <label>
-              URL slug
-              <input {...register(`properties.${index}.slug` as const)} placeholder="the-celestial-pavilion-villa" />
-            </label>
-            <label>
-              Detail link (auto-generated from slug if empty)
-              <input
-                {...register(`properties.${index}.detailHref` as const)}
-                placeholder="/properties/the-celestial-pavilion-villa"
-              />
-            </label>
-            <label>
-              Full address (detail page)
-              <input {...register(`properties.${index}.address` as const)} />
-            </label>
-            <label>
-              Bedrooms label
-              <input {...register(`properties.${index}.bedsLabel` as const)} placeholder="7 En-suite" />
-            </label>
-            <label>
-              Bathrooms label
-              <input {...register(`properties.${index}.bathsLabel` as const)} placeholder="9 Full Baths" />
-            </label>
-            <label>
-              Gallery image URLs (one per line)
-              <textarea rows={4} {...register(`properties.${index}.galleryText` as const)} />
-            </label>
-            <label>
-              Short description
-              <textarea rows={3} {...register(`properties.${index}.description` as const)} />
-            </label>
-            <label>
-              Full description (read more)
-              <textarea rows={4} {...register(`properties.${index}.descriptionFull` as const)} />
-            </label>
-            <label>
-              Amenities (icon:label per line, e.g. pool:Infinity Pool)
-              <textarea rows={4} {...register(`properties.${index}.amenitiesText` as const)} />
-            </label>
-            <input type="hidden" {...register(`properties.${index}.image` as const)} />
-            <ImageUploadField
-              label="Property image"
-              value={properties?.[index]?.image ?? ""}
-              onChange={(value) =>
-                setValue(`properties.${index}.image`, value, { shouldDirty: true })
-              }
-              folder={`sections/${section.type}`}
+            </div>
+
+            <div className="admin-section-card" style={{ marginTop: 12 }}>
+              <h4 style={{ marginTop: 0 }}>Detail page — overview</h4>
+              <label>
+                Full address
+                <input {...register(`properties.${index}.address` as const)} />
+              </label>
+              <label>
+                Bedrooms label
+                <input {...register(`properties.${index}.bedsLabel` as const)} placeholder="7 En-suite" />
+              </label>
+              <label>
+                Bathrooms label
+                <input {...register(`properties.${index}.bathsLabel` as const)} placeholder="9 Full Baths" />
+              </label>
+              <label>
+                Short description
+                <textarea
+                  rows={3}
+                  {...register(`properties.${index}.description` as const)}
+                  placeholder="Brief summary shown above the fold on the detail page"
+                />
+              </label>
+              <label>
+                Full description (read more)
+                <textarea
+                  rows={4}
+                  {...register(`properties.${index}.descriptionFull` as const)}
+                  placeholder="Extended description revealed when visitors click Read more"
+                />
+              </label>
+            </div>
+
+            <PropertyGalleryFields
+              propertyIndex={index}
+              gallery={properties?.[index]?.gallery ?? []}
+              setValue={setValue}
+              uploadFolder={`sections/${section.type}`}
+            />
+
+            <PropertyAmenitiesFields
+              propertyIndex={index}
+              amenities={properties?.[index]?.amenities ?? []}
+              setValue={setValue}
+              register={register}
             />
 
             <div className="admin-section-card" style={{ marginTop: 12 }}>
@@ -818,6 +1005,8 @@ export function PropertiesDirectorySectionForm({
                 parking: 2,
                 sortOrder: propertyFields.length + 1,
                 image: "",
+                gallery: [],
+                amenities: [],
                 slug: "",
                 detailHref: "",
                 badges: [{ label: "For Sale", variant: "sale" }],

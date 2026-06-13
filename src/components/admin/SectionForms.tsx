@@ -179,8 +179,8 @@ type IntroFormValues = {
 function toIntroDefaultValues(data: Record<string, unknown>): IntroFormValues {
   const stats = Array.isArray(data.stats)
     ? (data.stats as Array<{ value?: string; label?: string }>)
-        .map((s) => `${s.value ?? ""} | ${s.label ?? ""}`)
-        .join("\n")
+      .map((s) => `${s.value ?? ""} | ${s.label ?? ""}`)
+      .join("\n")
     : "UAE | JURISDICTION\nRAK | ECONOMIC ZONE";
 
   return {
@@ -365,12 +365,12 @@ function toServicesDefaultValues(
     cards:
       rawCards.length > 0
         ? rawCards.map((card) => ({
-            icon: (card.icon as string) ?? "spark",
-            title: (card.title as string) ?? "",
-            description: (card.description as string) ?? "",
-            category: (card.category as string) ?? "",
-            iconImage: (card.iconImage as string) ?? "",
-          }))
+          icon: (card.icon as string) ?? "spark",
+          title: (card.title as string) ?? "",
+          description: (card.description as string) ?? "",
+          category: (card.category as string) ?? "",
+          iconImage: (card.iconImage as string) ?? "",
+        }))
         : [{ icon: "spark", title: "", description: "", category: "", iconImage: "" }],
   };
 }
@@ -578,15 +578,15 @@ function toServicesAccordionDefaultValues(
     cards:
       rawCards.length > 0
         ? rawCards.map((card) => ({
-            title: (card.title as string) ?? "",
-            description: (card.description as string) ?? "",
-            category: (card.category as string) ?? "",
-            icon: (card.icon as string) ?? "",
-            iconImage: (card.iconImage as string) ?? "",
-            pointsLines: Array.isArray(card.points)
-              ? (card.points as string[]).join("\n")
-              : "",
-          }))
+          title: (card.title as string) ?? "",
+          description: (card.description as string) ?? "",
+          category: (card.category as string) ?? "",
+          icon: (card.icon as string) ?? "",
+          iconImage: (card.iconImage as string) ?? "",
+          pointsLines: Array.isArray(card.points)
+            ? (card.points as string[]).join("\n")
+            : "",
+        }))
         : [{ title: "", description: "", category: "", icon: "", iconImage: "", pointsLines: "" }],
   };
 }
@@ -762,23 +762,23 @@ function toServicesGridDefaultValues(
     cards:
       rawCards.length > 0
         ? rawCards.map((card) => ({
-            category: (card.category as string) ?? "",
-            title: (card.title as string) ?? "",
-            description: (card.description as string) ?? "",
-            featuresLines: Array.isArray(card.features)
-              ? (card.features as string[]).join("\n")
-              : "",
-            icon: (card.icon as string) ?? "security",
-          }))
+          category: (card.category as string) ?? "",
+          title: (card.title as string) ?? "",
+          description: (card.description as string) ?? "",
+          featuresLines: Array.isArray(card.features)
+            ? (card.features as string[]).join("\n")
+            : "",
+          icon: (card.icon as string) ?? "security",
+        }))
         : [
-            {
-              category: "",
-              title: "",
-              description: "",
-              featuresLines: "",
-              icon: "security",
-            },
-          ],
+          {
+            category: "",
+            title: "",
+            description: "",
+            featuresLines: "",
+            icon: "security",
+          },
+        ],
   };
 }
 
@@ -949,13 +949,13 @@ function toWhyChooseDefaultValues(
     items:
       rawItems.length > 0
         ? rawItems.map((item) => ({
-            icon: typeof item.icon === "string" ? item.icon : "",
-            title: (item.title as string) ?? "",
-            description: (item.description as string) ?? "",
-            tags: Array.isArray(item.tags)
-              ? (item.tags as string[]).filter(Boolean).join(", ")
-              : "",
-          }))
+          icon: typeof item.icon === "string" ? item.icon : "",
+          title: (item.title as string) ?? "",
+          description: (item.description as string) ?? "",
+          tags: Array.isArray(item.tags)
+            ? (item.tags as string[]).filter(Boolean).join(", ")
+            : "",
+        }))
         : [{ icon: "", title: "", description: "", tags: "" }],
   };
 }
@@ -1119,21 +1119,21 @@ function toInvestmentDefaultValues(
   const items =
     rawItems.length > 0
       ? rawItems.map((item) => ({
-          icon: (item.icon as string) ?? "",
-          title: (item.title as string) ?? "",
-          description: (item.description as string) ?? "",
-        }))
+        icon: (item.icon as string) ?? "",
+        title: (item.title as string) ?? "",
+        description: (item.description as string) ?? "",
+      }))
       : legacyStats.length > 0
         ? legacyStats.map((stat) => ({
-            icon: "✓",
-            title: (stat.label as string) ?? "",
-            description: legacyDescription,
-          }))
+          icon: "✓",
+          title: (stat.label as string) ?? "",
+          description: legacyDescription,
+        }))
         : [
-            { icon: "✓", title: "Global Expertise", description: "" },
-            { icon: "✓", title: "Strategic Advisory", description: "" },
-            { icon: "✓", title: "Risk Management", description: "" },
-          ];
+          { icon: "✓", title: "Global Expertise", description: "" },
+          { icon: "✓", title: "Strategic Advisory", description: "" },
+          { icon: "✓", title: "Risk Management", description: "" },
+        ];
 
   const headingLines = Array.isArray(data.heading)
     ? (data.heading as string[])
@@ -2149,11 +2149,11 @@ function toIncubationDefaultValues(
     rawRoadmapItems.length > 0
       ? rawRoadmapItems
       : rawSteps.map((step) => ({
-          title: (step.title as string) ?? "",
-          description: (step.description as string) ?? "",
-          points: [],
-          image: (data.image as string) ?? "",
-        }));
+        title: (step.title as string) ?? "",
+        description: (step.description as string) ?? "",
+        points: [],
+        image: (data.image as string) ?? "",
+      }));
 
   return {
     badge: (data.badge as string) ?? "",
@@ -2171,16 +2171,16 @@ function toIncubationDefaultValues(
     roadmapItems:
       defaultRoadmapItems.length > 0
         ? defaultRoadmapItems.map((item) => ({
-            title: (item.title as string) ?? "",
-            description: (item.description as string) ?? "",
-            pointsLines: Array.isArray(item.points) ? (item.points as string[]).join("\n") : "",
-            image: (item.image as string) ?? "",
-          }))
+          title: (item.title as string) ?? "",
+          description: (item.description as string) ?? "",
+          pointsLines: Array.isArray(item.points) ? (item.points as string[]).join("\n") : "",
+          image: (item.image as string) ?? "",
+        }))
         : [
-            { title: "", description: "", pointsLines: "", image: "" },
-            { title: "", description: "", pointsLines: "", image: "" },
-            { title: "", description: "", pointsLines: "", image: "" },
-          ],
+          { title: "", description: "", pointsLines: "", image: "" },
+          { title: "", description: "", pointsLines: "", image: "" },
+          { title: "", description: "", pointsLines: "", image: "" },
+        ],
     portfolioTitle: (data.portfolioTitle as string) ?? "Portfolio Highlights",
     portfolioDescription:
       (data.portfolioDescription as string) ??
@@ -2190,42 +2190,42 @@ function toIncubationDefaultValues(
     portfolioCards:
       rawPortfolioCards.length > 0
         ? rawPortfolioCards.map((card) => ({
-            category: (card.category as string) ?? "",
-            title: (card.title as string) ?? "",
-            description: (card.description as string) ?? "",
-            image: (card.image as string) ?? "",
-            metrics: Array.isArray(card.metrics)
-              ? (card.metrics as Record<string, unknown>[]).map((metric) => ({
-                  value: (metric.value as string) ?? "",
-                  label: (metric.label as string) ?? "",
-                }))
-              : [
-                  { value: "", label: "" },
-                  { value: "", label: "" },
-                ],
-          }))
+          category: (card.category as string) ?? "",
+          title: (card.title as string) ?? "",
+          description: (card.description as string) ?? "",
+          image: (card.image as string) ?? "",
+          metrics: Array.isArray(card.metrics)
+            ? (card.metrics as Record<string, unknown>[]).map((metric) => ({
+              value: (metric.value as string) ?? "",
+              label: (metric.label as string) ?? "",
+            }))
+            : [
+              { value: "", label: "" },
+              { value: "", label: "" },
+            ],
+        }))
         : [
-            {
-              category: "",
-              title: "",
-              description: "",
-              image: "",
-              metrics: [
-                { value: "", label: "" },
-                { value: "", label: "" },
-              ],
-            },
-            {
-              category: "",
-              title: "",
-              description: "",
-              image: "",
-              metrics: [
-                { value: "", label: "" },
-                { value: "", label: "" },
-              ],
-            },
-          ],
+          {
+            category: "",
+            title: "",
+            description: "",
+            image: "",
+            metrics: [
+              { value: "", label: "" },
+              { value: "", label: "" },
+            ],
+          },
+          {
+            category: "",
+            title: "",
+            description: "",
+            image: "",
+            metrics: [
+              { value: "", label: "" },
+              { value: "", label: "" },
+            ],
+          },
+        ],
     applicationTitle: (data.applicationTitle as string) ?? "Ready to Build Your Legacy?",
     applicationDescription:
       (data.applicationDescription as string) ??
@@ -2233,18 +2233,18 @@ function toIncubationDefaultValues(
     applicationFields:
       rawApplicationFields.length > 0
         ? rawApplicationFields.map((field) => ({
-            label: (field.label as string) ?? "",
-            placeholder: (field.placeholder as string) ?? "",
-          }))
+          label: (field.label as string) ?? "",
+          placeholder: (field.placeholder as string) ?? "",
+        }))
         : [
-            { label: "Full Name", placeholder: "Jane Doe" },
-            { label: "Startup Name", placeholder: "Acme Inc." },
-            { label: "Email Address", placeholder: "jane@startup.com" },
-            {
-              label: "Pitch Deck URL",
-              placeholder: "https://dropbox.com/your-pitch-deck",
-            },
-          ],
+          { label: "Full Name", placeholder: "Jane Doe" },
+          { label: "Startup Name", placeholder: "Acme Inc." },
+          { label: "Email Address", placeholder: "jane@startup.com" },
+          {
+            label: "Pitch Deck URL",
+            placeholder: "https://dropbox.com/your-pitch-deck",
+          },
+        ],
     applicationSubmitLabel: (data.applicationSubmitLabel as string) ?? "Submit Application",
     applicationNote:
       (data.applicationNote as string) ??
@@ -2254,15 +2254,15 @@ function toIncubationDefaultValues(
     steps:
       rawSteps.length > 0
         ? rawSteps.map((step, index) => ({
-            number: typeof step.number === "number" ? step.number : index + 1,
-            title: (step.title as string) ?? "",
-            description: (step.description as string) ?? "",
-          }))
+          number: typeof step.number === "number" ? step.number : index + 1,
+          title: (step.title as string) ?? "",
+          description: (step.description as string) ?? "",
+        }))
         : [
-            { number: 1, title: "", description: "" },
-            { number: 2, title: "", description: "" },
-            { number: 3, title: "", description: "" },
-          ],
+          { number: 1, title: "", description: "" },
+          { number: 2, title: "", description: "" },
+          { number: 3, title: "", description: "" },
+        ],
     image: (data.image as string) ?? "",
     statValue: ((data.stat as Record<string, unknown>)?.value as string) ?? "",
     statLabel: ((data.stat as Record<string, unknown>)?.label as string) ?? "",
@@ -2670,15 +2670,15 @@ function toGlobalStandardsDefaultValues(
     pillars:
       rawPillars.length > 0
         ? rawPillars.map((pillar) => ({
-            icon: (pillar.icon as string) ?? "spark",
-            title: (pillar.title as string) ?? "",
-            description: (pillar.description as string) ?? "",
-          }))
+          icon: (pillar.icon as string) ?? "spark",
+          title: (pillar.title as string) ?? "",
+          description: (pillar.description as string) ?? "",
+        }))
         : [
-            { icon: "tokenize", title: "Asset Tokenization", description: "" },
-            { icon: "architecture", title: "Contract Architecture", description: "" },
-            { icon: "compliance", title: "Regulatory Advisory", description: "" },
-          ],
+          { icon: "tokenize", title: "Asset Tokenization", description: "" },
+          { icon: "architecture", title: "Contract Architecture", description: "" },
+          { icon: "compliance", title: "Regulatory Advisory", description: "" },
+        ],
   };
 }
 
@@ -3137,17 +3137,17 @@ function toIndustriesGridDefaultValues(
     items:
       rawItems.length > 0
         ? rawItems.map((item) => ({
-            icon: (item.icon as string) ?? "SquareCode",
-            title: (item.title as string) ?? "",
-            description: (item.description as string) ?? "",
-          }))
+          icon: (item.icon as string) ?? "SquareCode",
+          title: (item.title as string) ?? "",
+          description: (item.description as string) ?? "",
+        }))
         : [
-            {
-              icon: "SquareCode",
-              title: "",
-              description: "",
-            },
-          ],
+          {
+            icon: "SquareCode",
+            title: "",
+            description: "",
+          },
+        ],
     partnerTitle: (partnerCard.title as string) ?? "",
     partnerDescription: (partnerCard.description as string) ?? "",
     partnerHref: (partnerCard.href as string) ?? "/contact",
@@ -3721,15 +3721,15 @@ function toContactInquiryDefaultValues(
       hqFromDb.length > 0
         ? hqFromDb
         : [
-            { icon: "spark", label: "EMERGENCY LINE", value: "+971 4 000 0000", note: "" },
-            { icon: "mail", label: "EMAIL CORRESPONDENCE", value: "inquiry@theamedical.ae", note: "" },
-            {
-              icon: "clock",
-              label: "CLINICAL SUPPORT HOURS",
-              value: "Mon - Fri: 08:00 - 18:00",
-              note: "24/7 Support for Priority Clients",
-            },
-          ],
+          { icon: "spark", label: "EMERGENCY LINE", value: "+971 4 000 0000", note: "" },
+          { icon: "mail", label: "EMAIL CORRESPONDENCE", value: "inquiry@theamedical.ae", note: "" },
+          {
+            icon: "clock",
+            label: "CLINICAL SUPPORT HOURS",
+            value: "Mon - Fri: 08:00 - 18:00",
+            note: "24/7 Support for Priority Clients",
+          },
+        ],
     hoursHeading: (data.hoursHeading as string) ?? "Regulatory Compliance Guaranteed",
     complianceText:
       (data.complianceText as string) ??
@@ -4262,29 +4262,29 @@ function toCoursesCatalogDefaultValues(
     courses:
       rawCourses.length > 0
         ? rawCourses.map((course) => ({
-            badge: (course.badge as string) ?? "",
-            category: (course.category as string) ?? "",
-            level: (course.level as string) ?? "",
-            title: (course.title as string) ?? "",
-            description: (course.description as string) ?? "",
-            skillsLines: Array.isArray(course.skills)
-              ? (course.skills as string[]).join("\n")
-              : "",
-            weeks: (course.weeks as string) ?? "",
-            image: ((course.image as string) ?? (course.iconImage as string) ?? "").trim(),
-          }))
+          badge: (course.badge as string) ?? "",
+          category: (course.category as string) ?? "",
+          level: (course.level as string) ?? "",
+          title: (course.title as string) ?? "",
+          description: (course.description as string) ?? "",
+          skillsLines: Array.isArray(course.skills)
+            ? (course.skills as string[]).join("\n")
+            : "",
+          weeks: (course.weeks as string) ?? "",
+          image: ((course.image as string) ?? (course.iconImage as string) ?? "").trim(),
+        }))
         : [
-            {
-              badge: "",
-              category: "",
-              level: "",
-              title: "",
-              description: "",
-              skillsLines: "",
-              weeks: "",
-              image: "",
-            },
-          ],
+          {
+            badge: "",
+            category: "",
+            level: "",
+            title: "",
+            description: "",
+            skillsLines: "",
+            weeks: "",
+            image: "",
+          },
+        ],
   };
 }
 
@@ -4635,28 +4635,28 @@ function toAboutVisionMissionDefaultValues(
     items:
       rawItems.length > 0
         ? rawItems.map((item) => ({
-            title: (item.title as string) ?? "",
-            description: (item.description as string) ?? "",
-            icon: (item.icon as string) ?? "",
-            iconImage: (item.iconImage as string) ?? "",
-            accentColor: (item.accentColor as string) ?? "#0b3d91",
-          }))
+          title: (item.title as string) ?? "",
+          description: (item.description as string) ?? "",
+          icon: (item.icon as string) ?? "",
+          iconImage: (item.iconImage as string) ?? "",
+          accentColor: (item.accentColor as string) ?? "#0b3d91",
+        }))
         : [
-            {
-              title: "Our Mission",
-              description: "",
-              icon: "Zap",
-              iconImage: "",
-              accentColor: "#0b3d91",
-            },
-            {
-              title: "Our Vision",
-              description: "",
-              icon: "Eye",
-              iconImage: "",
-              accentColor: "#c8a96a",
-            },
-          ],
+          {
+            title: "Our Mission",
+            description: "",
+            icon: "Zap",
+            iconImage: "",
+            accentColor: "#0b3d91",
+          },
+          {
+            title: "Our Vision",
+            description: "",
+            icon: "Eye",
+            iconImage: "",
+            accentColor: "#c8a96a",
+          },
+        ],
     visionTitle:
       ((data.vision as Record<string, unknown> | undefined)?.title as string) ??
       "VISION 2030",
@@ -4712,9 +4712,9 @@ export function AboutVisionMissionSectionForm({
         action:
           values.visionActionLabel.trim() && values.visionActionHref.trim()
             ? {
-                label: values.visionActionLabel.trim(),
-                href: values.visionActionHref.trim(),
-              }
+              label: values.visionActionLabel.trim(),
+              href: values.visionActionHref.trim(),
+            }
             : undefined,
       },
     });
@@ -4903,10 +4903,10 @@ function toAboutFrameworkDefaultValues(
     pillars:
       rawPillars.length > 0
         ? rawPillars.map((item) => ({
-            letter: (item.letter as string) ?? "",
-            title: (item.title as string) ?? "",
-            description: (item.description as string) ?? "",
-          }))
+          letter: (item.letter as string) ?? "",
+          title: (item.title as string) ?? "",
+          description: (item.description as string) ?? "",
+        }))
         : fallbackPillars,
   };
 }
@@ -5202,66 +5202,66 @@ function toAboutValuesDefaultValues(
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[0]
-              ?.value
+            ?.value
           : "0.4MS") ?? "",
       ),
     reachMetric1Label:
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[0]
-              ?.label
+            ?.label
           : "LOCAL LATENCY") ?? "",
       ),
     reachMetric2Value:
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[1]
-              ?.value
+            ?.value
           : "500PB") ?? "",
       ),
     reachMetric2Label:
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[1]
-              ?.label
+            ?.label
           : "DATA MANAGED") ?? "",
       ),
     reachMetric3Value:
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[2]
-              ?.value
+            ?.value
           : "128-BIT") ?? "",
       ),
     reachMetric3Label:
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[2]
-              ?.label
+            ?.label
           : "ENCRYPTION STANDARD") ?? "",
       ),
     reachMetric4Value:
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[3]
-              ?.value
+            ?.value
           : "24/7") ?? "",
       ),
     reachMetric4Label:
       String(
         (Array.isArray((data.reach as Record<string, unknown> | undefined)?.metrics)
           ? ((data.reach as Record<string, unknown>).metrics as Array<Record<string, unknown>>)[3]
-              ?.label
+            ?.label
           : "THREAT MONITORING") ?? "",
       ),
     items:
       rawItems.length > 0
         ? rawItems.map((item) => ({
-            title: (item.title as string) ?? "",
-            description: (item.description as string) ?? "",
-            icon: (item.icon as string) ?? "",
-            iconImage: (item.iconImage as string) ?? "",
-          }))
+          title: (item.title as string) ?? "",
+          description: (item.description as string) ?? "",
+          icon: (item.icon as string) ?? "",
+          iconImage: (item.iconImage as string) ?? "",
+        }))
         : [{ title: "", description: "", icon: "", iconImage: "" }],
   };
 }
@@ -5944,11 +5944,11 @@ function toAboutLeadershipDefaults(data: Record<string, unknown>): AboutLeadersh
     members:
       members.length > 0
         ? members.map((member) => ({
-            name: (member.name as string) ?? "",
-            role: (member.role as string) ?? "",
-            bio: (member.bio as string) ?? "",
-            image: (member.image as string) ?? "",
-          }))
+          name: (member.name as string) ?? "",
+          role: (member.role as string) ?? "",
+          bio: (member.bio as string) ?? "",
+          image: (member.image as string) ?? "",
+        }))
         : [{ name: "", role: "", bio: "", image: "" }],
   };
 }
@@ -6223,10 +6223,10 @@ function toProjectsGridDefaultValues(data: Record<string, unknown>): ProjectsGri
     items:
       items.length > 0
         ? items.map((item) => ({
-            category: (item.category as string) ?? "",
-            title: (item.title as string) ?? "",
-            image: (item.image as string) ?? "",
-          }))
+          category: (item.category as string) ?? "",
+          title: (item.title as string) ?? "",
+          image: (item.image as string) ?? "",
+        }))
         : [{ category: "", title: "", image: "" }],
   };
 }
@@ -6391,17 +6391,17 @@ function toProjectsIntegrityDefaultValues(data: Record<string, unknown>): Projec
     items:
       items.length > 0
         ? items.map((item) => ({
-            icon: (item.icon as string) ?? "verified",
-            title: (item.title as string) ?? "",
-            description: (item.description as string) ?? "",
-          }))
+          icon: (item.icon as string) ?? "verified",
+          title: (item.title as string) ?? "",
+          description: (item.description as string) ?? "",
+        }))
         : [
-            {
-              icon: "verified",
-              title: "",
-              description: "",
-            },
-          ],
+          {
+            icon: "verified",
+            title: "",
+            description: "",
+          },
+        ],
   };
 }
 

@@ -1,6 +1,8 @@
+import AboutMissionIcon from "@/components/sections/about/AboutMissionIcon";
+
 const ICONS = ["buy", "sell", "lease", "invest"] as const;
 
-export type ServicesConsultingIconName = (typeof ICONS)[number];
+export type ServicesConsultingIconName = (typeof ICONS)[number] | string;
 
 export default function ServicesConsultingIcon({
   name,
@@ -65,5 +67,7 @@ export default function ServicesConsultingIcon({
           />
         </svg>
       );
+    default:
+      return <AboutMissionIcon name={name} className={className} />;
   }
 }

@@ -25,22 +25,17 @@ export const ADAM_HOME_SECTION_ORDER: Record<(typeof ADAM_HOME_SECTION_TYPES)[nu
   cta: 5,
 };
 
-import {
-  adamHomeHeroFeatureCardDefaults,
-} from "@/data/thea-hero-feature-icon-options";
+// removed adamHomeHeroFeatureCardDefaults import
 
 export const adamHomeHeroDefaults = {
   badge: "Luxury Real Estate LLC",
   title: ["Find Your Dream Property"],
   description:
     "Experience the pinnacle of luxury living with Staynex Real Estate LLC. Curating the world's most prestigious addresses.",
-  primaryAction: { label: "Explore Properties", href: "/properties" },
-  secondaryAction: { label: "Get in Touch", href: "/contact" },
   backgroundImage:
     "https://images.unsplash.com/photo-1600047509807-ba8f99d2cd7e?auto=format&fit=crop&w=1280&h=684&q=80",
   overlayLabel: "",
   overlayText: "",
-  featureCards: adamHomeHeroFeatureCardDefaults,
 };
 
 export const ADAM_HOME_SECTION_DEFAULTS: Record<
@@ -63,23 +58,19 @@ function upper(value: unknown) {
   return String(value ?? "").toUpperCase();
 }
 
+function hasValidHomeHeroData(data: Record<string, unknown>): boolean {
+  const title = Array.isArray(data.title) ? data.title : [];
+  const hasTitle = title.some((line) => String(line ?? "").trim().length > 0);
+  const hasDescription = String(data.description ?? "").trim().length > 0;
+  return hasTitle && hasDescription;
+}
+
 export function isLegacyHomeHeroData(data: Record<string, unknown>): boolean {
   const badge = upper(data.badge);
   const title = JSON.stringify(data.title ?? []).toUpperCase();
   const description = upper(data.description);
   const backgroundImage = String(data.backgroundImage ?? "");
-  const featureCards = data.featureCards;
-  const missingCards =
-    !Array.isArray(featureCards) ||
-    featureCards.length === 0 ||
-    featureCards.some(
-      (card) =>
-        !card ||
-        typeof card !== "object" ||
-        !String((card as { title?: string }).title ?? "").trim(),
-    );
   return (
-    missingCards ||
     badge.includes("MOHAP") ||
     badge.includes("ENTERPRISE GRADE") ||
     badge.includes("TRUSTWORTHY HEALTHCARE") ||
@@ -150,12 +141,6 @@ function isLegacyHomeTestimonialsData(data: Record<string, unknown>): boolean {
     items.includes("JOHN DAVIS") ||
     items.includes("LINDA MILLER")
   );
-}
-
-function isStaynexHomeHeroData(data: Record<string, unknown>): boolean {
-  const title = JSON.stringify(data.title ?? []).toUpperCase();
-  const description = upper(data.description);
-  return title.includes("DREAM PROPERTY") && description.includes("STAYNEX");
 }
 
 function isStaynexHomeServicesData(data: Record<string, unknown>): boolean {
@@ -249,7 +234,7 @@ function shouldUseStaynexHomeDefaults(
 
   switch (type) {
     case "hero":
-      return !isStaynexHomeHeroData(data);
+      return !hasValidHomeHeroData(data);
     case "homeServicesGrid":
       return !isStaynexHomeServicesData(data);
     case "homeSpecialists":

@@ -1,8 +1,11 @@
 "use client";
 
 import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
-import HeroFeatureIcon from "@/components/sections/home/HeroFeatureIcon";
-import { THEA_HERO_FEATURE_ICON_OPTIONS } from "@/data/thea-hero-feature-icon-options";
+import StaynexContactIcon from "@/components/icons/StaynexContactIcon";
+import {
+  STAYNEX_CONTACT_ICON_OPTIONS,
+  normalizeStaynexContactIcon,
+} from "@/data/staynex-contact-icon-options";
 
 type Props = {
   value: unknown;
@@ -10,15 +13,19 @@ type Props = {
 };
 
 export default function ContactHqIconPicker({ value, onChange }: Props) {
+  const normalized = normalizeStaynexContactIcon(String(value ?? ""));
+
   return (
     <label>
       <span className="admin-field-label">Icon</span>
       <TheaHomeIconPicker
-        value={value}
-        onChange={onChange}
-        options={THEA_HERO_FEATURE_ICON_OPTIONS}
+        value={normalized}
+        onChange={(next) => onChange(normalizeStaynexContactIcon(next))}
+        options={STAYNEX_CONTACT_ICON_OPTIONS}
         fallbackKey="location"
-        renderIcon={(name, className) => <HeroFeatureIcon name={name} className={className} />}
+        renderIcon={(name, className) => (
+          <StaynexContactIcon name={name} className={className} size={20} />
+        )}
       />
     </label>
   );

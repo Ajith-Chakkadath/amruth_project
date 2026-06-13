@@ -3,15 +3,22 @@
 import { useState } from "react";
 import type { z } from "zod";
 import type { contactInquiryDataSchema } from "@/schemas/sections";
-import HeroFeatureIcon from "@/components/sections/home/HeroFeatureIcon";
+import StaynexContactIcon from "@/components/icons/StaynexContactIcon";
+import { normalizeStaynexContactIcon } from "@/data/staynex-contact-icon-options";
 import { theaContactInquiryDefaults } from "@/data/thea-contact-sections";
+import {
+  mapApiValidationToFieldErrors,
+  type ContactFormFieldErrors,
+  type ContactFormFieldKey,
+  validateContactFormInput,
+} from "@/lib/contact-form-validation";
 
 type ContactInquiryContent = z.infer<typeof contactInquiryDataSchema>;
 
 const DEFAULT_HERO_IMAGE = theaContactInquiryDefaults.heroBackgroundImage;
 
 function ContactDetailIcon({ icon, className }: { icon: string; className?: string }) {
-  return <HeroFeatureIcon name={icon} className={className} />;
+  return <StaynexContactIcon name={icon} className={className} size={22} />;
 }
 
 function SocialIcon({ platform }: { platform: string }) {
@@ -40,16 +47,17 @@ function SocialIcon({ platform }: { platform: string }) {
 }
 
 function isMailIcon(icon: string) {
-  return icon === "mail" || icon === "email";
+  return normalizeStaynexContactIcon(icon) === "mail";
 }
 
 function isPhoneIcon(icon: string) {
-  return icon === "phone" || icon === "phoneHandset";
+  return normalizeStaynexContactIcon(icon) === "phone";
 }
 
 export default function ContactInquirySection({ content }: { content: ContactInquiryContent }) {
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [feedback, setFeedback] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<ContactFormFieldErrors>({});
 
   const defaults = theaContactInquiryDefaults;
   const formFields = { ...defaults.formFields, ...content.formFields };
@@ -84,29 +92,58 @@ export default function ContactInquirySection({ content }: { content: ContactInq
   const requirementLabel = formFields.interestLabel?.trim() || "Requirement Type";
   const detailsLabel = formFields.messageLabel?.trim() || "Details";
 
+  function clearFieldError(field: ContactFormFieldKey) {
+    setFieldErrors((current) => {
+      if (!current[field]) return current;
+      const next = { ...current };
+      delete next[field];
+      return next;
+    });
+  }
+
+  function fieldClass(field: ContactFormFieldKey) {
+    return fieldErrors[field]
+      ? "staynex-contact__input is-invalid"
+      : "staynex-contact__input";
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("loading");
     const form = e.currentTarget;
     const fd = new FormData(form);
-    const body = {
-      name: String(fd.get("fullName") ?? "").trim(),
-      email: String(fd.get("email") ?? ""),
-      phone: String(fd.get("phone") ?? ""),
-      company: "",
-      inquiryType: String(fd.get("requirementType") ?? ""),
-      message: String(fd.get("details") ?? ""),
+    const input = {
+      fullName: String(fd.get("fullName") ?? "").trim(),
+      phone: String(fd.get("phone") ?? "").trim(),
+      email: String(fd.get("email") ?? "").trim(),
+      requirementType: String(fd.get("requirementType") ?? "").trim(),
+      details: String(fd.get("details") ?? "").trim(),
     };
+
+    const validation = validateContactFormInput(input);
+    if (!validation.ok) {
+      setStatus("err");
+      setFieldErrors(validation.errors);
+      setFeedback("");
+      return;
+    }
+
+    setStatus("loading");
+    setFieldErrors({});
+    setFeedback("");
 
     try {
       const res = await fetch("/api/v1/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        body: JSON.stringify(validation.data),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         setStatus("err");
+        const apiErrors = mapApiValidationToFieldErrors(json?.error?.details);
+        if (Object.keys(apiErrors).length > 0) {
+          setFieldErrors(apiErrors);
+        }
         setFeedback(
           (json?.error?.message as string) ||
             formFields.errorMessage ||
@@ -248,12 +285,21 @@ export default function ContactInquirySection({ content }: { content: ContactInq
                     <input
                       name="fullName"
                       type="text"
-                      required
                       autoComplete="name"
-                      className="staynex-contact__input"
+                      className={fieldClass("fullName")}
                       placeholder={formFields.fullNamePlaceholder}
+                      minLength={2}
+                      maxLength={100}
+                      aria-invalid={Boolean(fieldErrors.fullName)}
+                      aria-describedby={fieldErrors.fullName ? "contact-fullName-error" : undefined}
+                      onChange={() => clearFieldError("fullName")}
                       suppressHydrationWarning
                     />
+                    {fieldErrors.fullName ? (
+                      <p id="contact-fullName-error" className="staynex-contact__field-error">
+                        {fieldErrors.fullName}
+                      </p>
+                    ) : null}
                   </label>
                   <label className="staynex-contact__field">
                     <span className="staynex-contact__label">{phoneLabel}</span>
@@ -261,10 +307,22 @@ export default function ContactInquirySection({ content }: { content: ContactInq
                       name="phone"
                       type="tel"
                       autoComplete="tel"
-                      className="staynex-contact__input"
+                      className={fieldClass("phone")}
                       placeholder={formFields.phonePlaceholder}
+                      aria-invalid={Boolean(fieldErrors.phone)}
+                      aria-describedby={fieldErrors.phone ? "contact-phone-error" : undefined}
+                      onChange={() => clearFieldError("phone")}
                       suppressHydrationWarning
                     />
+                    {fieldErrors.phone ? (
+                      <p id="contact-phone-error" className="staynex-contact__field-error">
+                        {fieldErrors.phone}
+                      </p>
+                    ) : (
+                      <p className="staynex-contact__field-hint">
+                        Include country code, e.g. +971456789012
+                      </p>
+                    )}
                   </label>
                 </div>
 
@@ -273,12 +331,19 @@ export default function ContactInquirySection({ content }: { content: ContactInq
                   <input
                     name="email"
                     type="email"
-                    required
                     autoComplete="email"
-                    className="staynex-contact__input"
+                    className={fieldClass("email")}
                     placeholder={formFields.workEmailPlaceholder}
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
+                    onChange={() => clearFieldError("email")}
                     suppressHydrationWarning
                   />
+                  {fieldErrors.email ? (
+                    <p id="contact-email-error" className="staynex-contact__field-error">
+                      {fieldErrors.email}
+                    </p>
+                  ) : null}
                 </label>
 
                 <label className="staynex-contact__field">
@@ -286,9 +351,13 @@ export default function ContactInquirySection({ content }: { content: ContactInq
                   <span className="staynex-contact__select-wrap">
                     <select
                       name="requirementType"
-                      required
-                      className="staynex-contact__input staynex-contact__select"
+                      className={`${fieldClass("requirementType")} staynex-contact__select`}
                       defaultValue=""
+                      aria-invalid={Boolean(fieldErrors.requirementType)}
+                      aria-describedby={
+                        fieldErrors.requirementType ? "contact-requirementType-error" : undefined
+                      }
+                      onChange={() => clearFieldError("requirementType")}
                       suppressHydrationWarning
                     >
                       <option value="" disabled>
@@ -301,18 +370,34 @@ export default function ContactInquirySection({ content }: { content: ContactInq
                       ))}
                     </select>
                   </span>
+                  {fieldErrors.requirementType ? (
+                    <p id="contact-requirementType-error" className="staynex-contact__field-error">
+                      {fieldErrors.requirementType}
+                    </p>
+                  ) : null}
                 </label>
 
                 <label className="staynex-contact__field">
                   <span className="staynex-contact__label">{detailsLabel}</span>
                   <textarea
                     name="details"
-                    required
                     rows={5}
-                    className="staynex-contact__input staynex-contact__textarea"
+                    minLength={20}
+                    maxLength={1000}
+                    className={`${fieldClass("details")} staynex-contact__textarea`}
                     placeholder={formFields.messagePlaceholder}
+                    aria-invalid={Boolean(fieldErrors.details)}
+                    aria-describedby={fieldErrors.details ? "contact-details-error" : undefined}
+                    onChange={() => clearFieldError("details")}
                     suppressHydrationWarning
                   />
+                  {fieldErrors.details ? (
+                    <p id="contact-details-error" className="staynex-contact__field-error">
+                      {fieldErrors.details}
+                    </p>
+                  ) : (
+                    <p className="staynex-contact__field-hint">Minimum 20 characters.</p>
+                  )}
                 </label>
 
                 <button

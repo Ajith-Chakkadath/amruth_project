@@ -160,6 +160,7 @@ export default function ImageUploadField({
           id={inputId}
           name={name}
           value={value}
+          suppressHydrationWarning
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
         />
@@ -170,6 +171,7 @@ export default function ImageUploadField({
         <input
           type="file"
           accept="image/*"
+          suppressHydrationWarning
           onChange={(e) => {
             void handleFileChange(e.target.files?.[0] ?? null);
             e.currentTarget.value = "";

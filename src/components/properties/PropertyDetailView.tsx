@@ -127,6 +127,12 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
   const locationDetail = property.locationDetail ?? {};
   const mapImage = locationDetail.mapImage?.trim();
   const mapEmbedUrl = locationDetail.mapEmbedUrl?.trim();
+  const pinLabel = locationDetail.pinLabel?.trim() || property.name;
+  const mapsUrl =
+    locationDetail.mapsUrl?.trim() ||
+    (address
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+      : undefined);
 
   const features = [
     {
@@ -206,7 +212,7 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
             <header className="staynex-property-detail__header">
               <div className="staynex-property-detail__heading">
                 <h1 className="staynex-property-detail__title">{property.name}</h1>
-                <p className="staynex-property-detail__location">
+                <p className="staynex-property-detail__header-location">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
                     <path
                       d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"
@@ -353,47 +359,65 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
         <section className="staynex-property-detail__location">
           <h2 className="staynex-property-detail__section-title">Location</h2>
           <div className="staynex-property-detail__map">
-            {mapEmbedUrl ? (
+            {mapImage ? (
+              <img
+                className="staynex-property-detail__map-media"
+                src={mapImage}
+                alt=""
+                width={1200}
+                height={480}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : mapEmbedUrl ? (
               <iframe
+                className="staynex-property-detail__map-media"
                 title={`Map for ${property.name}`}
                 src={mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
-            ) : mapImage ? (
-              <img src={mapImage} alt="" width={1200} height={480} loading="lazy" decoding="async" />
             ) : (
-              <div className="staynex-property-detail__map-fallback" aria-hidden="true" />
+              <div
+                className="staynex-property-detail__map-fallback staynex-property-detail__map-media"
+                aria-hidden="true"
+              />
             )}
-            {locationDetail.pinLabel ? (
+
+            {pinLabel ? (
               <div className="staynex-property-detail__map-pin">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
                   <path
                     d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"
                     stroke="currentColor"
                     strokeWidth="1.5"
                   />
-                  <circle cx="12" cy="11" r="2" stroke="currentColor" strokeWidth="1.5" />
+                  <circle cx="12" cy="11" r="2.5" fill="currentColor" stroke="none" />
                 </svg>
-                {locationDetail.pinLabel}
+                <span>{pinLabel}</span>
               </div>
             ) : null}
-            <div className="staynex-property-detail__map-bar">
-              {locationDetail.distances ? (
-                <p className="staynex-property-detail__map-distances">{locationDetail.distances}</p>
-              ) : null}
-              {locationDetail.mapsUrl ? (
-                <a
-                  className="staynex-property-detail__map-link"
-                  href={locationDetail.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open in Maps
-                </a>
-              ) : null}
-            </div>
+
+            {locationDetail.distances || mapsUrl ? (
+              <div className="staynex-property-detail__map-bar">
+                {locationDetail.distances ? (
+                  <p className="staynex-property-detail__map-distances">{locationDetail.distances}</p>
+                ) : (
+                  <span className="staynex-property-detail__map-distances">{address}</span>
+                )}
+                {mapsUrl ? (
+                  <a
+                    className="staynex-property-detail__map-link"
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open in Maps
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </section>
       </div>

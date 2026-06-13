@@ -49,6 +49,7 @@ export default function ContactLeadsClient() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const loadLeads = useCallback(async () => {
     setLoading(true);
@@ -87,6 +88,34 @@ export default function ContactLeadsClient() {
     e.preventDefault();
     setPage(1);
     setQuery(searchInput);
+  }
+
+  async function handleDelete(item: ContactLeadItem) {
+    const confirmed = window.confirm(
+      `Delete inquiry from ${item.name}? This cannot be undone.`,
+    );
+    if (!confirmed) return;
+
+    setDeletingId(item.id);
+    setError("");
+    try {
+      const res = await fetch(`/api/v1/admin/contact-leads/${item.id}`, {
+        method: "DELETE",
+      });
+      const json = (await res.json()) as { error?: { message?: string } };
+      if (!res.ok) {
+        setError(json.error?.message ?? "Failed to delete inquiry");
+        return;
+      }
+      if (expandedId === item.id) {
+        setExpandedId(null);
+      }
+      await loadLeads();
+    } catch {
+      setError("Network error while deleting inquiry");
+    } finally {
+      setDeletingId(null);
+    }
   }
 
   return (
@@ -157,12 +186,13 @@ export default function ContactLeadsClient() {
                 <th>Phone</th>
                 <th>Requirement</th>
                 <th>Details</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {!loading && items.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="admin-inquiries__empty">
+                  <td colSpan={7} className="admin-inquiries__empty">
                     No inquiries found.
                   </td>
                 </tr>
@@ -195,6 +225,16 @@ export default function ContactLeadsClient() {
                       {isExpanded ? (
                         <p className="admin-inquiries__message">{item.message}</p>
                       ) : null}
+                    </td>
+                    <td data-label="Actions">
+                      <button
+                        type="button"
+                        className="admin-button-secondary admin-inquiries__delete-btn"
+                        disabled={deletingId === item.id || loading}
+                        onClick={() => void handleDelete(item)}
+                      >
+                        {deletingId === item.id ? "Deleting…" : "Delete"}
+                      </button>
                     </td>
                   </tr>
                 );

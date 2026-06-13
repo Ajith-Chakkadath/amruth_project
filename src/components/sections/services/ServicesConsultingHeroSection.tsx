@@ -32,7 +32,7 @@ export default function ServicesConsultingHeroSection({ content }: { content: Co
             src={backgroundImage || FALLBACK_IMAGE}
             alt=""
             width={1800}
-            height={560}
+            height={380}
             decoding="async"
             fetchPriority="high"
           />

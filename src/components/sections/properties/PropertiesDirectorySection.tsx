@@ -396,6 +396,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
             className="staynex-listings__input"
             placeholder={locationPlaceholder}
             value={filters.location}
+            suppressHydrationWarning
             onChange={(event) => {
               setFilters((prev) => ({ ...prev, location: event.target.value }));
               resetPage();
@@ -412,6 +413,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
             className="staynex-listings__input staynex-listings__input--compact"
             placeholder={priceMinPlaceholder}
             value={filters.priceMin}
+            suppressHydrationWarning
             onChange={(event) => {
               setFilters((prev) => ({ ...prev, priceMin: event.target.value }));
               resetPage();
@@ -425,6 +427,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
             className="staynex-listings__input staynex-listings__input--compact"
             placeholder={priceMaxPlaceholder}
             value={filters.priceMax}
+            suppressHydrationWarning
             onChange={(event) => {
               setFilters((prev) => ({ ...prev, priceMax: event.target.value }));
               resetPage();
@@ -447,6 +450,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
                   <input
                     type="checkbox"
                     checked={checked}
+                    suppressHydrationWarning
                     onChange={() => togglePropertyType(type.id)}
                   />
                   <span>{type.label}</span>
@@ -507,6 +511,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
               {/* <span className="sr-only">Sort listings</span> */}
               <select
                 value={sortBy}
+                suppressHydrationWarning
                 onChange={(event) => {
                   setSortBy(event.target.value);
                   resetPage();

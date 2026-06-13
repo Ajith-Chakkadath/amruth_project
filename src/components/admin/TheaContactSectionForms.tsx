@@ -6,6 +6,7 @@ import ContactHqIconPicker from "@/components/admin/ContactHqIconPicker";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
 import { theaContactInquiryDefaults } from "@/data/thea-contact-sections";
+import { normalizeStaynexContactIcon } from "@/data/staynex-contact-icon-options";
 
 type SectionFormProps = {
   section: { id: string; type: string; order: number; data: Record<string, unknown> };
@@ -54,8 +55,7 @@ type FormValues = {
   successMessage: string;
   errorMessage: string;
   matrixLabel: string;
-  matrixTitle: string;
-  matrixSubtitle: string;
+  matrixAddress: string;
   matrixMapImage: string;
   matrixMapEmbedUrl: string;
   matrixLinkLabel: string;
@@ -75,7 +75,7 @@ function toFormValues(data: Record<string, unknown>): FormValues {
   const hqContacts = (
     (data.hqContacts as Array<Record<string, unknown>>) ?? theaContactInquiryDefaults.hqContacts
   ).map((item) => ({
-    icon: (item.icon as string) ?? "location",
+    icon: normalizeStaynexContactIcon((item.icon as string) ?? "location"),
     label: (item.label as string) ?? "",
     value: (item.value as string) ?? "",
     note: (item.note as string) ?? "",
@@ -121,8 +121,10 @@ function toFormValues(data: Record<string, unknown>): FormValues {
     successMessage: (formFields.successMessage as string) ?? "",
     errorMessage: (formFields.errorMessage as string) ?? "",
     matrixLabel: (matrix.label as string) ?? "",
-    matrixTitle: (matrix.title as string) ?? "",
-    matrixSubtitle: (matrix.subtitle as string) ?? "",
+    matrixAddress: [matrix.title, matrix.subtitle]
+      .map((line) => String(line ?? "").trim())
+      .filter(Boolean)
+      .join("\n"),
     matrixMapImage: (matrix.mapImage as string) ?? "",
     matrixMapEmbedUrl: (matrix.mapEmbedUrl as string) ?? "",
     matrixLinkLabel: (matrix.linkLabel as string) ?? "",
@@ -174,7 +176,7 @@ export function ContactInquirySectionForm({
           .map((line) => line.trim())
           .filter(Boolean);
         return {
-          icon: item.icon,
+          icon: normalizeStaynexContactIcon(item.icon),
           label: item.label.trim(),
           value: item.value.trim(),
           note: item.note.trim(),
@@ -209,8 +211,16 @@ export function ContactInquirySectionForm({
         .filter(Boolean),
       locationMatrix: {
         label: values.matrixLabel.trim(),
-        title: values.matrixTitle.trim(),
-        subtitle: values.matrixSubtitle.trim(),
+        title: values.matrixAddress
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)[0] ?? "",
+        subtitle: values.matrixAddress
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .slice(1)
+          .join("\n"),
         mapImage: values.matrixMapImage.trim(),
         mapEmbedUrl: values.matrixMapEmbedUrl.trim(),
         linkLabel: values.matrixLinkLabel.trim(),
@@ -254,6 +264,10 @@ export function ContactInquirySectionForm({
 
       <div className="admin-section-group">
         <h3>Our Office</h3>
+        <p className="admin-muted" style={{ marginTop: 0 }}>
+          Choose location, phone, email, or business-hours icons — the same set used on the live
+          contact page and site footer.
+        </p>
         <label>
           Section heading
           <input {...register("hqHeading", { required: true })} />
@@ -416,15 +430,15 @@ export function ContactInquirySectionForm({
         <h3>Map</h3>
         <label>
           Map pin title
-          <input {...register("matrixLabel", { required: true })} />
+          <input {...register("matrixLabel", { required: true })} placeholder="Staynex Headquarters" />
         </label>
         <label>
-          Address line 1
-          <input {...register("matrixTitle", { required: true })} />
-        </label>
-        <label>
-          Address line 2
-          <input {...register("matrixSubtitle", { required: true })} />
+          Address
+          <textarea
+            rows={2}
+            {...register("matrixAddress", { required: true })}
+            placeholder="123 Luxury Way, Beverly Hills, CA 90210"
+          />
         </label>
         <label>
           Google Maps embed URL

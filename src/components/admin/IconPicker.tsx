@@ -131,8 +131,8 @@ export default function IconPicker({ value, onChange, options }: Props) {
 
   const availableOptions = options?.length
     ? options
-        .map((name) => ICON_OPTIONS.find((opt) => opt.name === name))
-        .filter((opt): opt is { name: string; Icon: LucideIcon } => Boolean(opt))
+      .map((name) => ICON_OPTIONS.find((opt) => opt.name === name))
+      .filter((opt): opt is { name: string; Icon: LucideIcon } => Boolean(opt))
     : ICON_OPTIONS;
 
   const iconEntries = availableOptions.filter((option) =>

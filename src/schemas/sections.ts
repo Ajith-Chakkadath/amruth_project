@@ -32,8 +32,8 @@ export const heroDataSchema = z.object({
   title: z.array(z.string()),
   lede: z.string().optional(),
   description: z.string(),
-  primaryAction: z.object({ label: z.string(), href: z.string() }),
-  secondaryAction: z.object({ label: z.string(), href: z.string() }),
+  primaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
+  secondaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
   backgroundImage: z.string().optional(),
   overlayLabel: z.string().optional(),
   overlayText: z.string().optional(),
@@ -544,7 +544,7 @@ export const servicesConsultingHeroDataSchema = z.object({
 });
 
 const servicesConsultingCardSchema = z.object({
-  icon: z.enum(["buy", "sell", "lease", "invest"]),
+  icon: z.string(),
   title: z.string(),
   description: z.string(),
   features: z.array(z.string()).min(1).max(6),
