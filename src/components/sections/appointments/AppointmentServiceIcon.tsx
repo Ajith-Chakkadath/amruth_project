@@ -1,5 +1,71 @@
+import type { ComponentType } from "react";
+import {
+  Activity,
+  Ambulance,
+  Baby,
+  Bandage,
+  Bone,
+  Brain,
+  Building2,
+  Calendar,
+  CircleCheck,
+  Clock,
+  Cross,
+  Dumbbell,
+  Heart,
+  HeartPulse,
+  Hospital,
+  Leaf,
+  Microscope,
+  Pill,
+  Shield,
+  ShieldCheck,
+  Stethoscope,
+  Syringe,
+  TestTube,
+  Thermometer,
+  UserCheck,
+  type LucideProps,
+} from "lucide-react";
+import AppointmentToothIcon from "@/components/icons/AppointmentToothIcon";
 import ServicesCapabilityIcon from "@/components/sections/services/ServicesCapabilityIcon";
-import { getAppointmentServiceGlyph } from "@/components/icons/appointment-service-reference-glyphs";
+
+const LUCIDE_MAP: Record<string, ComponentType<LucideProps>> = {
+  consultation: Stethoscope,
+  general: Stethoscope,
+  stethoscope: Stethoscope,
+  dental: AppointmentToothIcon,
+  tooth: AppointmentToothIcon,
+  physio: Dumbbell,
+  rehabilitation: Dumbbell,
+  rehab: Dumbbell,
+  dumbbell: Dumbbell,
+  heartPulse: HeartPulse,
+  vaccine: Syringe,
+  vaccination: Syringe,
+  syringe: Syringe,
+  activity: Activity,
+  heart: Heart,
+  pill: Pill,
+  ambulance: Ambulance,
+  hospital: Hospital,
+  building2: Building2,
+  microscope: Microscope,
+  brain: Brain,
+  bandage: Bandage,
+  bone: Bone,
+  baby: Baby,
+  cross: Cross,
+  testTube: TestTube,
+  thermometer: Thermometer,
+  leaf: Leaf,
+  shield: Shield,
+  shieldCheck: ShieldCheck,
+  userCheck: UserCheck,
+  circleCheck: CircleCheck,
+  clock: Clock,
+  calendar: Calendar,
+};
 
 type AppointmentServiceIconProps = {
   name?: string;
@@ -8,19 +74,17 @@ type AppointmentServiceIconProps = {
 
 export default function AppointmentServiceIcon({ name, className }: AppointmentServiceIconProps) {
   const key = name?.trim() || "consultation";
-  const glyph = getAppointmentServiceGlyph(key);
+  const LucideIcon = LUCIDE_MAP[key] ?? LUCIDE_MAP[key.toLowerCase()];
 
-  if (glyph) {
+  if (LucideIcon) {
     return (
-      <svg
+      <LucideIcon
         className={className}
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-      >
-        {glyph}
-      </svg>
+        strokeWidth={1.75}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     );
   }
 

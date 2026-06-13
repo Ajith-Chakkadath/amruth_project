@@ -1,17 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { normalizeSitePath } from "@/lib/site-path";
+import { normalizeSiteNavHref, parseSiteNavHref } from "@/lib/site-path";
+import SiteNavLink from "@/components/layout/SiteNavLink";
 import AdamClinicBrandIcon from "@/components/brand/AdamClinicBrandIcon";
 import { defaultHeaderActions, defaultHeaderBrand } from "@/data/site-defaults";
 
 export type NavItem = { label: string; href: string; active?: boolean };
 
 function isActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const targetPath = parseSiteNavHref(href).pathname || href;
+  if (targetPath === "/") return pathname === "/";
+  return pathname === targetPath || pathname.startsWith(`${targetPath}/`);
 }
 
 const CENTER_NAV = [
@@ -67,7 +68,7 @@ export default function SiteHeader({
     if (found) {
       return {
         label: found.label.trim() || label,
-        href: normalizeSitePath(found.href, href),
+        href: normalizeSiteNavHref(found.href, href),
       };
     }
     return { label, href };
@@ -76,7 +77,7 @@ export default function SiteHeader({
   const brand = brandTitle.trim() || defaultHeaderBrand;
   const bookNowLabel =
     headerActions?.inquireLabel?.trim() || defaultHeaderActions.inquireLabel;
-  const bookNowHref = normalizeSitePath(
+  const bookNowHref = normalizeSiteNavHref(
     headerActions?.inquireHref ?? defaultHeaderActions.inquireHref,
     "/contact?apply=1",
   );
@@ -85,10 +86,10 @@ export default function SiteHeader({
     <header className="site-header site-header--institutional site-header--thea site-header--adam">
       <div className="site-header__shell section-shell">
         <div className="site-header__inner">
-          <Link className="brand" href="/" aria-label={`${brand} home`}>
+          <SiteNavLink className="brand" href="/" aria-label={`${brand} home`}>
             <AdamClinicBrandIcon className="brand__icon brand__icon--medkit" size={36} />
             <span className="brand__title">{brand}</span>
-          </Link>
+          </SiteNavLink>
 
           <nav
             className={`site-nav site-nav--institutional site-nav--center${isMenuOpen ? " is-open" : ""}`}
@@ -98,7 +99,7 @@ export default function SiteHeader({
             {displayNavItems.map((item) => {
               const active = isActive(pathname, item.href);
               return (
-                <Link
+                <SiteNavLink
                   key={item.label}
                   className={`site-nav__link${active ? " site-nav__link--active" : ""}`}
                   href={item.href}
@@ -106,25 +107,25 @@ export default function SiteHeader({
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.label}
-                </Link>
+                </SiteNavLink>
               );
             })}
 
             <div className="site-nav__mobile-actions">
-              <Link
+              <SiteNavLink
                 className="site-header__inquire-btn site-header__inquire-btn--mobile"
                 href={bookNowHref}
                 onClick={() => setIsMenuOpen(false)}
               >
                 {bookNowLabel}
-              </Link>
+              </SiteNavLink>
             </div>
           </nav>
 
           <div className="site-header__actions">
-            <Link className="site-header__inquire-btn" href={bookNowHref}>
+            <SiteNavLink className="site-header__inquire-btn" href={bookNowHref}>
               {bookNowLabel}
-            </Link>
+            </SiteNavLink>
 
             <button
               suppressHydrationWarning

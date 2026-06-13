@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import EmergencyAsteriskIcon from "@/components/icons/EmergencyAsteriskIcon";
+import SitePhoneIcon from "@/components/icons/SitePhoneIcon";
 import { THEA_SERVICES_CAPABILITY_ICONS } from "@/data/thea-services-icon-options";
 import { THEA_INSTITUTION_ICON_OPTIONS } from "@/data/thea-home-icon-options";
 import { THEA_WHY_CHOOSE_ICON_OPTIONS } from "@/data/thea-home-icon-options";
@@ -31,16 +32,6 @@ const HERO_ICONS: Record<string, ReactNode> = {
       />
       <circle cx="17" cy="17" r="3.5" stroke="currentColor" strokeWidth="1.75" />
       <path d="M19.5 19.5L21.5 21.5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-    </>
-  ),
-  phone: (
-    <>
-      <path
-        d="M6.5 4h3l1.5 4-2 1.2a11 11 0 0 0 5.8 5.8L13 14l4 1.5v3a2 2 0 0 1-2 1.8A14 14 0 0 1 4.7 8.5 2 2 0 0 1 6.5 4z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
     </>
   ),
   mail: (
@@ -101,6 +92,10 @@ export default function HeroFeatureIcon({
 }) {
   if (name === "emergency") {
     return <EmergencyAsteriskIcon className={className} size={22} />;
+  }
+
+  if (name === "phone" || name === "phoneHandset") {
+    return <SitePhoneIcon className={className} />;
   }
 
   if (SERVICE_ICON_KEYS.has(name as (typeof THEA_SERVICES_CAPABILITY_ICONS)[number]["key"])) {

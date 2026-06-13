@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { z } from "zod";
 import type { homeQuickInquiryDataSchema } from "@/schemas/sections";
-import SimpleIcon from "../SimpleIcon";
+import SitePhoneIcon from "@/components/icons/SitePhoneIcon";
+import HeroFeatureIcon from "@/components/sections/home/HeroFeatureIcon";
 
 type HomeQuickInquiryContent = z.infer<typeof homeQuickInquiryDataSchema>;
 
@@ -97,7 +98,14 @@ export default function HomeQuickInquirySection({
               {contacts.map((item, index) => (
                 <li key={`${item.icon}-${index}`} className="thea-inquiry__contact">
                   <span className="thea-inquiry__contact-icon" aria-hidden="true">
-                    <SimpleIcon name={item.icon} className="thea-inquiry__contact-icon-svg" />
+                    {item.icon === "phone" ? (
+                      <SitePhoneIcon className="thea-inquiry__contact-icon-svg" />
+                    ) : (
+                      <HeroFeatureIcon
+                        name={item.icon}
+                        className="thea-inquiry__contact-icon-svg"
+                      />
+                    )}
                   </span>
                   {item.icon === "mail" ? (
                     <a className="thea-inquiry__contact-value" href={`mailto:${item.value}`}>

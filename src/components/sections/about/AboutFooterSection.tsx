@@ -1,8 +1,8 @@
-import Link from "next/link";
+import SiteNavLink from "@/components/layout/SiteNavLink";
 import type { z } from "zod";
 import type { aboutFooterDataSchema } from "@/schemas/sections";
 import { theaAboutFooterDefaults } from "@/data/thea-about-sections";
-import { normalizeSitePath } from "@/lib/site-path";
+import { normalizeSiteNavHref } from "@/lib/site-path";
 
 type AboutFooterContent = z.infer<typeof aboutFooterDataSchema>;
 
@@ -37,7 +37,7 @@ export default function AboutFooterSection({ content }: { content: AboutFooterCo
             <ul className="thea-about-footer__list">
               {productLinks.map((item) => (
                 <li key={`${item.label}-${item.href}`}>
-                  <Link href={normalizeSitePath(item.href, "/")}>{item.label}</Link>
+                  <SiteNavLink href={normalizeSiteNavHref(item.href, "/")}>{item.label}</SiteNavLink>
                 </li>
               ))}
             </ul>

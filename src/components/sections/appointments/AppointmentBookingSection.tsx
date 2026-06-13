@@ -1,10 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { z } from "zod";
 import type { appointmentBookingDataSchema } from "@/schemas/sections";
 import { theaAppointmentBookingDefaults } from "@/data/thea-appointments-sections";
 import AppointmentServiceIcon from "@/components/sections/appointments/AppointmentServiceIcon";
+import AppointmentPersonalDetailsFields from "@/components/sections/appointments/AppointmentPersonalDetailsFields";
+import {
+  EMPTY_APPOINTMENT_FORM,
+  type AppointmentFormField,
+  type AppointmentFormValues,
+  isAppointmentFormValid,
+  validateAppointmentForm,
+} from "@/lib/appointment-form-validation";
+import { normalizeAppointmentPhone } from "@/lib/appointment-phone-country-codes";
 
 type Content = z.infer<typeof appointmentBookingDataSchema>;
 
@@ -135,6 +144,20 @@ export default function AppointmentBookingSection({ content }: { content: Conten
   const [activeStep, setActiveStep] = useState(1);
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [feedback, setFeedback] = useState("");
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [formValues, setFormValues] = useState<AppointmentFormValues>(EMPTY_APPOINTMENT_FORM);
+  const [touchedFields, setTouchedFields] = useState<
+    Partial<Record<AppointmentFormField, boolean>>
+  >({});
+  const [submitAttempted, setSubmitAttempted] = useState(false);
+
+  const formErrors = useMemo(() => validateAppointmentForm(formValues), [formValues]);
+
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timer = window.setTimeout(() => setToastMessage(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [toastMessage]);
 
   const calendarDays = useMemo(
     () => buildCalendarDays(calendarYear, calendarMonth),
@@ -163,44 +186,72 @@ export default function AppointmentBookingSection({ content }: { content: Conten
     });
   }
 
+  function handleFieldChange(field: AppointmentFormField, value: string) {
+    setFormValues((current) => ({ ...current, [field]: value }));
+    if (status === "ok") {
+      setStatus("idle");
+      setFeedback("");
+    }
+  }
+
+  function handleFieldBlur(field: AppointmentFormField) {
+    setTouchedFields((current) => ({ ...current, [field]: true }));
+  }
+
+  function focusFirstInvalidField(errors: Partial<Record<AppointmentFormField, string>>) {
+    const order: AppointmentFormField[] = [
+      "firstName",
+      "lastName",
+      "email",
+      "phone",
+      "reason",
+    ];
+    const firstInvalid = order.find((field) => errors[field]);
+    if (!firstInvalid) return;
+    document.getElementById(`adam-appt-${firstInvalid}`)?.focus();
+  }
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSubmitAttempted(true);
+    setActiveStep(3);
+
     if (!selectedService || !selectedDateKey || !selectedTime) {
       setStatus("err");
       setFeedback("Please select a service, date, and time before confirming.");
       return;
     }
 
-    setStatus("loading");
-    const form = e.currentTarget;
-    const fd = new FormData(form);
-    const firstName = String(fd.get("firstName") ?? "").trim();
-    const lastName = String(fd.get("lastName") ?? "").trim();
-    const email = String(fd.get("email") ?? "").trim();
-    const phone = String(fd.get("phone") ?? "").trim();
-    const reason = String(fd.get("reason") ?? "").trim();
-    const fullName = `${firstName} ${lastName}`.trim();
+    const errors = validateAppointmentForm(formValues);
+    if (!isAppointmentFormValid(formValues)) {
+      setStatus("err");
+      setFeedback("Please correct the highlighted fields before confirming your appointment.");
+      focusFirstInvalidField(errors);
+      return;
+    }
 
-    const message = [
-      `Service: ${selectedService.title} (${selectedService.duration} • ${selectedService.price})`,
-      `Date: ${formatSummaryDate(selectedDateKey)}`,
-      `Time: ${selectedTime}`,
-      reason ? `Reason: ${reason}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    setStatus("loading");
+    const firstName = formValues.firstName.trim();
+    const lastName = formValues.lastName.trim();
+    const email = formValues.email.trim();
+    const phone = normalizeAppointmentPhone(formValues.phone);
+    const reason = formValues.reason.trim();
 
     try {
-      const res = await fetch("/api/v1/contact", {
+      const res = await fetch("/api/v1/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: fullName,
+          firstName,
+          lastName,
           email,
           phone,
-          company: "Appointment booking",
-          inquiryType: "Appointment",
-          message,
+          service: selectedService.title,
+          duration: selectedService.duration,
+          price: selectedService.price,
+          appointmentDate: formatSummaryDate(selectedDateKey),
+          appointmentTime: selectedTime,
+          reason,
         }),
       });
       const json = await res.json().catch(() => ({}));
@@ -209,9 +260,12 @@ export default function AppointmentBookingSection({ content }: { content: Conten
         setFeedback((json?.error?.message as string) || errorMessage);
         return;
       }
-      setStatus("ok");
-      setFeedback(successMessage);
-      form.reset();
+      setStatus("idle");
+      setFeedback("");
+      setToastMessage(successMessage.trim() || "Appointment booked successfully.");
+      setFormValues(EMPTY_APPOINTMENT_FORM);
+      setTouchedFields({});
+      setSubmitAttempted(false);
     } catch {
       setStatus("err");
       setFeedback(errorMessage);
@@ -432,65 +486,25 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                 id="adam-appt-booking-form"
                 className="adam-appointment__form"
                 onSubmit={onSubmit}
+                noValidate
               >
-                <div className="adam-appointment__form-row">
-                  <label className="adam-appointment__field">
-                    <span className="adam-appointment__field-label">{firstNameLabel}</span>
-                    <input
-                      name="firstName"
-                      type="text"
-                      required
-                      autoComplete="given-name"
-                      suppressHydrationWarning
-                    />
-                  </label>
-                  <label className="adam-appointment__field">
-                    <span className="adam-appointment__field-label">{lastNameLabel}</span>
-                    <input
-                      name="lastName"
-                      type="text"
-                      required
-                      autoComplete="family-name"
-                      suppressHydrationWarning
-                    />
-                  </label>
-                </div>
-                <label className="adam-appointment__field">
-                  <span className="adam-appointment__field-label">{emailLabel}</span>
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    suppressHydrationWarning
-                  />
-                </label>
-                <label className="adam-appointment__field">
-                  <span className="adam-appointment__field-label">{phoneLabel}</span>
-                  <input
-                    name="phone"
-                    type="tel"
-                    required
-                    autoComplete="tel"
-                    placeholder={phonePlaceholder}
-                    suppressHydrationWarning
-                  />
-                </label>
-                <label className="adam-appointment__field">
-                  <span className="adam-appointment__field-label">{reasonLabel}</span>
-                  <textarea
-                    name="reason"
-                    rows={4}
-                    placeholder="Brief description of your symptoms or concerns..."
-                    suppressHydrationWarning
-                  />
-                </label>
+                <AppointmentPersonalDetailsFields
+                  firstNameLabel={firstNameLabel}
+                  lastNameLabel={lastNameLabel}
+                  emailLabel={emailLabel}
+                  phoneLabel={phoneLabel}
+                  phonePlaceholder={phonePlaceholder}
+                  reasonLabel={reasonLabel}
+                  values={formValues}
+                  errors={formErrors}
+                  touched={touchedFields}
+                  submitAttempted={submitAttempted}
+                  onFieldChange={handleFieldChange}
+                  onFieldBlur={handleFieldBlur}
+                />
 
-                {feedback ? (
-                  <p
-                    className={`adam-appointment__feedback${status === "err" ? " is-error" : " is-success"}`}
-                    role="status"
-                  >
+                {feedback && status === "err" ? (
+                  <p className="adam-appointment__feedback is-error" role="alert">
                     {feedback}
                   </p>
                 ) : null}
@@ -522,6 +536,23 @@ export default function AppointmentBookingSection({ content }: { content: Conten
           </div>
         </div>
       </div>
+
+      {toastMessage ? (
+        <div className="adam-appointment__toast" role="status" aria-live="polite">
+          <span className="adam-appointment__toast-icon" aria-hidden="true">
+            <CheckIcon className="adam-appointment__toast-icon-svg" />
+          </span>
+          <p className="adam-appointment__toast-text">{toastMessage}</p>
+          <button
+            type="button"
+            className="adam-appointment__toast-dismiss"
+            onClick={() => setToastMessage(null)}
+            aria-label="Dismiss notification"
+          >
+            ×
+          </button>
+        </div>
+      ) : null}
     </section>
   );
 }

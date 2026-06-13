@@ -1,6 +1,7 @@
-import Link from "next/link";
 import AdamClinicBrandIcon from "@/components/brand/AdamClinicBrandIcon";
-import { normalizeSitePath } from "@/lib/site-path";
+import SitePhoneIcon from "@/components/icons/SitePhoneIcon";
+import SiteNavLink from "@/components/layout/SiteNavLink";
+import { normalizeSiteNavHref } from "@/lib/site-path";
 
 type FooterLink = { label: string; href: string };
 type FooterMetaLink = { label: string; href: string; icon?: string };
@@ -34,16 +35,7 @@ function resolveLegalLink(item: string | FooterMetaLink): FooterMetaLink {
 
 function ContactIcon({ type }: { type: "location" | "phone" | "mail" }) {
   if (type === "phone") {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-        <path
-          d="M7.25 4.5h2.35l1.15 3.85-1.55 1.15a9.5 9.5 0 0 0 4.35 4.35l1.15-1.55 3.85 1.15v2.35a1.75 1.75 0 0 1-1.75 1.75A13.25 13.25 0 0 1 5.5 6.25 1.75 1.75 0 0 1 7.25 4.5z"
-          stroke="currentColor"
-          strokeWidth="1.65"
-          strokeLinejoin="round"
-        />
-      </svg>
-    );
+    return <SitePhoneIcon width={16} height={16} strokeWidth={1.65} />;
   }
   if (type === "mail") {
     return (
@@ -99,13 +91,13 @@ export default function SiteFooter({
       <div className="site-footer__inner">
         <div className="site-footer__grid">
           <div className="site-footer__brand-col">
-            <Link className="site-footer__brand-row" href="/" aria-label={`${meta.brand} home`}>
+            <SiteNavLink className="site-footer__brand-row" href="/" aria-label={`${meta.brand} home`}>
               <AdamClinicBrandIcon
                 className="site-footer__logo brand__icon brand__icon--medkit"
                 size={32}
               />
               <span className="site-footer__brand">{meta.brand}</span>
-            </Link>
+            </SiteNavLink>
             {meta.description ? (
               <p className="site-footer__description">{meta.description}</p>
             ) : null}
@@ -120,7 +112,7 @@ export default function SiteFooter({
               <ul className="site-footer__links">
                 {quickLinksColumn.links.map((item) => (
                   <li key={`${item.label}-${item.href}`}>
-                    <Link href={normalizeSitePath(item.href, "/")}>{item.label}</Link>
+                    <SiteNavLink href={normalizeSiteNavHref(item.href, "/")}>{item.label}</SiteNavLink>
                   </li>
                 ))}
               </ul>
@@ -133,7 +125,7 @@ export default function SiteFooter({
               <ul className="site-footer__links">
                 {legalLinks.map((item) => (
                   <li key={`${item.label}-${item.href}`}>
-                    <Link href={normalizeSitePath(item.href, "/")}>{item.label}</Link>
+                    <SiteNavLink href={normalizeSiteNavHref(item.href, "/")}>{item.label}</SiteNavLink>
                   </li>
                 ))}
               </ul>

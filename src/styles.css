@@ -80,18 +80,18 @@ body {
 .cx-site .site-header--institutional {
   --cx-header-navy: #1E3A8A;
   --cx-header-nav: #5c6778;
-  position: relative;
-  top: auto;
+  position: sticky;
+  top: 0;
   left: auto;
   right: auto;
   width: 100%;
-  z-index: 30;
+  z-index: 50;
   flex-shrink: 0;
   padding: 0;
   background: #F6F7F8;
   border-top: none;
   border-bottom: 1px solid #e6f0f7;
-  box-shadow: none;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06);
 }
 
 .cx-site .site-header__shell {
@@ -1668,6 +1668,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -13126,15 +13127,16 @@ a.cx-contact__hq-value:focus-visible {
 
 .cx-site .site-header.site-header--institutional,
 .cx-site .site-header--institutional {
-  position: relative !important;
-  top: auto !important;
+  position: sticky !important;
+  top: 0 !important;
   left: auto !important;
   width: 100% !important;
+  z-index: 50 !important;
   padding: 0 !important;
   background: #f6f7f8 !important;
   border-top: none !important;
   border-bottom: 1px solid #e6f0f7 !important;
-  box-shadow: none !important;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.06) !important;
 }
 
 .cx-site .site-header--institutional .site-header__shell {
@@ -17627,6 +17629,65 @@ a.cx-contact__hq-value:focus-visible {
   width: 16px;
   height: 16px;
   opacity: 0.6;
+  pointer-events: none;
+}
+
+.cx-site .adam-doctors__filter-select-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.cx-site .adam-doctors__filter-select {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-width: 168px;
+  max-width: 220px;
+  padding: 10px 36px 10px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #475569;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cx-site .adam-doctors__filter-select-wrap .adam-doctors__filter-chevron {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.cx-site .adam-doctors__filter-select--specialty.is-active,
+.cx-site .adam-doctors__filter-select--doctor.is-active {
+  color: var(--adam-doctors-blue);
+  border-color: #bfdbfe;
+  background: #eff6ff;
+}
+
+.cx-site .adam-doctors__filter-select:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.cx-site .adam-doctors__filter-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cx-site .adam-doctors__results {
+  margin: -12px 0 clamp(20px, 3vw, 28px);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #64748b;
 }
 
 .cx-site .adam-doctors__grid {
@@ -18206,7 +18267,8 @@ a.cx-contact__hq-value:focus-visible {
 }
 
 .cx-site .adam-appointment__field input,
-.cx-site .adam-appointment__field textarea {
+.cx-site .adam-appointment__field textarea,
+.cx-site .adam-appointment__input {
   width: 100%;
   box-sizing: border-box;
   padding: 12px 14px;
@@ -18216,15 +18278,53 @@ a.cx-contact__hq-value:focus-visible {
   font-size: 15px;
   color: #0f172a;
   background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .cx-site .adam-appointment__field input:focus,
-.cx-site .adam-appointment__field textarea:focus {
+.cx-site .adam-appointment__field textarea:focus,
+.cx-site .adam-appointment__input:focus {
   outline: 2px solid #bfdbfe;
   border-color: var(--adam-appt-blue);
 }
 
-.cx-site .adam-appointment__field textarea {
+.cx-site .adam-appointment__field input.is-invalid,
+.cx-site .adam-appointment__field textarea.is-invalid,
+.cx-site .adam-appointment__input.is-invalid {
+  border-color: #dc2626;
+}
+
+.cx-site .adam-appointment__field input.is-invalid:focus,
+.cx-site .adam-appointment__field textarea.is-invalid:focus,
+.cx-site .adam-appointment__input.is-invalid:focus {
+  outline: 2px solid #fecaca;
+  border-color: #dc2626;
+}
+
+.cx-site .adam-appointment__field-error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #dc2626;
+}
+
+.cx-site .adam-appointment__field-hint {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.cx-site .adam-appointment__field-hint.is-error {
+  color: #dc2626;
+}
+
+.cx-site .adam-appointment__field textarea,
+.cx-site .adam-appointment__textarea {
   resize: vertical;
   min-height: 100px;
 }
@@ -18245,6 +18345,93 @@ a.cx-contact__hq-value:focus-visible {
 .cx-site .adam-appointment__feedback.is-error {
   color: #991b1b;
   background: #fee2e2;
+}
+
+.cx-site .adam-appointment__toast {
+  position: fixed;
+  right: clamp(16px, 3vw, 24px);
+  bottom: clamp(16px, 3vw, 24px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(calc(100vw - 32px), 420px);
+  padding: 14px 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  animation: adam-appointment-toast-in 0.25s ease;
+}
+
+.cx-site .adam-appointment__toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #16a34a;
+}
+
+.cx-site .adam-appointment__toast-icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cx-site .adam-appointment__toast-text {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #14532d;
+}
+
+.cx-site .adam-appointment__toast-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  color: #64748b;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cx-site .adam-appointment__toast-dismiss:hover,
+.cx-site .adam-appointment__toast-dismiss:focus-visible {
+  color: #0f172a;
+  background: #f1f5f9;
+  outline: none;
+}
+
+@keyframes adam-appointment-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .cx-site .adam-appointment__toast {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
 }
 
 .cx-site .adam-appointment__step3 {
@@ -18611,6 +18798,24 @@ a.cx-contact__hq-value:focus-visible {
   outline: 2px solid #bfdbfe;
   border-color: var(--adam-contact-blue);
   background: #ffffff;
+}
+
+.cx-site .adam-contact__input.is-invalid {
+  border-color: #dc2626;
+}
+
+.cx-site .adam-contact__input.is-invalid:focus {
+  outline: 2px solid #fecaca;
+  border-color: #dc2626;
+}
+
+.cx-site .adam-contact__field-error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #dc2626;
 }
 
 .cx-site .adam-contact__textarea {

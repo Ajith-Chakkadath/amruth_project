@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { z } from "zod";
 import type { doctorsDirectoryDataSchema } from "@/schemas/sections";
 import { theaDoctorsDirectoryDefaults } from "@/data/thea-doctors-sections";
+import { doctorMatchesSpecialtyFilter } from "@/lib/doctors-directory-filters";
 
 type Content = z.infer<typeof doctorsDirectoryDataSchema>;
 
@@ -101,14 +102,25 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
 
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
+  const [selectedDoctor, setSelectedDoctor] = useState("all");
   const [visibleCount, setVisibleCount] = useState(initialVisibleCount);
+
+  const doctorsBySpecialty = useMemo(() => {
+    return doctors.filter((doctor) =>
+      doctorMatchesSpecialtyFilter(doctor, activeFilter, filters),
+    );
+  }, [doctors, activeFilter, filters]);
+
+  useEffect(() => {
+    if (selectedDoctor === "all") return;
+    const stillVisible = doctorsBySpecialty.some((doctor) => doctor.name === selectedDoctor);
+    if (!stillVisible) setSelectedDoctor("all");
+  }, [doctorsBySpecialty, selectedDoctor]);
 
   const filteredDoctors = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return doctors.filter((doctor) => {
-      const matchesFilter =
-        activeFilter === "all" || doctor.specialtyFilterId === activeFilter;
-      if (!matchesFilter) return false;
+    return doctorsBySpecialty.filter((doctor) => {
+      if (selectedDoctor !== "all" && doctor.name !== selectedDoctor) return false;
       if (!q) return true;
       const haystack = [
         doctor.name,
@@ -120,13 +132,21 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [doctors, query, activeFilter]);
+  }, [doctorsBySpecialty, query, selectedDoctor]);
 
   const visibleDoctors = filteredDoctors.slice(0, visibleCount);
   const canLoadMore = visibleCount < filteredDoctors.length;
+  const activeFilterLabel =
+    filters.find((filter) => filter.id === activeFilter)?.label ?? "All Specialties";
 
   function handleFilterChange(filterId: string) {
     setActiveFilter(filterId);
+    setSelectedDoctor("all");
+    setVisibleCount(initialVisibleCount);
+  }
+
+  function handleDoctorChange(doctorName: string) {
+    setSelectedDoctor(doctorName);
     setVisibleCount(initialVisibleCount);
   }
 
@@ -156,30 +176,65 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
             />
           </label>
 
-          <div className="adam-doctors__filters" role="group" aria-label="Filter by specialty">
-            {filters.map((filter) => {
-              const isActive = activeFilter === filter.id;
-              const isPrimary = filter.id === "all";
+          <div className="adam-doctors__filters">
+            <button
+              type="button"
+              className={`adam-doctors__filter adam-doctors__filter--primary${activeFilter === "all" ? " is-active" : ""}`}
+              aria-pressed={activeFilter === "all"}
+              onClick={() => handleFilterChange("all")}
+            >
+              All Specialties
+            </button>
 
-              return (
-                <button
-                  key={filter.id}
-                  type="button"
-                  className={
-                    isPrimary
-                      ? `adam-doctors__filter adam-doctors__filter--primary${isActive ? " is-active" : ""}`
-                      : `adam-doctors__filter adam-doctors__filter--secondary${isActive ? " is-active" : ""}`
-                  }
-                  aria-pressed={isActive}
-                  onClick={() => handleFilterChange(filter.id)}
-                >
-                  {filter.label}
-                  {!isPrimary ? <ChevronIcon className="adam-doctors__filter-chevron" /> : null}
-                </button>
-              );
-            })}
+            <label className="adam-doctors__filter-select-wrap">
+              <span className="sr-only">Filter by specialty</span>
+              <select
+                className={`adam-doctors__filter-select adam-doctors__filter-select--specialty${activeFilter !== "all" ? " is-active" : ""}`}
+                value={activeFilter === "all" ? "" : activeFilter}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  if (value) handleFilterChange(value);
+                }}
+              >
+                <option value="" disabled hidden>
+                  Select specialty
+                </option>
+                {filters
+                  .filter((filter) => filter.id !== "all")
+                  .map((filter) => (
+                    <option key={filter.id} value={filter.id}>
+                      {filter.label}
+                    </option>
+                  ))}
+              </select>
+              <ChevronIcon className="adam-doctors__filter-chevron" />
+            </label>
+
+            <label className="adam-doctors__filter-select-wrap">
+              <span className="sr-only">Filter by doctor</span>
+              <select
+                className={`adam-doctors__filter-select adam-doctors__filter-select--doctor${selectedDoctor !== "all" ? " is-active" : ""}`}
+                value={selectedDoctor}
+                onChange={(e) => handleDoctorChange(e.target.value)}
+                disabled={doctorsBySpecialty.length === 0}
+              >
+                <option value="all">All Doctors</option>
+                {doctorsBySpecialty.map((doctor) => (
+                  <option key={doctor.name} value={doctor.name}>
+                    {doctor.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronIcon className="adam-doctors__filter-chevron" />
+            </label>
           </div>
         </div>
+
+        <p className="adam-doctors__results" aria-live="polite">
+          {filteredDoctors.length === 0
+            ? "No doctors match your filters."
+            : `Showing ${filteredDoctors.length} doctor${filteredDoctors.length === 1 ? "" : "s"}${activeFilter !== "all" ? ` in ${activeFilterLabel}` : ""}${selectedDoctor !== "all" ? `: ${selectedDoctor}` : ""}.`}
+        </p>
 
         {visibleDoctors.length > 0 ? (
           <div className="adam-doctors__grid">

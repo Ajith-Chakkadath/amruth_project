@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import SiteNavLink from "@/components/layout/SiteNavLink";
 import { useState, type FormEvent } from "react";
 import type { z } from "zod";
 import type { servicesFooterDataSchema } from "@/schemas/sections";
 import { theaServicesFooterDefaults } from "@/data/thea-services-sections";
-import { normalizeSitePath } from "@/lib/site-path";
+import { normalizeSiteNavHref } from "@/lib/site-path";
 
 type Content = z.infer<typeof servicesFooterDataSchema>;
 
@@ -55,7 +55,7 @@ export default function ServicesFooterSection({ content }: { content: Content })
             <ul className="thea-services-footer__list">
               {solutionLinks.map((item) => (
                 <li key={`${item.label}-${item.href}`}>
-                  <Link href={normalizeSitePath(item.href, "/")}>{item.label}</Link>
+                  <SiteNavLink href={normalizeSiteNavHref(item.href, "/")}>{item.label}</SiteNavLink>
                 </li>
               ))}
             </ul>

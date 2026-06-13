@@ -1,19 +1,38 @@
 import { THEA_SERVICES_CATALOG_ICON_OPTIONS } from "@/data/thea-services-catalog-icon-options";
 
-export const THEA_APPOINTMENT_SERVICE_REFERENCE_ICONS = [
+/** Lucide-based healthcare icons for appointment booking (shown first in admin). */
+export const THEA_APPOINTMENT_LUCIDE_ICONS = [
   { key: "consultation", label: "Stethoscope (General Consultation)" },
-  { key: "dental", label: "Tooth (Dental Checkup)" },
-  { key: "physio", label: "Dumbbell (Physiotherapy)" },
-  { key: "vaccine", label: "Syringe & vial (Vaccination)" },
   { key: "stethoscope", label: "Stethoscope" },
-  { key: "microscope", label: "Microscope" },
-  { key: "heart", label: "Heart with pulse" },
-  { key: "scalpel", label: "Scalpel / surgical" },
-  { key: "pharmacy", label: "Pharmacy / medical bag" },
-  { key: "mentalHealth", label: "Mental health" },
-  { key: "ambulance", label: "Ambulance" },
+  { key: "dental", label: "Tooth (Dental Checkup)" },
+  { key: "tooth", label: "Tooth" },
+  { key: "physio", label: "Dumbbell (Physiotherapy)" },
+  { key: "dumbbell", label: "Dumbbell" },
+  { key: "heartPulse", label: "Heart pulse (Physiotherapy alt)" },
+  { key: "vaccine", label: "Syringe (Vaccination)" },
+  { key: "vaccination", label: "Syringe (Vaccination)" },
   { key: "syringe", label: "Syringe" },
-  { key: "pill", label: "Pill / capsule" },
+  { key: "activity", label: "Vitals / activity" },
+  { key: "heart", label: "Heart" },
+  { key: "pill", label: "Pill / pharmacy" },
+  { key: "microscope", label: "Microscope / diagnostics" },
+  { key: "brain", label: "Neurology / mind" },
+  { key: "bandage", label: "Bandage / wound care" },
+  { key: "bone", label: "Orthopedics / bone" },
+  { key: "baby", label: "Pediatrics" },
+  { key: "thermometer", label: "Thermometer" },
+  { key: "testTube", label: "Lab test" },
+  { key: "cross", label: "Medical cross" },
+  { key: "ambulance", label: "Ambulance" },
+  { key: "hospital", label: "Hospital" },
+  { key: "building2", label: "Clinic building" },
+  { key: "shield", label: "Shield" },
+  { key: "shieldCheck", label: "Shield with check" },
+  { key: "userCheck", label: "Patient care" },
+  { key: "leaf", label: "Wellness" },
+  { key: "clock", label: "Clock / hours" },
+  { key: "calendar", label: "Calendar" },
+  { key: "circleCheck", label: "Check circle" },
 ] as const;
 
 function mergeIconOptions(
@@ -33,6 +52,6 @@ function mergeIconOptions(
 
 /** Full icon library for appointment booking services (admin picker + site). */
 export const THEA_APPOINTMENT_SERVICE_ICON_OPTIONS = mergeIconOptions(
-  THEA_APPOINTMENT_SERVICE_REFERENCE_ICONS,
+  THEA_APPOINTMENT_LUCIDE_ICONS,
   THEA_SERVICES_CATALOG_ICON_OPTIONS,
 );

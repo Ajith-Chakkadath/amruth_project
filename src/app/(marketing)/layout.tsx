@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   defaultApplyNowModal,
   defaultFooterMeta,
@@ -10,6 +11,7 @@ import { resolveFooterContent } from "@/lib/resolve-site-footer";
 import ConditionalSiteFooter from "@/components/layout/ConditionalSiteFooter";
 import { type FooterColumn } from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
+import SiteScrollManager from "@/components/layout/SiteScrollManager";
 import ApplyNowModal from "@/components/apply/ApplyNowModal";
 
 export const dynamic = "force-dynamic";
@@ -41,6 +43,9 @@ export default async function MarketingLayout({
   };
   return (
     <div className="owtc-app cx-site">
+      <Suspense fallback={null}>
+        <SiteScrollManager />
+      </Suspense>
       <SiteHeader
         navItems={navItems}
         brandTitle={headerBrand}

@@ -125,6 +125,26 @@ import {
 import { SECTION_TYPES, type SectionType } from "@/types/section";
 
 type SectionRow = { id: string; type: string; order: number; data: Record<string, unknown> };
+type AppointmentLeadRow = {
+  id: string;
+  createdAt: string;
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  appointmentDate: string;
+  appointmentTime: string;
+  reason: string;
+};
+type ContactLeadRow = {
+  id: string;
+  createdAt: string;
+  name: string;
+  email: string;
+  phone: string;
+  inquiryType: string;
+  message: string;
+};
 type SectionSaveState = {
   sectionId: string;
   message: string;
@@ -559,7 +579,15 @@ function toAllowedSectionType(value: string): SectionType | null {
     : null;
 }
 
-export default function PageEditClient({ slug }: { slug: string }) {
+export default function PageEditClient({
+  slug,
+  appointmentLeads = [],
+  contactLeads = [],
+}: {
+  slug: string;
+  appointmentLeads?: AppointmentLeadRow[];
+  contactLeads?: ContactLeadRow[];
+}) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState<{
@@ -576,6 +604,10 @@ export default function PageEditClient({ slug }: { slug: string }) {
   const [sectionSaveState, setSectionSaveState] = useState<SectionSaveState>(null);
   const [publishing, setPublishing] = useState(false);
   const [newSectionType, setNewSectionType] = useState<SectionType>("hero");
+  const [confirmedAppointments, setConfirmedAppointments] =
+    useState<AppointmentLeadRow[]>(appointmentLeads);
+  const [deletingAppointmentId, setDeletingAppointmentId] = useState<string | null>(null);
+  const [appointmentLeadMessage, setAppointmentLeadMessage] = useState<string | null>(null);
 
   async function parseJsonResponse(res: Response) {
     const contentType = res.headers.get("content-type") ?? "";
@@ -598,6 +630,10 @@ export default function PageEditClient({ slug }: { slug: string }) {
   }, [slug]);
 
   useEffect(() => {
+    setConfirmedAppointments(appointmentLeads);
+  }, [appointmentLeads]);
+
+  useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
@@ -612,6 +648,30 @@ export default function PageEditClient({ slug }: { slug: string }) {
       cancelled = true;
     };
   }, [reload]);
+
+  async function deleteConfirmedAppointment(id: string) {
+    const lead = confirmedAppointments.find((item) => item.id === id);
+    const label = lead ? `${lead.name} - ${lead.service}` : "this appointment";
+    if (!window.confirm(`Delete ${label}? This cannot be undone.`)) return;
+
+    setDeletingAppointmentId(id);
+    setAppointmentLeadMessage(null);
+    try {
+      const res = await fetch(`/api/v1/admin/appointment-leads/${id}`, { method: "DELETE" });
+      const json = await parseJsonResponse(res);
+      if (!res.ok) {
+        throw new Error(json?.error?.message ?? "Failed to delete appointment");
+      }
+      setConfirmedAppointments((current) => current.filter((item) => item.id !== id));
+      setAppointmentLeadMessage("Appointment deleted.");
+    } catch (error) {
+      setAppointmentLeadMessage(
+        error instanceof Error ? error.message : "Failed to delete appointment",
+      );
+    } finally {
+      setDeletingAppointmentId(null);
+    }
+  }
 
   useEffect(() => {
     const current = page?.slug ?? slug;
@@ -911,6 +971,37 @@ export default function PageEditClient({ slug }: { slug: string }) {
         </form>
 
         <h2>Sections (draft)</h2>
+        {currentSlug === "appointments" ? (
+          <AdminLeadList
+            title="Confirmed appointments"
+            emptyText="No appointments confirmed yet."
+            rows={confirmedAppointments.map((lead) => ({
+              id: lead.id,
+              heading: `${lead.name} - ${lead.service}`,
+              meta: `${lead.appointmentDate} - ${lead.appointmentTime}`,
+              contact: `${lead.email}${lead.phone ? ` - ${lead.phone}` : ""}`,
+              message: lead.reason,
+              createdAt: lead.createdAt,
+            }))}
+            onDelete={deleteConfirmedAppointment}
+            deletingId={deletingAppointmentId}
+            actionMessage={appointmentLeadMessage}
+          />
+        ) : null}
+        {currentSlug === "contact" ? (
+          <AdminLeadList
+            title="Contact messages"
+            emptyText="No contact messages yet."
+            rows={contactLeads.map((lead) => ({
+              id: lead.id,
+              heading: `${lead.name}${lead.inquiryType ? ` - ${lead.inquiryType}` : ""}`,
+              meta: lead.email,
+              contact: lead.phone,
+              message: lead.message,
+              createdAt: lead.createdAt,
+            }))}
+          />
+        ) : null}
         {allowedSectionTypes.length > 0 ? (
           <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 16 }}>
             <select
@@ -972,6 +1063,95 @@ export default function PageEditClient({ slug }: { slug: string }) {
         ))}
       </div>
     </div>
+  );
+}
+
+function formatLeadDate(value: string) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString("en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+}
+
+function AdminLeadList({
+  title,
+  emptyText,
+  rows,
+  onDelete,
+  deletingId,
+  actionMessage,
+}: {
+  title: string;
+  emptyText: string;
+  rows: Array<{
+    id: string;
+    heading: string;
+    meta: string;
+    contact: string;
+    message: string;
+    createdAt: string;
+  }>;
+  onDelete?: (id: string) => void;
+  deletingId?: string | null;
+  actionMessage?: string | null;
+}) {
+  return (
+    <section className="admin-section-form" style={{ marginBottom: 24 }}>
+      <h3>{title}</h3>
+      {actionMessage ? (
+        <p className="admin-muted" style={{ margin: "0 0 12px" }}>
+          {actionMessage}
+        </p>
+      ) : null}
+      {rows.length === 0 ? (
+        <p className="admin-muted" style={{ margin: 0 }}>
+          {emptyText}
+        </p>
+      ) : (
+        <div className="admin-section-group">
+          {rows.map((row) => (
+            <article key={row.id} className="admin-section-card">
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  gap: 12,
+                }}
+              >
+                <h4 style={{ margin: 0 }}>{row.heading}</h4>
+                {onDelete ? (
+                  <button
+                    type="button"
+                    className="admin-button-secondary"
+                    onClick={() => onDelete(row.id)}
+                    disabled={deletingId === row.id}
+                    aria-label={`Delete appointment for ${row.heading}`}
+                  >
+                    {deletingId === row.id ? "Deleting…" : "Delete"}
+                  </button>
+                ) : null}
+              </div>
+              <p className="admin-muted" style={{ margin: 0 }}>
+                {row.meta}
+              </p>
+              {row.contact ? (
+                <p className="admin-muted" style={{ margin: 0 }}>
+                  {row.contact}
+                </p>
+              ) : null}
+              {row.message ? <p style={{ margin: "0.25rem 0 0" }}>{row.message}</p> : null}
+              {row.createdAt ? (
+                <p className="admin-field-hint">Submitted {formatLeadDate(row.createdAt)}</p>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 

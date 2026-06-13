@@ -1,3 +1,5 @@
+import SitePhoneIcon from "@/components/icons/SitePhoneIcon";
+
 export type SimpleIconName =
   | "spark"
   | "check"
@@ -9,6 +11,7 @@ export type SimpleIconName =
   | "corporate"
   | "location"
   | "phone"
+  | "phoneHandset"
   | "mail"
   | "vision"
   | "mission"
@@ -33,6 +36,7 @@ export const SIMPLE_ICON_OPTIONS: ReadonlyArray<{ key: SimpleIconName; label: st
   { key: "location", label: "Location" },
   { key: "mail", label: "Email" },
   { key: "phone", label: "Phone" },
+  { key: "phoneHandset", label: "Phone handset" },
   { key: "clock", label: "Clock / hours" },
   { key: "spark", label: "Spark / emergency" },
   { key: "check", label: "Check" },
@@ -154,14 +158,8 @@ export default function SimpleIcon({
         </svg>
       );
     case "phone":
-      return (
-        <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M6.6 10.8a15.8 15.8 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.08.36 2.24.56 3.42.56a1 1 0 0 1 1 1V21a1 1 0 0 1-1 1C10.85 22 2 13.15 2 2.2a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.18.2 2.34.56 3.42a1 1 0 0 1-.24 1l-2.22 2.18z"
-            fill="currentColor"
-          />
-        </svg>
-      );
+    case "phoneHandset":
+      return <SitePhoneIcon className={className} />;
     case "mail":
       return (
         <svg className={className} viewBox="0 0 24 24" aria-hidden="true">

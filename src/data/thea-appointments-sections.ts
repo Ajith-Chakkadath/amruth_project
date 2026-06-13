@@ -13,10 +13,10 @@ export const theaAppointmentBookingDefaults = {
   lastNameLabel: "Last Name",
   emailLabel: "Email Address",
   phoneLabel: "Phone Number",
-  phonePlaceholder: "e.g. (555) 000-0000",
+  phonePlaceholder: "e.g. +971501234567",
   reasonLabel: "Reason for Visit (Optional)",
   confirmButtonLabel: "Confirm Appointment",
-  successMessage: "Thank you. Your appointment request has been received.",
+  successMessage: "Appointment booked successfully.",
   errorMessage: "Something went wrong. Please try again.",
   services: [
     {
