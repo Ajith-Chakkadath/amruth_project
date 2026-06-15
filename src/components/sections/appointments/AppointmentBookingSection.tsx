@@ -14,6 +14,7 @@ import {
   validateAppointmentForm,
 } from "@/lib/appointment-form-validation";
 import { normalizeAppointmentPhone } from "@/lib/appointment-phone-country-codes";
+import { appointmentServiceIconAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof appointmentBookingDataSchema>;
 
@@ -340,12 +341,14 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                       setActiveStep(1);
                     }}
                     aria-pressed={isSelected}
+                    aria-label={`${service.title}, ${service.duration}, ${service.price}`}
                     suppressHydrationWarning
                   >
-                    <span className="adam-appointment__service-icon-wrap">
+                    <span className="adam-appointment__service-icon-wrap" aria-hidden="true">
                       <AppointmentServiceIcon
                         name={service.icon}
                         className="adam-appointment__service-icon"
+                        label={appointmentServiceIconAlt(service.title)}
                       />
                     </span>
                     <span className="adam-appointment__service-copy">

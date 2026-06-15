@@ -107,7 +107,7 @@ export async function GET(_request: Request, context: RouteContext) {
     status: "draft",
     sections: buildAdamClinicHomeSections(),
     publishedSections: [],
-    seoTitle: "Adam Clinic LLC | Your Health, Our Priority",
+    seoTitle: "Your Health, Our Priority",
     seoDescription:
       "Experience world-class healthcare with a personal touch. Adam Clinic LLC provides advanced technology and compassionate care for your well-being.",
   });

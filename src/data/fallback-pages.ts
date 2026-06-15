@@ -154,7 +154,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     slug: "home",
     title: "Home",
     status: "published",
-    seoTitle: "Adam Clinic LLC | Your Health, Our Priority",
+    seoTitle: "Your Health, Our Priority",
     seoDescription:
       "Experience world-class healthcare with a personal touch at Adam Clinic LLC — advanced technology and compassionate care for your well-being.",
     effectiveSections: sections("home", [
@@ -170,7 +170,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     slug: "about",
     title: "About Us",
     status: "published",
-    seoTitle: "About Us | Adam Clinic LLC",
+    seoTitle: "About Us",
     seoDescription:
       "Learn about Adam Clinic LLC — our mission, medical team, accreditations, and commitment to patient-centered healthcare.",
     effectiveSections: sections("about", [
@@ -186,7 +186,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     slug: "services",
     title: "Services",
     status: "published",
-    seoTitle: "Services | Adam Clinic LLC",
+    seoTitle: "Services",
     seoDescription:
       "Explore medical services at Adam Clinic LLC — primary care, pediatrics, cardiology, diagnostics, and more. Book an appointment today.",
     effectiveSections: sections("services", [
@@ -200,7 +200,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     slug: "doctors",
     title: "Doctors",
     status: "published",
-    seoTitle: "Our Doctors | Adam Clinic LLC",
+    seoTitle: "Our Doctors",
     seoDescription:
       "Find and connect with Adam Clinic LLC specialists. Search by name or specialty and view doctor profiles.",
     effectiveSections: sections("doctors", [
@@ -212,7 +212,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     slug: "appointments",
     title: "Appointments",
     status: "published",
-    seoTitle: "Book Appointment | Adam Clinic LLC",
+    seoTitle: "Book Appointment",
     seoDescription:
       "Book your appointment at Adam Clinic LLC. Select a service, choose a date and time, and confirm your consultation.",
     effectiveSections: sections("appointments", [
@@ -224,7 +224,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     slug: "contact",
     title: "Contact Us",
     status: "published",
-    seoTitle: "Contact Us | Adam Clinic LLC",
+    seoTitle: "Contact Us",
     seoDescription:
       "Contact Adam Clinic LLC specialists. Get in touch by phone, email, or send us a message — we're here to help with appointments and patient support.",
     effectiveSections: sections("contact", [

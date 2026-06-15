@@ -904,7 +904,8 @@ export default function PageEditClient({
         <form className="admin-form" onSubmit={saveMeta}>
           <h2>Page & SEO</h2>
           <p className="admin-muted" style={{ marginTop: 0 }}>
-            Use Adam Clinic LLC branding in titles and descriptions for search results.
+            Enter the page title only (e.g. &quot;Your Health, Our Priority&quot;). &quot;Adam Clinic
+            LLC&quot; is appended automatically in the browser tab.
           </p>
           <label>
             Title

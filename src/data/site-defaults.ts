@@ -98,31 +98,31 @@ export const defaultPageSeoBySlug: Record<
   { seoTitle: string; seoDescription: string }
 > = {
   home: {
-    seoTitle: "Adam Clinic LLC | Your Health, Our Priority",
+    seoTitle: "Your Health, Our Priority",
     seoDescription: defaultSeoDefaults.defaultDescription,
   },
   about: {
-    seoTitle: "About Us | Adam Clinic LLC",
+    seoTitle: "About Us",
     seoDescription:
       "Learn about Adam Clinic LLC — our mission, medical team, accreditations, and commitment to patient-centered healthcare.",
   },
   services: {
-    seoTitle: "Services | Adam Clinic LLC",
+    seoTitle: "Services",
     seoDescription:
       "Explore medical services at Adam Clinic LLC — primary care, pediatrics, cardiology, diagnostics, and more. Book an appointment today.",
   },
   doctors: {
-    seoTitle: "Our Doctors | Adam Clinic LLC",
+    seoTitle: "Our Doctors",
     seoDescription:
       "Find and connect with Adam Clinic LLC specialists. Search by name or specialty and view doctor profiles.",
   },
   appointments: {
-    seoTitle: "Book Appointment | Adam Clinic LLC",
+    seoTitle: "Book Appointment",
     seoDescription:
       "Book your appointment at Adam Clinic LLC. Select a service, choose a date and time, and confirm your consultation.",
   },
   contact: {
-    seoTitle: "Contact Us | Adam Clinic LLC",
+    seoTitle: "Contact Us",
     seoDescription:
       "Contact Adam Clinic LLC specialists. Get in touch by phone, email, or send us a message — we're here to help with appointments and patient support.",
   },

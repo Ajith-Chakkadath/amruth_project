@@ -70,17 +70,25 @@ const LUCIDE_MAP: Record<string, ComponentType<LucideProps>> = {
 type AppointmentServiceIconProps = {
   name?: string;
   className?: string;
+  label?: string;
 };
 
-export default function AppointmentServiceIcon({ name, className }: AppointmentServiceIconProps) {
+export default function AppointmentServiceIcon({
+  name,
+  className,
+  label,
+}: AppointmentServiceIconProps) {
   const key = name?.trim() || "consultation";
   const LucideIcon = LUCIDE_MAP[key] ?? LUCIDE_MAP[key.toLowerCase()];
+  const iconLabel = label?.trim();
 
   if (LucideIcon) {
     return (
       <LucideIcon
         className={className}
-        aria-hidden="true"
+        aria-hidden={iconLabel ? undefined : true}
+        role={iconLabel ? "img" : undefined}
+        aria-label={iconLabel || undefined}
         strokeWidth={1.75}
         strokeLinecap="round"
         strokeLinejoin="round"

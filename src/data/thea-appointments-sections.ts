@@ -7,7 +7,7 @@ export const theaAppointmentBookingDefaults = {
   step1Title: "Select a Service",
   step2Title: "Choose Date & Time",
   step3Title: "Personal Details",
-  timezoneNote: "All times are in local timezone (UTC-5)",
+  timezoneNote: "All times are shown in Dubai time (GST, UTC+4)",
   availableSlotsLabel: "AVAILABLE SLOTS",
   firstNameLabel: "First Name",
   lastNameLabel: "Last Name",

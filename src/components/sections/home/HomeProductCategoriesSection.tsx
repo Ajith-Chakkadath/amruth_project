@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { homeProductCategoriesDataSchema } from "@/schemas/sections";
+import { categoryIllustrationAlt } from "@/lib/image-alt";
 
 type HomeProductCategoriesContent = z.infer<typeof homeProductCategoriesDataSchema>;
 
@@ -49,7 +50,7 @@ function CategoryCard({ category }: { category: CategoryItem }) {
         <img
           className="thea-products__card-image"
           src={category.image}
-          alt=""
+          alt={categoryIllustrationAlt(category.title)}
           loading="lazy"
           decoding="async"
         />

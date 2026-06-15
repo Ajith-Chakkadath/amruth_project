@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import type { homeServicesGridDataSchema } from "@/schemas/sections";
 import { theaHomeServicesDefaults } from "@/data/thea-home-sections";
+import { serviceIllustrationAlt } from "@/lib/image-alt";
 
 type HomeServicesGridContent = z.infer<typeof homeServicesGridDataSchema>;
 
@@ -44,7 +45,7 @@ export default function HomeServicesGridSection({
                   <img
                     className="adam-expertise__image"
                     src={image}
-                    alt=""
+                    alt={serviceIllustrationAlt(item.title)}
                     width={400}
                     height={240}
                     decoding="async"

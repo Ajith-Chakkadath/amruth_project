@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import type { homeSpecialistsDataSchema } from "@/schemas/sections";
 import { theaHomeSpecialistsDefaults } from "@/data/thea-home-sections";
+import { doctorPortraitAlt } from "@/lib/image-alt";
 
 type HomeSpecialistsContent = z.infer<typeof homeSpecialistsDataSchema>;
 
@@ -53,7 +54,7 @@ export default function HomeSpecialistsSection({
                   <img
                     className="adam-specialists__image"
                     src={image}
-                    alt=""
+                    alt={doctorPortraitAlt(doctor.name, doctor.specialty)}
                     width={280}
                     height={320}
                     decoding="async"

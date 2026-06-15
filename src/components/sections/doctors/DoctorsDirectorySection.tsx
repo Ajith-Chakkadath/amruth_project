@@ -5,6 +5,7 @@ import type { z } from "zod";
 import type { doctorsDirectoryDataSchema } from "@/schemas/sections";
 import { theaDoctorsDirectoryDefaults } from "@/data/thea-doctors-sections";
 import { doctorMatchesSpecialtyFilter } from "@/lib/doctors-directory-filters";
+import { doctorPortraitAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof doctorsDirectoryDataSchema>;
 
@@ -136,6 +137,8 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
 
   const visibleDoctors = filteredDoctors.slice(0, visibleCount);
   const canLoadMore = visibleCount < filteredDoctors.length;
+  const visibleDoctorCount = visibleDoctors.length;
+  const totalDoctorCount = filteredDoctors.length;
   const activeFilterLabel =
     filters.find((filter) => filter.id === activeFilter)?.label ?? "All Specialties";
 
@@ -231,9 +234,11 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
         </div>
 
         <p className="adam-doctors__results" aria-live="polite">
-          {filteredDoctors.length === 0
+          {totalDoctorCount === 0
             ? "No doctors match your filters."
-            : `Showing ${filteredDoctors.length} doctor${filteredDoctors.length === 1 ? "" : "s"}${activeFilter !== "all" ? ` in ${activeFilterLabel}` : ""}${selectedDoctor !== "all" ? `: ${selectedDoctor}` : ""}.`}
+            : canLoadMore
+              ? `Showing ${visibleDoctorCount} of ${totalDoctorCount} doctor${totalDoctorCount === 1 ? "" : "s"}${activeFilter !== "all" ? ` in ${activeFilterLabel}` : ""}${selectedDoctor !== "all" ? `: ${selectedDoctor}` : ""}.`
+              : `Showing ${visibleDoctorCount} doctor${visibleDoctorCount === 1 ? "" : "s"}${activeFilter !== "all" ? ` in ${activeFilterLabel}` : ""}${selectedDoctor !== "all" ? `: ${selectedDoctor}` : ""}.`}
         </p>
 
         {visibleDoctors.length > 0 ? (
@@ -253,7 +258,7 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
                     <img
                       className="adam-doctors__image"
                       src={image}
-                      alt=""
+                      alt={doctorPortraitAlt(doctor.name, doctor.specialtyLabel)}
                       width={320}
                       height={280}
                       loading="lazy"

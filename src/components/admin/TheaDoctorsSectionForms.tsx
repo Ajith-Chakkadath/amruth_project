@@ -68,7 +68,6 @@ export function DoctorsDirectorySectionForm({
     control,
     name: "doctors",
   });
-  const filters = watch("filters");
   const doctors = watch("doctors");
 
   return (
@@ -119,8 +118,9 @@ export function DoctorsDirectorySectionForm({
       <div className="admin-section-group">
         <h3>Specialty filters</h3>
         <p className="admin-muted" style={{ marginTop: 0 }}>
-          First filter should use id <code>all</code> for &quot;All Specialties&quot;. Match filter
-          ids to each doctor&apos;s category below.
+          First filter should use id <code>all</code> for &quot;All Specialties&quot;. Use the same
+          category id on each doctor profile (e.g. <code>cardiology</code>) so the page filter
+          dropdown works.
         </p>
         {filterFields.map((field, index) => (
           <div key={field.id} className="admin-section-card">
@@ -166,14 +166,11 @@ export function DoctorsDirectorySectionForm({
               <input {...register(`doctors.${index}.specialtyLabel` as const, { required: true })} />
             </label>
             <label>
-              Filter category
-              <select {...register(`doctors.${index}.specialtyFilterId` as const)}>
-                {(filters ?? []).map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.label} ({f.id})
-                  </option>
-                ))}
-              </select>
+              Doctor category (for filtering, e.g. cardiology, pediatrics)
+              <input
+                {...register(`doctors.${index}.specialtyFilterId` as const, { required: true })}
+                placeholder="e.g. cardiology"
+              />
             </label>
             <label>
               Credentials / title
@@ -212,7 +209,7 @@ export function DoctorsDirectorySectionForm({
             appendDoctor({
               name: "",
               specialtyLabel: "",
-              specialtyFilterId: filters?.find((f) => f.id !== "all")?.id ?? "cardiology",
+              specialtyFilterId: "",
               credentials: "",
               location: "",
               rating: "4.9",
