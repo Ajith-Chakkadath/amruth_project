@@ -67,16 +67,13 @@ export default async function AdminDashboardPage() {
           <div className="admin-dashboard__section-head">
             <h2>Site global settings</h2>
             <p className="admin-muted">
-              Header brand, navigation, Book Now button, footer, and site-wide SEO. Changes here
-              apply to every page.
+              Header brand, navigation, Book Now button, footer, favicon, and site-wide SEO.
+              Changes here apply to every page.
             </p>
           </div>
           <div className="admin-dashboard__quick-links">
             <Link href="/admin/site-global" className="admin-button-secondary">
               Edit site global settings
-            </Link>
-            <Link href="/admin/site-global#adam-footer" className="admin-button-secondary">
-              Edit footer
             </Link>
           </div>
         </section>

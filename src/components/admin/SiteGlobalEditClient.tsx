@@ -10,11 +10,13 @@ import {
   defaultHeaderBrand,
   defaultNavItems,
   defaultSeoDefaults,
+  defaultFaviconSrc,
 } from "@/data/site-defaults";
 import { resolveHeaderBrand } from "@/lib/header-brand";
 import { resolveFooterContent } from "@/lib/resolve-site-footer";
 import { normalizeSitePath } from "@/lib/site-path";
 import SiteFooter, { type FooterColumn } from "@/components/layout/SiteFooter";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 
 type NavItem = { label: string; href: string };
 type PageSummary = { slug: string; title: string };
@@ -98,6 +100,7 @@ export default function SiteGlobalEditClient() {
   const [seoDefaultDescription, setSeoDefaultDescription] = useState(
     defaultSeoDefaults.defaultDescription,
   );
+  const [faviconSrc, setFaviconSrc] = useState(defaultFaviconSrc);
   const [clientLogosFlag, setClientLogosFlag] = useState(true);
   const [legalLinks, setLegalLinks] = useState(
     defaultFooterMeta.legal.map((item) =>
@@ -165,6 +168,7 @@ export default function SiteGlobalEditClient() {
         setSeoDefaultDescription(
           d.seoDefaults?.defaultDescription ?? defaultSeoDefaults.defaultDescription,
         );
+        setFaviconSrc((d.faviconSrc as string)?.trim() || defaultFaviconSrc);
       } catch (e) {
         if (!cancelled) setMessage(e instanceof Error ? e.message : "Load error");
       } finally {
@@ -285,6 +289,7 @@ export default function SiteGlobalEditClient() {
         defaultTitle: seoDefaultTitle.trim() || undefined,
         defaultDescription: seoDefaultDescription.trim() || undefined,
       },
+      faviconSrc: faviconSrc.trim() || defaultFaviconSrc,
       featureFlags: { clientLogos: clientLogosFlag },
       headerActions: {
         contactLabel: headerContactLabel.trim() || defaultHeaderActions.contactLabel,
@@ -346,17 +351,8 @@ export default function SiteGlobalEditClient() {
 
             <h3 style={{ marginBottom: 8 }}>Navigation links</h3>
             <p className="admin-muted" style={{ margin: "0 0 12px" }}>
-              Labels are matched to the standard menu. Use the defaults below for the reference
-              layout.
+              Labels are matched to the standard menu.
             </p>
-            <button
-              type="button"
-              className="admin-button-secondary"
-              style={{ marginBottom: 12 }}
-              onClick={() => setNavItems([...defaultNavItems])}
-            >
-              Reset navigation to Adam Clinic defaults
-            </button>
             {navItems.map((item, index) => (
               <div key={index} className="admin-section-card">
                 <label>
@@ -813,6 +809,38 @@ export default function SiteGlobalEditClient() {
                 placeholder={defaultSeoDefaults.defaultDescription}
               />
             </label>
+            <div className="admin-section-card" style={{ marginTop: 16 }}>
+              <h3 style={{ margin: "0 0 12px" }}>Favicon</h3>
+              <p className="admin-muted" style={{ margin: "0 0 12px" }}>
+                Small icon shown in the browser tab. Use a square image (SVG, PNG, or ICO). Leave
+                empty to use the default clinic logo icon.
+              </p>
+              <ImageUploadField
+                label="Favicon image URL"
+                value={faviconSrc}
+                onChange={setFaviconSrc}
+                folder="site-global/favicon"
+                placeholder={defaultFaviconSrc}
+              />
+              {faviconSrc.trim() ? (
+                <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 12 }}>
+                  <img
+                    src={faviconSrc}
+                    alt="Favicon preview"
+                    width={32}
+                    height={32}
+                    style={{ borderRadius: 6, border: "1px solid #e5e7eb" }}
+                  />
+                  <button
+                    type="button"
+                    className="admin-button-secondary"
+                    onClick={() => setFaviconSrc(defaultFaviconSrc)}
+                  >
+                    Reset to default
+                  </button>
+                </div>
+              ) : null}
+            </div>
             <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <input
                 type="checkbox"

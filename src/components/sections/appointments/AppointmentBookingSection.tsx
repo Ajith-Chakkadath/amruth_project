@@ -14,28 +14,19 @@ import {
   validateAppointmentForm,
 } from "@/lib/appointment-form-validation";
 import { normalizeAppointmentPhone } from "@/lib/appointment-phone-country-codes";
+import {
+  APPOINTMENT_TIME_ZONE,
+  getZonedTodayParts,
+  isPastDateKey,
+  isPastTimeSlot,
+} from "@/lib/appointment-scheduling";
 import { appointmentServiceIconAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof appointmentBookingDataSchema>;
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-/** Stable locale/timezone so SSR and client format dates the same way. */
 const APPT_DATE_LOCALE = "en-US";
-const APPT_DATE_TIME_ZONE = "UTC";
-
-function getUtcTodayParts() {
-  const now = new Date();
-  return {
-    year: now.getUTCFullYear(),
-    month: now.getUTCMonth(),
-    date: now.getUTCDate(),
-  };
-}
-
-function getUtcStartOfToday() {
-  const { year, month, date } = getUtcTodayParts();
-  return new Date(Date.UTC(year, month, date));
-}
+const APPT_DATE_TIME_ZONE = APPOINTMENT_TIME_ZONE;
 
 function CheckIcon({ className }: { className?: string }) {
   return (
@@ -136,9 +127,9 @@ export default function AppointmentBookingSection({ content }: { content: Conten
   const timeSlots =
     content.timeSlots?.length > 0 ? content.timeSlots : theaAppointmentBookingDefaults.timeSlots;
 
-  const utcToday = getUtcTodayParts();
-  const [calendarMonth, setCalendarMonth] = useState(utcToday.month);
-  const [calendarYear, setCalendarYear] = useState(utcToday.year);
+  const zonedToday = getZonedTodayParts();
+  const [calendarMonth, setCalendarMonth] = useState(zonedToday.month);
+  const [calendarYear, setCalendarYear] = useState(zonedToday.year);
   const [selectedServiceId, setSelectedServiceId] = useState(services[0]?.id ?? "");
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
@@ -174,9 +165,15 @@ export default function AppointmentBookingSection({ content }: { content: Conten
   }
 
   function isPastDate(dateKey: string) {
-    const [year, month, day] = dateKey.split("-").map(Number);
-    const date = new Date(Date.UTC(year, month - 1, day));
-    return date < getUtcStartOfToday();
+    return isPastDateKey(dateKey);
+  }
+
+  function selectDate(dateKey: string) {
+    setSelectedDateKey(dateKey);
+    setSelectedTime((current) =>
+      current && isPastTimeSlot(dateKey, current) ? null : current,
+    );
+    setActiveStep(2);
   }
 
   function goToStep(step: number) {
@@ -220,6 +217,13 @@ export default function AppointmentBookingSection({ content }: { content: Conten
     if (!selectedService || !selectedDateKey || !selectedTime) {
       setStatus("err");
       setFeedback("Please select a service, date, and time before confirming.");
+      return;
+    }
+
+    if (isPastDate(selectedDateKey) || isPastTimeSlot(selectedDateKey, selectedTime)) {
+      setStatus("err");
+      setFeedback("Please choose a future date and time.");
+      setActiveStep(2);
       return;
     }
 
@@ -428,17 +432,15 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                     }
                     const disabled = isPastDate(cell.dateKey);
                     const isSelected = selectedDateKey === cell.dateKey;
+                    const dateKey = cell.dateKey;
                     return (
                       <button
-                        key={cell.dateKey}
+                        key={dateKey}
                         type="button"
                         className={`adam-appointment__calendar-day${isSelected ? " is-selected" : ""}`}
                         disabled={disabled}
                         aria-pressed={isSelected}
-                        onClick={() => {
-                          setSelectedDateKey(cell.dateKey);
-                          setActiveStep(2);
-                        }}
+                        onClick={() => selectDate(dateKey)}
                         suppressHydrationWarning
                       >
                         {cell.day}
@@ -453,12 +455,14 @@ export default function AppointmentBookingSection({ content }: { content: Conten
                 <div className="adam-appointment__slots-grid">
                   {timeSlots.map((slot) => {
                     const isSelected = selectedTime === slot;
+                    const isUnavailable = isPastTimeSlot(selectedDateKey, slot);
                     return (
                       <button
                         key={slot}
                         type="button"
                         className={`adam-appointment__slot${isSelected ? " is-selected" : ""}`}
                         aria-pressed={isSelected}
+                        disabled={isUnavailable}
                         onClick={() => {
                           setSelectedTime(slot);
                           setActiveStep(2);

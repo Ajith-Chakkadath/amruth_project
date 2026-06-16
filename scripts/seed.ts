@@ -22,6 +22,7 @@ import {
   defaultHeaderBrand,
   defaultPageSeoBySlug,
   defaultSeoDefaults,
+  defaultFaviconSrc,
 } from "../src/data/site-defaults";
 import {
   theaAboutHeroDefaults,
@@ -634,6 +635,7 @@ async function main() {
         applyNowModal: defaultApplyNowModal,
         headerActions: defaultHeaderActions,
         seoDefaults: defaultSeoDefaults,
+        faviconSrc: defaultFaviconSrc,
       },
     },
     { upsert: true },

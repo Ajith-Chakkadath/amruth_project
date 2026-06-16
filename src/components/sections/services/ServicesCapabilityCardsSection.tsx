@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type { servicesCapabilityCardsDataSchema } from "@/schemas/sections";
 import { theaServicesCapabilityCardsDefaults } from "@/data/thea-services-sections";
 import ServicesCapabilityIcon from "./ServicesCapabilityIcon";
+import { serviceIllustrationAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof servicesCapabilityCardsDataSchema>;
 
@@ -26,7 +27,7 @@ export default function ServicesCapabilityCardsSection({ content }: { content: C
                     <img
                       className="thea-services-cards__image"
                       src={image}
-                      alt=""
+                      alt={serviceIllustrationAlt(card.title)}
                       width={400}
                       height={260}
                       loading="lazy"

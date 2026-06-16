@@ -11,6 +11,11 @@ export function serviceIllustrationAlt(title: string): string {
   return trimmed ? `${trimmed} service illustration` : "Healthcare service illustration";
 }
 
+export function brandLogoAlt(brandName: string): string {
+  const trimmed = brandName.trim();
+  return trimmed ? `${trimmed} logo` : "Clinic logo";
+}
+
 export function categoryIllustrationAlt(title: string): string {
   const trimmed = title.trim();
   return trimmed ? `${trimmed} category illustration` : "Product category illustration";

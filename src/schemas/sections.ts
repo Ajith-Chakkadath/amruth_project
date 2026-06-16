@@ -1330,6 +1330,7 @@ export const siteGlobalPayloadSchema = z.object({
     ctaHref: z.string().optional(),
   }),
   logoSrc: z.string().optional(),
+  faviconSrc: z.string().optional(),
   featureFlags: z.record(z.string(), z.boolean()).optional(),
   seoDefaults: z
     .object({

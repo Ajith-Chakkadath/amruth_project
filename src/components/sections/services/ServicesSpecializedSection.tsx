@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type { servicesSpecializedDataSchema } from "@/schemas/sections";
 import { theaServicesSpecializedDefaults } from "@/data/thea-services-sections";
 import ServicesCapabilityIcon from "./ServicesCapabilityIcon";
+import { brandLogoAlt, serviceIllustrationAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof servicesSpecializedDataSchema>;
 type Tile = Content["tiles"][number];
@@ -27,7 +28,7 @@ function StatTile({ tile }: { tile: Tile }) {
   );
 }
 
-function ImageTile({ tile }: { tile: Tile }) {
+function ImageTile({ tile, sectionTitle }: { tile: Tile; sectionTitle: string }) {
   if (tile.variant !== "image") return null;
   const image =
     tile.image?.trim() ||
@@ -38,7 +39,7 @@ function ImageTile({ tile }: { tile: Tile }) {
         <img
           className="thea-services-specialized__tile-photo"
           src={image}
-          alt=""
+          alt={serviceIllustrationAlt(sectionTitle)}
           width={400}
           height={520}
           loading="lazy"
@@ -62,7 +63,7 @@ function BrandTile({ tile }: { tile: Tile }) {
         <img
           className="thea-services-specialized__brand-logo"
           src={image}
-          alt=""
+          alt={brandLogoAlt(tile.brandLine ?? "Adam Clinic")}
           width={80}
           height={80}
           loading="lazy"
@@ -129,7 +130,7 @@ export default function ServicesSpecializedSection({ content }: { content: Conte
           <div className="thea-services-specialized__grid">
             <div className="thea-services-specialized__col thea-services-specialized__col--short-tall">
               <StatTile tile={statTile} />
-              <ImageTile tile={imageTile} />
+              <ImageTile tile={imageTile} sectionTitle={title} />
             </div>
             <div className="thea-services-specialized__col thea-services-specialized__col--tall-short">
               <BrandTile tile={brandTile} />

@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type { servicesProductCatalogDataSchema } from "@/schemas/sections";
 import { theaServicesProductCatalogDefaults } from "@/data/thea-services-sections";
 import ServicesCapabilityIcon from "@/components/sections/services/ServicesCapabilityIcon";
+import { serviceIllustrationAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof servicesProductCatalogDataSchema>;
 type Product = Content["products"][number];
@@ -129,7 +130,7 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
                     <img
                       className="thea-services-catalog__image"
                       src={resolved.image}
-                      alt=""
+                      alt={serviceIllustrationAlt(resolved.title)}
                       width={400}
                       height={240}
                       loading="lazy"

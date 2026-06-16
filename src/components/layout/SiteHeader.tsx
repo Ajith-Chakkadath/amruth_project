@@ -110,20 +110,14 @@ export default function SiteHeader({
                 </SiteNavLink>
               );
             })}
-
-            <div className="site-nav__mobile-actions">
-              <SiteNavLink
-                className="site-header__inquire-btn site-header__inquire-btn--mobile"
-                href={bookNowHref}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {bookNowLabel}
-              </SiteNavLink>
-            </div>
           </nav>
 
           <div className="site-header__actions">
-            <SiteNavLink className="site-header__inquire-btn" href={bookNowHref}>
+            <SiteNavLink
+              className="site-header__inquire-btn"
+              href={bookNowHref}
+              onClick={() => setIsMenuOpen(false)}
+            >
               {bookNowLabel}
             </SiteNavLink>
 

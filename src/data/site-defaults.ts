@@ -92,6 +92,8 @@ export const defaultSeoDefaults = {
     "Experience world-class healthcare with a personal touch. Adam Clinic LLC provides advanced technology and compassionate care for your well-being.",
 };
 
+export const defaultFaviconSrc = "/favicon.svg";
+
 /** Per-page SEO suggestions for admin Page edit and seed/fallback. */
 export const defaultPageSeoBySlug: Record<
   string,

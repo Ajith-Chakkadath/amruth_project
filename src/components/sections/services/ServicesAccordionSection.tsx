@@ -5,6 +5,7 @@ import type { z } from "zod";
 import { useState } from "react";
 import type { servicesAccordionDataSchema } from "@/schemas/sections";
 import SimpleIcon from "../SimpleIcon";
+import { serviceIllustrationAlt } from "@/lib/image-alt";
 
 type ServicesAccordionContent = z.infer<typeof servicesAccordionDataSchema>;
 
@@ -67,7 +68,7 @@ export default function ServicesAccordionSection({ content }: { content: Service
                     <div className="services-accordion-page__media">
                       <img
                         src={card.iconImage ?? "/home/headquarters.png"}
-                        alt={card.title}
+                        alt={serviceIllustrationAlt(card.title)}
                         className="services-accordion-page__image"
                       />
                     </div>
