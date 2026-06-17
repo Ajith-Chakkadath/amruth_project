@@ -43,7 +43,7 @@ export default function AboutOverviewSection({ content }: { content: AboutOvervi
             <img
               className="staynex-about-legacy__image"
               src={featuredImage}
-              alt=""
+              alt={`${title} — luxury property showcase`}
               width={640}
               height={640}
               decoding="async"

@@ -1569,6 +1569,7 @@ type AboutCtaFormValues = {
   description: string;
   emailPlaceholder: string;
   subscribeLabel: string;
+  successMessage: string;
 };
 
 function toAboutCtaDefaultValues(data: Record<string, unknown>): AboutCtaFormValues {
@@ -1585,6 +1586,8 @@ function toAboutCtaDefaultValues(data: Record<string, unknown>): AboutCtaFormVal
       (data.emailPlaceholder as string) || theaAboutCtaDefaults.emailPlaceholder || "",
     subscribeLabel:
       (data.subscribeLabel as string) || theaAboutCtaDefaults.subscribeLabel || "Subscribe",
+    successMessage:
+      (data.successMessage as string) || theaAboutCtaDefaults.successMessage || "",
   };
 }
 
@@ -1611,6 +1614,7 @@ export function AboutCtaSectionForm({
       description: values.description,
       emailPlaceholder: values.emailPlaceholder.trim(),
       subscribeLabel: values.subscribeLabel.trim(),
+      successMessage: values.successMessage.trim(),
     });
   }
 
@@ -1626,8 +1630,8 @@ export function AboutCtaSectionForm({
     >
       <SectionHeading section={section} />
       <p className="admin-muted" style={{ marginBottom: 16 }}>
-        Dark navy newsletter CTA at the bottom of the About page. Submissions show a confirmation
-        on the page (no backend email list yet).
+        Dark navy newsletter CTA at the bottom of the About page. Submissions are saved to the
+        newsletter subscribers list in the admin panel.
       </p>
 
       <div className="admin-section-card" style={{ marginBottom: 16 }}>
@@ -1675,6 +1679,18 @@ export function AboutCtaSectionForm({
           />
           {errors.subscribeLabel ? (
             <p className="admin-field-error">{errors.subscribeLabel.message}</p>
+          ) : null}
+        </label>
+
+        <label>
+          Success message
+          <textarea
+            rows={2}
+            {...register("successMessage", { required: "Success message is required" })}
+            placeholder="Thank you for subscribing. You will receive our latest updates soon."
+          />
+          {errors.successMessage ? (
+            <p className="admin-field-error">{errors.successMessage.message}</p>
           ) : null}
         </label>
       </div>

@@ -38,13 +38,13 @@ export default function InvestmentStrategiesSection({ content }: { content: Cont
           <div className="staynex-invest-strategies__cta">
             <div className="staynex-invest-strategies__cta-copy">
               {ctaAvatars && ctaAvatars.length > 0 ? (
-                <div className="staynex-invest-strategies__avatars" aria-hidden="true">
+                <div className="staynex-invest-strategies__avatars">
                   {ctaAvatars.map((avatar, index) => (
                     <img
                       key={`${avatar}-${index}`}
                       className="staynex-invest-strategies__avatar"
                       src={avatar}
-                      alt=""
+                      alt={`Investment advisor portrait ${index + 1}`}
                       width={36}
                       height={36}
                     />

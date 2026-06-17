@@ -4,7 +4,7 @@ import { revalidatePage } from "@/lib/revalidate-content";
 import { connectMongo } from "@/lib/mongoose";
 import Page from "@/models/Page";
 import { parseSectionData } from "@/schemas/sections";
-import { z } from "zod";
+import { z, ZodError } from "zod";
 import type { PageSection } from "@/types/section";
 
 const patchBodySchema = z.object({
@@ -24,6 +24,18 @@ function normalizeType(value: string) {
 }
 
 type RouteContext = { params: Promise<{ slug: string; sectionId: string }> };
+
+function formatValidationError(error: unknown): string {
+  if (error instanceof ZodError) {
+    return error.issues
+      .map((issue) => {
+        const path = issue.path.length > 0 ? issue.path.join(".") : "data";
+        return `${path}: ${issue.message}`;
+      })
+      .join("; ");
+  }
+  return error instanceof Error ? error.message : "Invalid data";
+}
 
 export async function POST(request: Request, context: RouteContext) {
   return PATCH(request, context);
@@ -80,11 +92,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         order: parsed.data.order ?? current.order,
       };
     } catch (e) {
-      return jsonError(
-        "validation_error",
-        e instanceof Error ? e.message : "Invalid data",
-        422,
-      );
+      return jsonError("validation_error", formatValidationError(e), 422);
     }
   } else {
     sections[idx] = {

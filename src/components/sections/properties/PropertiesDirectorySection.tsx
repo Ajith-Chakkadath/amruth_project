@@ -1,71 +1,35 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Heart, Share2 } from "lucide-react";
+import StaynexPropertySpecIcon from "@/components/icons/StaynexPropertySpecIcon";
 import type { z } from "zod";
 import type { propertiesDirectoryDataSchema } from "@/schemas/sections";
 import { theaPropertiesDirectoryDefaults } from "@/data/thea-properties-sections";
+import {
+  STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS,
+  normalizeStaynexPropertySpecIcon,
+} from "@/data/staynex-property-spec-icon-options";
 import { getPropertyDetailHref } from "@/lib/property-utils";
+import { sharePageContent } from "@/lib/share-page";
 
 type Content = z.infer<typeof propertiesDirectoryDataSchema>;
 type PropertyItem = Content["properties"][number];
 
 const BEDROOM_OPTIONS = [1, 2, 3, 4, 5] as const;
+const LISTING_SPEC_ICON_SIZE = 14;
+const LISTING_SPEC_ICON_STROKE = 1.75;
+const LISTING_ACTION_ICON_SIZE = 16;
+const LISTING_FAVORITE_ICON_SIZE = 18;
 
-function LocationIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M10 2.5a5 5 0 0 0-5 5c0 3.75 5 9.5 5 9.5s5-5.75 5-9.5a5 5 0 0 0-5-5Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-      <circle cx="10" cy="7.5" r="1.6" fill="currentColor" />
-    </svg>
-  );
-}
+const LEGACY_BREADCRUMB_LABELS: Record<string, string> = {
+  HOME: "Home",
+  PROPERTIES: "Properties",
+};
 
-function BedIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M3 14V9.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V14" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M3 14v1.5M17 14v1.5M5 7.5V6M15 7.5V6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function BathIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M4 11h12v2.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V11Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-      <path d="M7 8.5V6.5a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
-}
-
-function AreaIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M4 16 10 4l6 12H4Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function ParkingIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M4 15V5.5A1.5 1.5 0 0 1 5.5 4H12a3 3 0 0 1 0 6H7v5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+function resolveBreadcrumbLabel(value: string | undefined, fallback: string) {
+  const label = value?.trim() || fallback;
+  return LEGACY_BREADCRUMB_LABELS[label] ?? label;
 }
 
 function FilterIcon({ className }: { className?: string }) {
@@ -80,33 +44,6 @@ function FilterIcon({ className }: { className?: string }) {
       <circle cx="6" cy="5" r="1.5" fill="currentColor" />
       <circle cx="12" cy="10" r="1.5" fill="currentColor" />
       <circle cx="10" cy="15" r="1.5" fill="currentColor" />
-    </svg>
-  );
-}
-
-function HeartIcon({ className, filled }: { className?: string; filled?: boolean }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill={filled ? "currentColor" : "none"} aria-hidden="true">
-      <path
-        d="M10 16.5S3.5 12 3.5 7.8A3.3 3.3 0 0 1 10 5.5a3.3 3.3 0 0 1 6.5 2.3C16.5 12 10 16.5 10 16.5Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function ShareIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path
-        d="M14 4.5 16.5 7 14 9.5M4 10h12.5M6 15.5 3.5 13 6 10.5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
     </svg>
   );
 }
@@ -164,10 +101,15 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
   const defaults = theaPropertiesDirectoryDefaults;
   const title = content.title?.trim() || defaults.title;
   const description = content.description?.trim() || defaults.description;
-  const breadcrumbHomeLabel = content.breadcrumbHomeLabel?.trim() || defaults.breadcrumbHomeLabel;
+  const breadcrumbHomeLabel = resolveBreadcrumbLabel(
+    content.breadcrumbHomeLabel,
+    defaults.breadcrumbHomeLabel,
+  );
   const breadcrumbHomeHref = content.breadcrumbHomeHref?.trim() || defaults.breadcrumbHomeHref;
-  const breadcrumbCurrentLabel =
-    content.breadcrumbCurrentLabel?.trim() || defaults.breadcrumbCurrentLabel;
+  const breadcrumbCurrentLabel = resolveBreadcrumbLabel(
+    content.breadcrumbCurrentLabel,
+    defaults.breadcrumbCurrentLabel,
+  );
   const resultsPrefix = content.resultsPrefix?.trim() || defaults.resultsPrefix;
   const resultsOfLabel = content.resultsOfLabel?.trim() || defaults.resultsOfLabel;
   const resultsSuffix = content.resultsSuffix?.trim() || defaults.resultsSuffix;
@@ -179,6 +121,26 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
   const properties =
     content.properties?.length > 0 ? content.properties : defaults.properties;
   const perPage = content.perPage ?? defaults.perPage;
+  const locationIcon = normalizeStaynexPropertySpecIcon(
+    content.locationIcon ?? defaults.locationIcon,
+    STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.location,
+  );
+  const bedsIcon = normalizeStaynexPropertySpecIcon(
+    content.bedsIcon ?? defaults.bedsIcon,
+    STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.beds,
+  );
+  const bathsIcon = normalizeStaynexPropertySpecIcon(
+    content.bathsIcon ?? defaults.bathsIcon,
+    STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.baths,
+  );
+  const areaIcon = normalizeStaynexPropertySpecIcon(
+    content.areaIcon ?? defaults.areaIcon,
+    STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.area,
+  );
+  const parkingIcon = normalizeStaynexPropertySpecIcon(
+    content.parkingIcon ?? defaults.parkingIcon,
+    STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.parking,
+  );
 
   const filtersTitle = content.filtersTitle?.trim() || defaults.filtersTitle;
   const clearAllLabel = content.clearAllLabel?.trim() || defaults.clearAllLabel;
@@ -283,6 +245,26 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
     });
   }
 
+  async function shareProperty(
+    property: PropertyItem,
+    detailHref: string,
+    button: HTMLButtonElement,
+  ) {
+    const result = await sharePageContent({
+      title: property.name,
+      text: `${property.name} — ${property.location} · ${property.price}`,
+      url: detailHref,
+    });
+
+    if (result === "copied") {
+      const previousLabel = button.getAttribute("aria-label");
+      button.setAttribute("aria-label", "Link copied to clipboard");
+      window.setTimeout(() => {
+        if (previousLabel) button.setAttribute("aria-label", previousLabel);
+      }, 2000);
+    }
+  }
+
   function renderPropertyCard(property: PropertyItem, index: number) {
     const fallback = defaults.properties[index % defaults.properties.length];
     const image = property.image?.trim() || fallback.image;
@@ -308,13 +290,19 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
               type="button"
               className={`staynex-listings__favorite${favorites.has(key) ? " is-active" : ""}`}
               aria-label={favorites.has(key) ? "Remove from favorites" : "Add to favorites"}
+              suppressHydrationWarning
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
                 toggleFavorite(key);
               }}
             >
-              <HeartIcon filled={favorites.has(key)} />
+              <Heart
+                size={LISTING_FAVORITE_ICON_SIZE}
+                strokeWidth={LISTING_SPEC_ICON_STROKE}
+                fill={favorites.has(key) ? "currentColor" : "none"}
+                aria-hidden="true"
+              />
             </button>
             <img
               className="staynex-listings__image"
@@ -333,35 +321,71 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
                 type="button"
                 className="staynex-listings__share"
                 aria-label="Share property"
+                suppressHydrationWarning
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
+                  void shareProperty(property, detailHref, event.currentTarget);
                 }}
               >
-                <ShareIcon />
+                <Share2
+                  size={LISTING_ACTION_ICON_SIZE}
+                  strokeWidth={LISTING_SPEC_ICON_STROKE}
+                  aria-hidden="true"
+                />
               </button>
             </div>
             <p className="staynex-listings__location">
-              <LocationIcon className="staynex-listings__location-icon" />
+              <StaynexPropertySpecIcon
+                name={locationIcon}
+                className="staynex-listings__location-icon"
+                size={LISTING_SPEC_ICON_SIZE}
+                strokeWidth={LISTING_SPEC_ICON_STROKE}
+                fallback={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.location}
+              />
               <span>{property.location}</span>
             </p>
             <h2 className="staynex-listings__name">{property.name}</h2>
             <ul className="staynex-listings__specs">
               <li>
-                <BedIcon className="staynex-listings__spec-icon" />
+                <StaynexPropertySpecIcon
+                  name={bedsIcon}
+                  className="staynex-listings__spec-icon"
+                  size={LISTING_SPEC_ICON_SIZE}
+                  strokeWidth={LISTING_SPEC_ICON_STROKE}
+                  fallback={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.beds}
+                />
                 <span>{property.beds} Beds</span>
               </li>
               <li>
-                <BathIcon className="staynex-listings__spec-icon" />
+                <StaynexPropertySpecIcon
+                  name={bathsIcon}
+                  className="staynex-listings__spec-icon"
+                  size={LISTING_SPEC_ICON_SIZE}
+                  strokeWidth={LISTING_SPEC_ICON_STROKE}
+                  fallback={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.baths}
+                />
                 <span>{property.baths} Baths</span>
               </li>
               <li>
-                <AreaIcon className="staynex-listings__spec-icon" />
+                <StaynexPropertySpecIcon
+                  name={areaIcon}
+                  className="staynex-listings__spec-icon"
+                  size={LISTING_SPEC_ICON_SIZE}
+                  strokeWidth={LISTING_SPEC_ICON_STROKE}
+                  fallback={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.area}
+                />
                 <span>{formatSqft(property.sqft)}</span>
               </li>
               {parking > 0 ? (
                 <li>
-                  <ParkingIcon className="staynex-listings__spec-icon" />
+                  <StaynexPropertySpecIcon
+                    name={parkingIcon}
+                    className="staynex-listings__spec-icon"
+                    size={LISTING_SPEC_ICON_SIZE}
+                    strokeWidth={LISTING_SPEC_ICON_STROKE}
+                    fallback={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.parking}
+                  />
                   <span>{parking} Parking</span>
                 </li>
               ) : null}
@@ -379,7 +403,12 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
           <FilterIcon className="staynex-listings__filters-icon" />
           {filtersTitle}
         </p>
-        <button type="button" className="staynex-listings__clear" onClick={clearFilters}>
+        <button
+          type="button"
+          className="staynex-listings__clear"
+          onClick={clearFilters}
+          suppressHydrationWarning
+        >
           {clearAllLabel}
         </button>
       </div>
@@ -389,7 +418,13 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
           {locationLabel}
         </label>
         <div className="staynex-listings__input-wrap">
-          <LocationIcon className="staynex-listings__input-icon" />
+          <StaynexPropertySpecIcon
+            name={locationIcon}
+            className="staynex-listings__input-icon"
+            size={16}
+            strokeWidth={LISTING_SPEC_ICON_STROKE}
+            fallback={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.location}
+          />
           <input
             id="staynex-location-filter"
             type="search"
@@ -472,6 +507,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
                 type="button"
                 className={`staynex-listings__bed-btn${isActive ? " is-active" : ""}`}
                 aria-pressed={isActive}
+                suppressHydrationWarning
                 onClick={() => {
                   setFilters((prev) => ({
                     ...prev,
@@ -532,6 +568,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
           type="button"
           className="staynex-listings__mobile-filters-btn"
           aria-expanded={mobileFiltersOpen}
+          suppressHydrationWarning
           onClick={() => setMobileFiltersOpen((open) => !open)}
         >
           <FilterIcon />
@@ -565,6 +602,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
                   className="staynex-listings__page-btn"
                   aria-label="Previous page"
                   disabled={safePage <= 1}
+                  suppressHydrationWarning
                   onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
                 >
                   ‹
@@ -580,6 +618,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
                       type="button"
                       className={`staynex-listings__page-btn${safePage === item ? " is-active" : ""}`}
                       aria-current={safePage === item ? "page" : undefined}
+                      suppressHydrationWarning
                       onClick={() => setCurrentPage(item)}
                     >
                       {item}
@@ -591,6 +630,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
                   className="staynex-listings__page-btn"
                   aria-label="Next page"
                   disabled={safePage >= totalPages}
+                  suppressHydrationWarning
                   onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
                 >
                   ›

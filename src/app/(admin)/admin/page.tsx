@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { connectMongo } from "@/lib/mongoose";
 import ContactLead from "@/models/ContactLead";
+import NewsletterSubscriber from "@/models/NewsletterSubscriber";
 import Page from "@/models/Page";
 import { redirect } from "next/navigation";
 import LogoutButton from "@/components/admin/LogoutButton";
@@ -13,9 +14,10 @@ export default async function AdminDashboardPage() {
   }
 
   await connectMongo();
-  const [pages, inquiryCount] = await Promise.all([
+  const [pages, inquiryCount, newsletterCount] = await Promise.all([
     Page.find({}).sort({ slug: 1 }).lean(),
     ContactLead.countDocuments({}),
+    NewsletterSubscriber.countDocuments({}),
   ]);
 
   const pinnedPages = [
@@ -66,6 +68,27 @@ export default async function AdminDashboardPage() {
             <p className="admin-dashboard__stat-label">Contact inquiries</p>
             <p className="admin-dashboard__stat-value">{inquiryCount}</p>
           </article>
+          <article className="admin-dashboard__stat">
+            <p className="admin-dashboard__stat-label">Newsletter subscribers</p>
+            <p className="admin-dashboard__stat-value">{newsletterCount}</p>
+          </article>
+        </section>
+
+        <section className="admin-dashboard__section">
+          <div className="admin-dashboard__section-head">
+            <h2>Newsletter subscribers</h2>
+            <p className="admin-muted">
+              View email sign-ups from the About page newsletter form.
+            </p>
+          </div>
+          <div className="admin-dashboard__quick-links">
+            <Link href="/admin/newsletter" className="admin-button-secondary">
+              View subscriber list
+            </Link>
+            <Link href="/admin/pages/about" className="admin-button-secondary">
+              Edit about page
+            </Link>
+          </div>
         </section>
 
         <section className="admin-dashboard__section">

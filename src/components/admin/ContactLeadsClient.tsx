@@ -124,6 +124,7 @@ export default function ContactLeadsClient() {
         <strong className="admin-dashboard__brand">STAYNEX CONTROL</strong>
         <div className="admin-dashboard__nav-links">
           <Link href="/admin">Dashboard</Link>
+          <Link href="/admin/newsletter">Newsletter subscribers</Link>
           <Link href="/admin/pages/contact">Edit contact page</Link>
           <Link href="/">View site</Link>
           <LogoutButton />

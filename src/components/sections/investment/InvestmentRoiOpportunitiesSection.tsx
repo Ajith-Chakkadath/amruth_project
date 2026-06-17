@@ -31,7 +31,7 @@ export default function InvestmentRoiOpportunitiesSection({ content }: { content
                     <img
                       className="staynex-invest-roi__image"
                       src={image}
-                      alt=""
+                      alt={`${item.title} — ${item.category} investment opportunity`}
                       width={400}
                       height={280}
                       loading="lazy"

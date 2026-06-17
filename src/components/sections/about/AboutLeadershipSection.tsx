@@ -33,7 +33,7 @@ export default function AboutLeadershipSection({ content }: { content: AboutLead
                   <img
                     className="staynex-about-team__image"
                     src={member.image}
-                    alt=""
+                    alt={`${member.name}, ${member.role}`}
                     width={280}
                     height={340}
                     decoding="async"

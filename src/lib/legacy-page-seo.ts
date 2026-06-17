@@ -3,6 +3,17 @@ import { defaultPageSeoBySlug } from "@/data/site-defaults";
 const LEGACY_SEO_PATTERN =
   /adam clinic|owtc|owcc|cryptonexis|mohap|healthcare|medical team|patient support|appointments?/i;
 
+function resolveSeoField(
+  value: string | null | undefined,
+  fallback?: string,
+): string | undefined {
+  const trimmed = value?.trim() ?? "";
+  if (!trimmed || LEGACY_SEO_PATTERN.test(trimmed)) {
+    return fallback ?? undefined;
+  }
+  return trimmed;
+}
+
 export function isLegacyPageSeo(
   seoTitle?: string | null,
   seoDescription?: string | null,
@@ -11,27 +22,21 @@ export function isLegacyPageSeo(
   const description = seoDescription ?? "";
   return (
     !title.trim() ||
+    !description.trim() ||
     LEGACY_SEO_PATTERN.test(title) ||
     LEGACY_SEO_PATTERN.test(description)
   );
 }
 
-/** Replace legacy clinic / OWTC SEO copy with Staynex defaults when stored values are outdated. */
+/** Replace legacy or missing SEO copy with Staynex defaults when stored values are outdated. */
 export function resolveLegacyPageSeo(
   slug: string,
   seoTitle?: string | null,
   seoDescription?: string | null,
 ): { seoTitle?: string; seoDescription?: string } {
   const defaults = defaultPageSeoBySlug[slug];
-  if (defaults && isLegacyPageSeo(seoTitle, seoDescription)) {
-    return {
-      seoTitle: defaults.seoTitle,
-      seoDescription: defaults.seoDescription,
-    };
-  }
-
   return {
-    seoTitle: seoTitle ?? undefined,
-    seoDescription: seoDescription ?? undefined,
+    seoTitle: resolveSeoField(seoTitle, defaults?.seoTitle),
+    seoDescription: resolveSeoField(seoDescription, defaults?.seoDescription),
   };
 }

@@ -386,6 +386,10 @@ export const homeSpecialistsDataSchema = z.object({
   description: z.string().optional(),
   viewAllLabel: z.string().optional(),
   viewAllHref: z.string().optional(),
+  locationIcon: z.string().optional(),
+  bedsIcon: z.string().optional(),
+  bathsIcon: z.string().optional(),
+  areaIcon: z.string().optional(),
   doctors: z.array(homeSpecialistSchema).min(1),
 });
 
@@ -698,6 +702,11 @@ export const propertiesDirectoryDataSchema = z.object({
   propertyTypes: z.array(propertyTypeFilterSchema).min(1),
   bedroomsLabel: z.string().optional(),
   perPage: z.number().int().min(1).optional(),
+  locationIcon: z.string().optional(),
+  bedsIcon: z.string().optional(),
+  bathsIcon: z.string().optional(),
+  areaIcon: z.string().optional(),
+  parkingIcon: z.string().optional(),
   properties: z.array(propertyListingSchema).min(1),
 });
 
@@ -1399,6 +1408,7 @@ export const aboutCtaDataSchema = z.object({
   description: z.string(),
   emailPlaceholder: z.string().optional(),
   subscribeLabel: z.string().optional(),
+  successMessage: z.string().optional(),
   primaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
   secondaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
 });

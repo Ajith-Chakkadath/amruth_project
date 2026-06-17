@@ -61,9 +61,9 @@ export default function AboutAdvantageSection({ content }: { content: AboutAdvan
                 <img
                   className="staynex-about-expertise__image"
                   src={primaryImage}
-                  alt=""
+                  alt={`${title} — primary market expertise image`}
                   width={420}
-                  height={560}
+                  height={525}
                   decoding="async"
                   loading="lazy"
                 />
@@ -73,9 +73,9 @@ export default function AboutAdvantageSection({ content }: { content: AboutAdvan
                   <img
                     className="staynex-about-expertise__image"
                     src={secondaryImage}
-                    alt=""
-                    width={360}
-                    height={360}
+                    alt={`${title} — supporting market insight image`}
+                    width={380}
+                    height={475}
                     decoding="async"
                     loading="lazy"
                   />

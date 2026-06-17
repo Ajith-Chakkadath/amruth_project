@@ -39,7 +39,7 @@ export default function InvestmentAdvisorySection({ content }: { content: Conten
             <img
               className="staynex-invest-advisory__image"
               src={image}
-              alt=""
+              alt={`${title} — investment advisory`}
               width={560}
               height={420}
               decoding="async"

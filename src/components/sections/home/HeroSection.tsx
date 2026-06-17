@@ -41,7 +41,7 @@ export default function HeroSection({
   const description =
     typeof content.description === "string" && content.description.trim() !== ""
       ? content.description
-      : "Experience the pinnacle of luxury living with Staynex Real Estate LLC. Curating the world's most prestigious addresses.";
+      : "Experience the pinnacle of luxury living with Staynex Real Estate LLC, curating the world's most prestigious addresses.";
 
   return (
     <section className="cx-hero thea-hero staynex-hero" id={anchorId ?? undefined}>

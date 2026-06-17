@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import ContactHqIconPicker from "@/components/admin/ContactHqIconPicker";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import PropertySpecIconPicker from "@/components/admin/PropertySpecIconPicker";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
 import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
 import HomeHelpIcon from "@/components/sections/home/HomeHelpIcon";
@@ -11,6 +12,7 @@ import HomeInstitutionIcon from "@/components/sections/home/HomeInstitutionIcon"
 import HomeWhyChooseIcon from "@/components/sections/home/HomeWhyChooseIcon";
 import { THEA_HOME_HELP_ICON_OPTIONS } from "@/data/thea-home-help-icon-options";
 import { THEA_INSTITUTION_ICON_OPTIONS } from "@/data/thea-home-icon-options";
+import { STAYNEX_PROPERTY_SPEC_ICON_DEFAULTS } from "@/data/staynex-property-spec-icon-options";
 import { THEA_HOME_WHY_CHOOSE_ICON_OPTIONS } from "@/data/thea-home-why-icon-options";
 import {
   theaHomeAboutDefaults,
@@ -310,6 +312,11 @@ export function HomeSpecialistsSectionForm({
       viewAllLabel:
         (section.data.viewAllLabel as string) ?? theaHomeSpecialistsDefaults.viewAllLabel,
       viewAllHref: (section.data.viewAllHref as string) ?? theaHomeSpecialistsDefaults.viewAllHref,
+      locationIcon:
+        (section.data.locationIcon as string) ?? theaHomeSpecialistsDefaults.locationIcon,
+      bedsIcon: (section.data.bedsIcon as string) ?? theaHomeSpecialistsDefaults.bedsIcon,
+      bathsIcon: (section.data.bathsIcon as string) ?? theaHomeSpecialistsDefaults.bathsIcon,
+      areaIcon: (section.data.areaIcon as string) ?? theaHomeSpecialistsDefaults.areaIcon,
       doctors:
         ((section.data.doctors as SpecialistItem[]) ?? []).length > 0
           ? (section.data.doctors as SpecialistItem[]).map((doctor, index) => {
@@ -371,6 +378,39 @@ export function HomeSpecialistsSectionForm({
         View all link URL
         <input {...register("viewAllHref", { required: true })} placeholder="/doctors" />
       </label>
+
+      <h4>Card icons</h4>
+      <p className="admin-muted" style={{ marginTop: 0, marginBottom: 12 }}>
+        Lucide icons shown on every featured property card.
+      </p>
+      <input type="hidden" {...register("locationIcon")} />
+      <PropertySpecIconPicker
+        label="Location icon"
+        value={watch("locationIcon")}
+        onChange={(value) => setValue("locationIcon", value, { shouldDirty: true })}
+        fallbackKey={STAYNEX_PROPERTY_SPEC_ICON_DEFAULTS.location}
+      />
+      <input type="hidden" {...register("bedsIcon")} />
+      <PropertySpecIconPicker
+        label="Bedrooms icon"
+        value={watch("bedsIcon")}
+        onChange={(value) => setValue("bedsIcon", value, { shouldDirty: true })}
+        fallbackKey={STAYNEX_PROPERTY_SPEC_ICON_DEFAULTS.beds}
+      />
+      <input type="hidden" {...register("bathsIcon")} />
+      <PropertySpecIconPicker
+        label="Bathrooms icon"
+        value={watch("bathsIcon")}
+        onChange={(value) => setValue("bathsIcon", value, { shouldDirty: true })}
+        fallbackKey={STAYNEX_PROPERTY_SPEC_ICON_DEFAULTS.baths}
+      />
+      <input type="hidden" {...register("areaIcon")} />
+      <PropertySpecIconPicker
+        label="Square feet icon"
+        value={watch("areaIcon")}
+        onChange={(value) => setValue("areaIcon", value, { shouldDirty: true })}
+        fallbackKey={STAYNEX_PROPERTY_SPEC_ICON_DEFAULTS.area}
+      />
 
       <h4>Property cards</h4>
       {fields.map((field, index) => (

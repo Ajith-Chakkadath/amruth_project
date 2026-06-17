@@ -2,64 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import StaynexPropertyAmenityIcon from "@/components/icons/StaynexPropertyAmenityIcon";
 import type { PropertyListing } from "@/lib/property-utils";
 
 function AmenityIcon({ name }: { name?: string }) {
-  const key = (name ?? "star").toLowerCase();
-  const paths: Record<string, React.ReactNode> = {
-    pool: (
-      <path
-        d="M4 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    ),
-    gym: (
-      <>
-        <path d="M6 10h12M8 7v6M16 7v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M4 10h2M18 10h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </>
-    ),
-    cinema: (
-      <>
-        <rect x="4" y="7" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M10 10l4 2-4 2V10z" fill="currentColor" />
-      </>
-    ),
-    wine: (
-      <>
-        <path d="M9 4h6l-1 7a3 3 0 0 1-4 0L9 4z" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M12 11v7M9 18h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </>
-    ),
-    smart: (
-      <>
-        <rect x="5" y="5" width="14" height="14" rx="3" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M9 12h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </>
-    ),
-    spa: (
-      <>
-        <path d="M12 4c2 3 4 4 4 7a4 4 0 0 1-8 0c0-3 2-4 4-7z" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M8 18h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </>
-    ),
-    star: (
-      <path
-        d="M12 3.5 14.2 8.4l5.3.8-3.8 3.7.9 5.3L12 15.8 7.4 18.2l.9-5.3-3.8-3.7 5.3-.8L12 3.5z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    ),
-  };
-
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      {paths[key] ?? paths.star}
-    </svg>
-  );
+  return <StaynexPropertyAmenityIcon name={name} />;
 }
 
 function FeatureIcon({ type }: { type: "area" | "beds" | "baths" | "parking" }) {
@@ -162,6 +109,8 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
     property.ctaCallHref?.trim() ||
     (agent.phone ? `tel:${agent.phone.replace(/\s/g, "")}` : "/contact");
   const tourHref = property.ctaTourHref?.trim() || "/contact";
+  const agentName = agent.name ?? "Listing Agent";
+  const agentTitle = agent.title ?? "Luxury Portfolio Director";
 
   return (
     <div className="staynex-property-detail">
@@ -177,7 +126,13 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
         {heroImage ? (
           <div className="staynex-property-detail__gallery">
             <figure className="staynex-property-detail__gallery-main">
-              <img src={heroImage} alt="" width={1200} height={720} decoding="async" />
+              <img
+                src={heroImage}
+                alt={`${property.name} — main property photo`}
+                width={1200}
+                height={720}
+                decoding="async"
+              />
             </figure>
             <div className="staynex-property-detail__gallery-grid">
               {thumbImages.map((image, index) => (
@@ -189,7 +144,14 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
                       : ""
                   }`}
                 >
-                  <img src={image} alt="" width={400} height={300} loading="lazy" decoding="async" />
+                  <img
+                    src={image}
+                    alt={`${property.name} — gallery photo ${index + 2}`}
+                    width={400}
+                    height={300}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   {index === thumbImages.length - 1 && gallery.length > 5 ? (
                     <span className="staynex-property-detail__gallery-more">
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
@@ -285,26 +247,87 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
                 </ul>
               </section>
             ) : null}
+            <section className="staynex-property-detail__location">
+              <h2 className="staynex-property-detail__section-title">Location</h2>
+              <div className="staynex-property-detail__map">
+                {mapImage ? (
+                  <img
+                    className="staynex-property-detail__map-media"
+                    src={mapImage}
+                    alt={`Map showing location of ${property.name}${address ? ` at ${address}` : ""}`}
+                    width={1200}
+                    height={480}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : mapEmbedUrl ? (
+                  <iframe
+                    className="staynex-property-detail__map-media"
+                    title={`Map for ${property.name}`}
+                    src={mapEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div
+                    className="staynex-property-detail__map-fallback staynex-property-detail__map-media"
+                    aria-hidden="true"
+                  />
+                )}
+
+                {pinLabel ? (
+                  <div className="staynex-property-detail__map-pin">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                      <path
+                        d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                      />
+                      <circle cx="12" cy="11" r="2.5" fill="currentColor" stroke="none" />
+                    </svg>
+                    <span>{pinLabel}</span>
+                  </div>
+                ) : null}
+
+                {locationDetail.distances || mapsUrl ? (
+                  <div className="staynex-property-detail__map-bar">
+                    {locationDetail.distances ? (
+                      <p className="staynex-property-detail__map-distances">{locationDetail.distances}</p>
+                    ) : (
+                      <span className="staynex-property-detail__map-distances">{address}</span>
+                    )}
+                    {mapsUrl ? (
+                      <a
+                        className="staynex-property-detail__map-link"
+                        href={mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open in Maps
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            </section>
           </div>
 
           <aside className="staynex-property-detail__sidebar">
+            <div className="staynex-property-detail__sidebar-inner">
             <article className="staynex-property-detail__agent-card">
               {agent.image ? (
                 <img
                   className="staynex-property-detail__agent-photo"
                   src={agent.image}
-                  alt=""
+                  alt={`${agentName}, ${agentTitle}`}
                   width={72}
                   height={72}
                 />
               ) : null}
               <div className="staynex-property-detail__agent-copy">
-                <h3 className="staynex-property-detail__agent-name">
-                  {agent.name ?? "Listing Agent"}
-                </h3>
-                <p className="staynex-property-detail__agent-title">
-                  {agent.title ?? "Luxury Portfolio Director"}
-                </p>
+                <h3 className="staynex-property-detail__agent-name">{agentName}</h3>
+                <p className="staynex-property-detail__agent-title">{agentTitle}</p>
               </div>
               <div className="staynex-property-detail__agent-actions">
                 <a className="staynex-property-detail__btn staynex-property-detail__btn--primary" href={contactHref}>
@@ -353,73 +376,9 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
                 ) : null}
               </article>
             ) : null}
+            </div>
           </aside>
         </div>
-
-        <section className="staynex-property-detail__location">
-          <h2 className="staynex-property-detail__section-title">Location</h2>
-          <div className="staynex-property-detail__map">
-            {mapImage ? (
-              <img
-                className="staynex-property-detail__map-media"
-                src={mapImage}
-                alt=""
-                width={1200}
-                height={480}
-                loading="lazy"
-                decoding="async"
-              />
-            ) : mapEmbedUrl ? (
-              <iframe
-                className="staynex-property-detail__map-media"
-                title={`Map for ${property.name}`}
-                src={mapEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            ) : (
-              <div
-                className="staynex-property-detail__map-fallback staynex-property-detail__map-media"
-                aria-hidden="true"
-              />
-            )}
-
-            {pinLabel ? (
-              <div className="staynex-property-detail__map-pin">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-                  <path
-                    d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                  <circle cx="12" cy="11" r="2.5" fill="currentColor" stroke="none" />
-                </svg>
-                <span>{pinLabel}</span>
-              </div>
-            ) : null}
-
-            {locationDetail.distances || mapsUrl ? (
-              <div className="staynex-property-detail__map-bar">
-                {locationDetail.distances ? (
-                  <p className="staynex-property-detail__map-distances">{locationDetail.distances}</p>
-                ) : (
-                  <span className="staynex-property-detail__map-distances">{address}</span>
-                )}
-                {mapsUrl ? (
-                  <a
-                    className="staynex-property-detail__map-link"
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open in Maps
-                  </a>
-                ) : null}
-              </div>
-            ) : null}
-          </div>
-        </section>
       </div>
     </div>
   );

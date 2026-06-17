@@ -24,16 +24,40 @@ export default function AboutCta({ content }: { content: AboutCtaContent }) {
     content.emailPlaceholder?.trim() || theaAboutCtaDefaults.emailPlaceholder;
   const subscribeLabel =
     content.subscribeLabel?.trim() || theaAboutCtaDefaults.subscribeLabel;
+  const successMessage =
+    content.successMessage?.trim() || theaAboutCtaDefaults.successMessage;
 
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
+  const [feedback, setFeedback] = useState("");
 
-  function handleSubscribe(event: FormEvent<HTMLFormElement>) {
+  async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const email = (form.elements.namedItem("about-newsletter-email") as HTMLInputElement)?.value;
     if (!email?.trim()) return;
-    setSubmitted(true);
-    form.reset();
+
+    setStatus("loading");
+    setFeedback("");
+
+    try {
+      const res = await fetch("/api/v1/newsletter/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email.trim(), source: "about" }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+      if (!res.ok) {
+        setStatus("err");
+        setFeedback(json.error?.message || "Something went wrong. Please try again.");
+        return;
+      }
+      setStatus("ok");
+      setFeedback(successMessage);
+      form.reset();
+    } catch {
+      setStatus("err");
+      setFeedback("Network error. Please try again.");
+    }
   }
 
   return (
@@ -50,13 +74,30 @@ export default function AboutCta({ content }: { content: AboutCtaContent }) {
               placeholder={emailPlaceholder}
               autoComplete="email"
               required
+              disabled={status === "loading"}
               suppressHydrationWarning
             />
           </label>
-          <button type="submit" className="staynex-about-newsletter__submit" suppressHydrationWarning>
-            {submitted ? "Subscribed" : subscribeLabel}
+          <button
+            type="submit"
+            className="staynex-about-newsletter__submit"
+            disabled={status === "loading"}
+            suppressHydrationWarning
+          >
+            {status === "loading" ? "Subscribing…" : subscribeLabel}
           </button>
         </form>
+        {feedback ? (
+          <p
+            className={`staynex-about-newsletter__feedback${
+              status === "ok" ? " is-success" : " is-error"
+            }`}
+            role="status"
+            aria-live="polite"
+          >
+            {feedback}
+          </p>
+        ) : null}
       </div>
     </section>
   );

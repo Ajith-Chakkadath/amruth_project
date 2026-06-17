@@ -120,6 +120,7 @@ export const theaAboutCtaDefaults = {
     "Join our exclusive mailing list for early access to premium listings and market reports.",
   emailPlaceholder: "Your professional email",
   subscribeLabel: "Subscribe",
+  successMessage: "Thank you for subscribing. You will receive our latest updates soon.",
 };
 
 /** @deprecated Legacy — kept for type compatibility */

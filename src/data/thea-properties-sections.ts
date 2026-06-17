@@ -9,9 +9,9 @@ const CELESTIAL_GALLERY = [
 ];
 
 export const theaPropertiesDirectoryDefaults = {
-  breadcrumbHomeLabel: "HOME",
+  breadcrumbHomeLabel: "Home",
   breadcrumbHomeHref: "/",
-  breadcrumbCurrentLabel: "PROPERTIES",
+  breadcrumbCurrentLabel: "Properties",
   title: "Premium Listings",
   description: "Curated high-end residences in the most sought-after locations.",
   resultsPrefix: "Showing",
@@ -40,6 +40,11 @@ export const theaPropertiesDirectoryDefaults = {
   ],
   bedroomsLabel: "BEDROOMS",
   perPage: 4,
+  locationIcon: "mapPin",
+  bedsIcon: "bed",
+  bathsIcon: "bath",
+  areaIcon: "triangle",
+  parkingIcon: "car",
   properties: [
     {
       name: "The Celestial Pavilion Villa",

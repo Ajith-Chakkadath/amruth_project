@@ -27,7 +27,7 @@ export default function AboutHeroSection({ content }: { content: AboutHeroConten
         <img
           className="staynex-about-hero__image"
           src={backgroundImage || DEFAULT_BG}
-          alt=""
+          alt={`${title} — luxury real estate hero`}
           width={1800}
           height={720}
           decoding="async"

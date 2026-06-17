@@ -63,6 +63,10 @@ export const theaHomeSpecialistsDefaults = {
   description: "Curated selection of our most prestigious listings worldwide.",
   viewAllLabel: "View All Properties",
   viewAllHref: "/properties",
+  locationIcon: "mapPin",
+  bedsIcon: "bed",
+  bathsIcon: "bath",
+  areaIcon: "ruler",
   doctors: [
     {
       name: "Oceanfront Majesty",

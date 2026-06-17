@@ -3,8 +3,11 @@
 import { useEffect, useMemo } from "react";
 import { useFieldArray, useForm, type UseFormSetValue } from "react-hook-form";
 import ImageUploadField from "@/components/admin/ImageUploadField";
+import PropertyAmenityIconPicker from "@/components/admin/PropertyAmenityIconPicker";
+import PropertySpecIconPicker from "@/components/admin/PropertySpecIconPicker";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
 import { theaPropertiesDirectoryDefaults } from "@/data/thea-properties-sections";
+import { STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS } from "@/data/staynex-property-spec-icon-options";
 import { propertySlugify } from "@/lib/property-utils";
 
 type SectionFormProps = {
@@ -17,15 +20,29 @@ type SectionFormProps = {
 
 const BADGE_VARIANTS = ["sale", "featured", "new", "reduced", "exclusive"] as const;
 
-const PROPERTY_AMENITY_ICONS = [
-  { id: "pool", label: "Pool" },
-  { id: "gym", label: "Gym" },
-  { id: "cinema", label: "Home cinema" },
-  { id: "wine", label: "Wine cellar" },
-  { id: "smart", label: "Smart home" },
-  { id: "spa", label: "Spa / wellness" },
-  { id: "star", label: "Other" },
-] as const;
+const BADGE_VARIANT_LABELS: Record<(typeof BADGE_VARIANTS)[number], string> = {
+  sale: "For Sale (navy)",
+  featured: "Featured (light gray)",
+  new: "New Listing (navy)",
+  reduced: "Reduced (blue)",
+  exclusive: "Exclusive (white)",
+};
+
+function normalizePropertyBadges(
+  badges: PropertyBadgeForm[] | undefined,
+): PropertyBadgeForm[] {
+  if (!badges || badges.length === 0) {
+    return [{ label: "For Sale", variant: "sale" }];
+  }
+
+  return badges.map((badge) => {
+    const variant = BADGE_VARIANTS.includes(badge.variant) ? badge.variant : "sale";
+    return {
+      label: String(badge.label ?? "").trim() || "For Sale",
+      variant,
+    };
+  });
+}
 
 type PropertyAmenityForm = {
   icon: string;
@@ -80,6 +97,16 @@ type PropertyFormItem = {
   locationMapsUrl: string;
 };
 
+function toOptionalNumber(value: unknown): number | undefined {
+  if (value === "" || value === null || value === undefined) return undefined;
+  const num = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(num) ? num : undefined;
+}
+
+function toRequiredNumber(value: unknown, fallback = 0): number {
+  return toOptionalNumber(value) ?? fallback;
+}
+
 type PropertiesDirectoryFormValues = {
   breadcrumbHomeLabel: string;
   breadcrumbHomeHref: string;
@@ -103,6 +130,11 @@ type PropertiesDirectoryFormValues = {
   propertyTypes: Array<{ id: string; label: string }>;
   bedroomsLabel: string;
   perPage: number;
+  locationIcon: string;
+  bedsIcon: string;
+  bathsIcon: string;
+  areaIcon: string;
+  parkingIcon: string;
   properties: PropertyFormItem[];
 };
 
@@ -125,7 +157,7 @@ function mapPropertyToForm(property: Record<string, unknown>): PropertyFormItem 
     sqft: Number(property.sqft ?? 0),
     parking: typeof property.parking === "number" ? property.parking : undefined,
     image: String(property.image ?? ""),
-    badges: (property.badges as PropertyBadgeForm[]) ?? [{ label: "For Sale", variant: "sale" }],
+    badges: normalizePropertyBadges(property.badges as PropertyBadgeForm[] | undefined),
     slug: String(property.slug ?? ""),
     detailHref: String(property.detailHref ?? ""),
     sortOrder: typeof property.sortOrder === "number" ? property.sortOrder : undefined,
@@ -202,18 +234,32 @@ function mapFormPropertyToSave(property: Record<string, unknown>) {
     locationMapEmbedUrl,
     locationDistances,
     locationMapsUrl,
+    priceValue: _priceValue,
+    parking: _parking,
+    sortOrder: _sortOrder,
+    beds: _beds,
+    baths: _baths,
+    sqft: _sqft,
     ...rest
   } = property;
 
-  const progress =
-    marketInsightProgress === "" || marketInsightProgress === undefined
-      ? undefined
-      : Number(marketInsightProgress);
+  const progress = toOptionalNumber(marketInsightProgress);
+  const priceValue = toOptionalNumber(property.priceValue);
+  const parking = toOptionalNumber(property.parking);
+  const sortOrder = toOptionalNumber(property.sortOrder);
+  const badges = normalizePropertyBadges(property.badges as PropertyBadgeForm[] | undefined);
 
   return {
     ...rest,
     name,
     slug,
+    badges,
+    beds: toRequiredNumber(property.beds),
+    baths: toRequiredNumber(property.baths),
+    sqft: toRequiredNumber(property.sqft),
+    ...(priceValue !== undefined ? { priceValue } : {}),
+    ...(parking !== undefined ? { parking } : {}),
+    ...(sortOrder !== undefined ? { sortOrder } : {}),
     detailHref: String(property.detailHref ?? "").trim() || `/properties/${slug}`,
     gallery: gallery.length > 0 ? gallery : undefined,
     amenities: amenities.length > 0 ? amenities : undefined,
@@ -238,6 +284,79 @@ function mapFormPropertyToSave(property: Record<string, unknown>) {
       mapsUrl: String(locationMapsUrl ?? "").trim(),
     },
   };
+}
+
+function PropertyBadgesFields({
+  propertyIndex,
+  badges,
+  setValue,
+  register,
+}: {
+  propertyIndex: number;
+  badges: PropertyBadgeForm[];
+  setValue: UseFormSetValue<PropertiesDirectoryFormValues>;
+  register: ReturnType<typeof useForm<PropertiesDirectoryFormValues>>["register"];
+}) {
+  return (
+    <div className="admin-field-group" style={{ marginTop: 12 }}>
+      <h4 style={{ margin: "0 0 4px" }}>Card badges</h4>
+      <p className="admin-muted" style={{ marginTop: 0, marginBottom: 12 }}>
+        Shown on the listing card image (e.g. Featured, For Sale). Add multiple badges if needed.
+      </p>
+      {badges.map((badge, badgeIndex) => (
+        <div key={badgeIndex} className="admin-section-card" style={{ marginBottom: 12 }}>
+          <label>
+            Badge label
+            <input
+              {...register(`properties.${propertyIndex}.badges.${badgeIndex}.label` as const, {
+                required: true,
+              })}
+              placeholder={badge.variant === "featured" ? "Featured" : "For Sale"}
+            />
+          </label>
+          <label>
+            Badge style
+            <select
+              {...register(`properties.${propertyIndex}.badges.${badgeIndex}.variant` as const, {
+                required: true,
+              })}
+            >
+              {BADGE_VARIANTS.map((variant) => (
+                <option key={variant} value={variant}>
+                  {BADGE_VARIANT_LABELS[variant]}
+                </option>
+              ))}
+            </select>
+          </label>
+          {badges.length > 1 ? (
+            <button
+              type="button"
+              className="admin-button-secondary"
+              onClick={() => {
+                const next = badges.filter((_, idx) => idx !== badgeIndex);
+                setValue(`properties.${propertyIndex}.badges`, next, { shouldDirty: true });
+              }}
+            >
+              Remove badge
+            </button>
+          ) : null}
+        </div>
+      ))}
+      <button
+        type="button"
+        className="admin-button-secondary"
+        onClick={() =>
+          setValue(
+            `properties.${propertyIndex}.badges`,
+            [...badges, { label: "Featured", variant: "featured" }],
+            { shouldDirty: true },
+          )
+        }
+      >
+        Add badge
+      </button>
+    </div>
+  );
 }
 
 function PropertyGalleryFields({
@@ -325,20 +444,19 @@ function PropertyAmenitiesFields({
       ) : null}
       {amenities.map((amenity, amenityIndex) => (
         <div key={amenityIndex} className="admin-field-group" style={{ marginBottom: 12 }}>
-          <label>
-            Icon
-            <select
-              {...register(`properties.${propertyIndex}.amenities.${amenityIndex}.icon` as const, {
-                required: true,
-              })}
-            >
-              {PROPERTY_AMENITY_ICONS.map((icon) => (
-                <option key={icon.id} value={icon.id}>
-                  {icon.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <input
+            type="hidden"
+            {...register(`properties.${propertyIndex}.amenities.${amenityIndex}.icon` as const)}
+          />
+          <PropertyAmenityIconPicker
+            value={amenity.icon}
+            onChange={(value) =>
+              setValue(`properties.${propertyIndex}.amenities.${amenityIndex}.icon`, value, {
+                shouldDirty: true,
+              })
+            }
+            fallbackKey="pool"
+          />
           <label>
             Label
             <input
@@ -385,69 +503,63 @@ export function PropertiesDirectorySectionForm({
   saveMessage,
   saveMessageTone,
 }: SectionFormProps) {
-  const defaultValues = useMemo<PropertiesDirectoryFormValues>(
-    () => ({
+  const sectionSnapshot = useMemo(() => JSON.stringify(section.data), [section.data]);
+
+  const defaultValues = useMemo<PropertiesDirectoryFormValues>(() => {
+    const data = JSON.parse(sectionSnapshot) as Record<string, unknown>;
+    return {
       breadcrumbHomeLabel:
-        (section.data.breadcrumbHomeLabel as string) ?? theaPropertiesDirectoryDefaults.breadcrumbHomeLabel,
+        (data.breadcrumbHomeLabel as string) ?? theaPropertiesDirectoryDefaults.breadcrumbHomeLabel,
       breadcrumbHomeHref:
-        (section.data.breadcrumbHomeHref as string) ?? theaPropertiesDirectoryDefaults.breadcrumbHomeHref,
+        (data.breadcrumbHomeHref as string) ?? theaPropertiesDirectoryDefaults.breadcrumbHomeHref,
       breadcrumbCurrentLabel:
-        (section.data.breadcrumbCurrentLabel as string) ??
+        (data.breadcrumbCurrentLabel as string) ??
         theaPropertiesDirectoryDefaults.breadcrumbCurrentLabel,
-      title: (section.data.title as string) ?? theaPropertiesDirectoryDefaults.title,
-      description:
-        (section.data.description as string) ?? theaPropertiesDirectoryDefaults.description,
-      resultsPrefix:
-        (section.data.resultsPrefix as string) ?? theaPropertiesDirectoryDefaults.resultsPrefix,
-      resultsOfLabel:
-        (section.data.resultsOfLabel as string) ?? theaPropertiesDirectoryDefaults.resultsOfLabel,
-      resultsSuffix:
-        (section.data.resultsSuffix as string) ?? theaPropertiesDirectoryDefaults.resultsSuffix,
+      title: (data.title as string) ?? theaPropertiesDirectoryDefaults.title,
+      description: (data.description as string) ?? theaPropertiesDirectoryDefaults.description,
+      resultsPrefix: (data.resultsPrefix as string) ?? theaPropertiesDirectoryDefaults.resultsPrefix,
+      resultsOfLabel: (data.resultsOfLabel as string) ?? theaPropertiesDirectoryDefaults.resultsOfLabel,
+      resultsSuffix: (data.resultsSuffix as string) ?? theaPropertiesDirectoryDefaults.resultsSuffix,
       catalogTotalCount:
-        (section.data.catalogTotalCount as number) ?? theaPropertiesDirectoryDefaults.catalogTotalCount,
-      sortLabel: (section.data.sortLabel as string) ?? theaPropertiesDirectoryDefaults.sortLabel,
+        toOptionalNumber(data.catalogTotalCount) ?? theaPropertiesDirectoryDefaults.catalogTotalCount,
+      sortLabel: (data.sortLabel as string) ?? theaPropertiesDirectoryDefaults.sortLabel,
       sortOptions:
-        ((section.data.sortOptions as typeof theaPropertiesDirectoryDefaults.sortOptions) ?? [])
-          .length > 0
-          ? (section.data.sortOptions as typeof theaPropertiesDirectoryDefaults.sortOptions)
+        ((data.sortOptions as typeof theaPropertiesDirectoryDefaults.sortOptions) ?? []).length > 0
+          ? (data.sortOptions as typeof theaPropertiesDirectoryDefaults.sortOptions)
           : theaPropertiesDirectoryDefaults.sortOptions,
-      filtersTitle:
-        (section.data.filtersTitle as string) ?? theaPropertiesDirectoryDefaults.filtersTitle,
-      clearAllLabel:
-        (section.data.clearAllLabel as string) ?? theaPropertiesDirectoryDefaults.clearAllLabel,
-      locationLabel:
-        (section.data.locationLabel as string) ?? theaPropertiesDirectoryDefaults.locationLabel,
+      filtersTitle: (data.filtersTitle as string) ?? theaPropertiesDirectoryDefaults.filtersTitle,
+      clearAllLabel: (data.clearAllLabel as string) ?? theaPropertiesDirectoryDefaults.clearAllLabel,
+      locationLabel: (data.locationLabel as string) ?? theaPropertiesDirectoryDefaults.locationLabel,
       locationPlaceholder:
-        (section.data.locationPlaceholder as string) ??
-        theaPropertiesDirectoryDefaults.locationPlaceholder,
+        (data.locationPlaceholder as string) ?? theaPropertiesDirectoryDefaults.locationPlaceholder,
       priceRangeLabel:
-        (section.data.priceRangeLabel as string) ?? theaPropertiesDirectoryDefaults.priceRangeLabel,
+        (data.priceRangeLabel as string) ?? theaPropertiesDirectoryDefaults.priceRangeLabel,
       priceMinPlaceholder:
-        (section.data.priceMinPlaceholder as string) ??
-        theaPropertiesDirectoryDefaults.priceMinPlaceholder,
+        (data.priceMinPlaceholder as string) ?? theaPropertiesDirectoryDefaults.priceMinPlaceholder,
       priceMaxPlaceholder:
-        (section.data.priceMaxPlaceholder as string) ??
-        theaPropertiesDirectoryDefaults.priceMaxPlaceholder,
+        (data.priceMaxPlaceholder as string) ?? theaPropertiesDirectoryDefaults.priceMaxPlaceholder,
       propertyTypeLabel:
-        (section.data.propertyTypeLabel as string) ??
-        theaPropertiesDirectoryDefaults.propertyTypeLabel,
+        (data.propertyTypeLabel as string) ?? theaPropertiesDirectoryDefaults.propertyTypeLabel,
       propertyTypes:
-        ((section.data.propertyTypes as typeof theaPropertiesDirectoryDefaults.propertyTypes) ?? [])
-          .length > 0
-          ? (section.data.propertyTypes as typeof theaPropertiesDirectoryDefaults.propertyTypes)
+        ((data.propertyTypes as typeof theaPropertiesDirectoryDefaults.propertyTypes) ?? []).length > 0
+          ? (data.propertyTypes as typeof theaPropertiesDirectoryDefaults.propertyTypes)
           : theaPropertiesDirectoryDefaults.propertyTypes,
-      bedroomsLabel:
-        (section.data.bedroomsLabel as string) ?? theaPropertiesDirectoryDefaults.bedroomsLabel,
-      perPage: (section.data.perPage as number) ?? theaPropertiesDirectoryDefaults.perPage,
+      bedroomsLabel: (data.bedroomsLabel as string) ?? theaPropertiesDirectoryDefaults.bedroomsLabel,
+      perPage: toOptionalNumber(data.perPage) ?? theaPropertiesDirectoryDefaults.perPage,
+      locationIcon:
+        (data.locationIcon as string) ?? theaPropertiesDirectoryDefaults.locationIcon,
+      bedsIcon: (data.bedsIcon as string) ?? theaPropertiesDirectoryDefaults.bedsIcon,
+      bathsIcon: (data.bathsIcon as string) ?? theaPropertiesDirectoryDefaults.bathsIcon,
+      areaIcon: (data.areaIcon as string) ?? theaPropertiesDirectoryDefaults.areaIcon,
+      parkingIcon: (data.parkingIcon as string) ?? theaPropertiesDirectoryDefaults.parkingIcon,
       properties:
-        ((section.data.properties as Array<Record<string, unknown>>) ?? []).length > 0
-          ? (section.data.properties as Array<Record<string, unknown>>).map(mapPropertyToForm)
+        ((data.properties as Array<Record<string, unknown>>) ?? []).length > 0
+          ? (data.properties as Array<Record<string, unknown>>).map(mapPropertyToForm)
           : theaPropertiesDirectoryDefaults.properties.map((item) =>
               mapPropertyToForm(item as Record<string, unknown>),
             ),
-    }),
-    [section.data],
-  );
+    };
+  }, [sectionSnapshot]);
 
   const {
     register,
@@ -480,11 +592,53 @@ export function PropertiesDirectorySectionForm({
   const properties = watch("properties");
   const propertyTypes = watch("propertyTypes");
 
+  function mapDirectoryFormToSave(values: PropertiesDirectoryFormValues): Record<string, unknown> {
+    const catalogTotalCount =
+      toOptionalNumber(values.catalogTotalCount) ?? theaPropertiesDirectoryDefaults.catalogTotalCount;
+    const perPage = toOptionalNumber(values.perPage) ?? theaPropertiesDirectoryDefaults.perPage;
+
+    return {
+      breadcrumbHomeLabel: values.breadcrumbHomeLabel.trim(),
+      breadcrumbHomeHref: values.breadcrumbHomeHref.trim(),
+      breadcrumbCurrentLabel: values.breadcrumbCurrentLabel.trim(),
+      title: values.title.trim(),
+      description: values.description.trim(),
+      resultsPrefix: values.resultsPrefix.trim(),
+      resultsOfLabel: values.resultsOfLabel.trim(),
+      resultsSuffix: values.resultsSuffix.trim(),
+      catalogTotalCount,
+      sortLabel: values.sortLabel.trim(),
+      sortOptions: values.sortOptions.map((option) => ({
+        id: option.id.trim(),
+        label: option.label.trim(),
+      })),
+      filtersTitle: values.filtersTitle.trim(),
+      clearAllLabel: values.clearAllLabel.trim(),
+      locationLabel: values.locationLabel.trim(),
+      locationPlaceholder: values.locationPlaceholder.trim(),
+      priceRangeLabel: values.priceRangeLabel.trim(),
+      priceMinPlaceholder: values.priceMinPlaceholder.trim(),
+      priceMaxPlaceholder: values.priceMaxPlaceholder.trim(),
+      propertyTypeLabel: values.propertyTypeLabel.trim(),
+      propertyTypes: values.propertyTypes.map((type) => ({
+        id: type.id.trim(),
+        label: type.label.trim(),
+      })),
+      bedroomsLabel: values.bedroomsLabel.trim(),
+      perPage,
+      locationIcon: values.locationIcon.trim(),
+      bedsIcon: values.bedsIcon.trim(),
+      bathsIcon: values.bathsIcon.trim(),
+      areaIcon: values.areaIcon.trim(),
+      parkingIcon: values.parkingIcon.trim(),
+      properties: values.properties.map((item) =>
+        mapFormPropertyToSave(item as Record<string, unknown>),
+      ),
+    };
+  }
+
   function handleValid(values: PropertiesDirectoryFormValues) {
-    const nextProperties = values.properties.map((item) =>
-      mapFormPropertyToSave(item as Record<string, unknown>),
-    );
-    onSave({ ...values, properties: nextProperties });
+    onSave(mapDirectoryFormToSave(values));
   }
 
   return (
@@ -516,7 +670,7 @@ export function PropertiesDirectorySectionForm({
         <h3>Page header</h3>
         <label>
           Breadcrumb home label
-          <input {...register("breadcrumbHomeLabel", { required: true })} />
+          <input {...register("breadcrumbHomeLabel", { required: true })} placeholder="Home" />
         </label>
         <label>
           Breadcrumb home link
@@ -524,7 +678,7 @@ export function PropertiesDirectorySectionForm({
         </label>
         <label>
           Breadcrumb current label
-          <input {...register("breadcrumbCurrentLabel", { required: true })} />
+          <input {...register("breadcrumbCurrentLabel", { required: true })} placeholder="Properties" />
         </label>
         <label>
           Page title
@@ -669,6 +823,49 @@ export function PropertiesDirectorySectionForm({
       </div>
 
       <div className="admin-section-group">
+        <h3>Listing card icons</h3>
+        <p className="admin-muted" style={{ marginTop: 0 }}>
+          Lucide icons shown on every property card on <code>/properties</code>. Previews match the
+          live site.
+        </p>
+        <input type="hidden" {...register("locationIcon")} />
+        <PropertySpecIconPicker
+          label="Location icon"
+          value={watch("locationIcon")}
+          onChange={(value) => setValue("locationIcon", value, { shouldDirty: true })}
+          fallbackKey={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.location}
+        />
+        <input type="hidden" {...register("bedsIcon")} />
+        <PropertySpecIconPicker
+          label="Bedrooms icon"
+          value={watch("bedsIcon")}
+          onChange={(value) => setValue("bedsIcon", value, { shouldDirty: true })}
+          fallbackKey={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.beds}
+        />
+        <input type="hidden" {...register("bathsIcon")} />
+        <PropertySpecIconPicker
+          label="Bathrooms icon"
+          value={watch("bathsIcon")}
+          onChange={(value) => setValue("bathsIcon", value, { shouldDirty: true })}
+          fallbackKey={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.baths}
+        />
+        <input type="hidden" {...register("areaIcon")} />
+        <PropertySpecIconPicker
+          label="Square feet icon"
+          value={watch("areaIcon")}
+          onChange={(value) => setValue("areaIcon", value, { shouldDirty: true })}
+          fallbackKey={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.area}
+        />
+        <input type="hidden" {...register("parkingIcon")} />
+        <PropertySpecIconPicker
+          label="Parking icon"
+          value={watch("parkingIcon")}
+          onChange={(value) => setValue("parkingIcon", value, { shouldDirty: true })}
+          fallbackKey={STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS.parking}
+        />
+      </div>
+
+      <div className="admin-section-group">
         <h3>Property listings</h3>
         {propertyFields.map((field, index) => (
           <div key={field.id} className="admin-section-card" style={{ marginBottom: 20 }}>
@@ -769,6 +966,12 @@ export function PropertiesDirectorySectionForm({
                 }
                 folder={`sections/${section.type}`}
                 placeholder="Upload the thumbnail shown on the listings grid"
+              />
+              <PropertyBadgesFields
+                propertyIndex={index}
+                badges={properties?.[index]?.badges ?? [{ label: "For Sale", variant: "sale" }]}
+                setValue={setValue}
+                register={register}
               />
             </div>
 
@@ -921,62 +1124,6 @@ export function PropertiesDirectorySectionForm({
                 }
                 folder={`sections/${section.type}`}
               />
-            </div>
-
-            <div className="admin-section-card" style={{ marginTop: 12 }}>
-              <h4 style={{ marginTop: 0 }}>Badges</h4>
-              {(properties?.[index]?.badges ?? []).map((_, badgeIndex) => (
-                <div key={badgeIndex} style={{ marginBottom: 12 }}>
-                  <label>
-                    Badge label
-                    <input
-                      {...register(
-                        `properties.${index}.badges.${badgeIndex}.label` as const,
-                        { required: true },
-                      )}
-                    />
-                  </label>
-                  <label>
-                    Variant
-                    <select
-                      {...register(
-                        `properties.${index}.badges.${badgeIndex}.variant` as const,
-                        { required: true },
-                      )}
-                    >
-                      {BADGE_VARIANTS.map((variant) => (
-                        <option key={variant} value={variant}>
-                          {variant}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  {(properties?.[index]?.badges?.length ?? 0) > 1 ? (
-                    <button
-                      type="button"
-                      className="admin-button-secondary"
-                      onClick={() => {
-                        const next = [...(properties?.[index]?.badges ?? [])];
-                        next.splice(badgeIndex, 1);
-                        setValue(`properties.${index}.badges`, next, { shouldDirty: true });
-                      }}
-                    >
-                      Remove badge
-                    </button>
-                  ) : null}
-                </div>
-              ))}
-              <button
-                type="button"
-                className="admin-button-secondary"
-                onClick={() => {
-                  const next = [...(properties?.[index]?.badges ?? [])];
-                  next.push({ label: "For Sale", variant: "sale" });
-                  setValue(`properties.${index}.badges`, next, { shouldDirty: true });
-                }}
-              >
-                Add badge
-              </button>
             </div>
 
             <button

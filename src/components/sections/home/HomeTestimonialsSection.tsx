@@ -17,13 +17,6 @@ function getInitials(name: string) {
     .toUpperCase();
 }
 
-function QuoteMark() {
-  return (
-    <span className="staynex-testimonials__quote-mark" aria-hidden="true">
-      &ldquo;
-    </span>
-  );
-}
 
 export default function HomeTestimonialsSection({
   content,
@@ -65,9 +58,16 @@ export default function HomeTestimonialsSection({
             className={`staynex-testimonials__slide staynex-testimonials__slide--${slideDirection}`}
             aria-live="polite"
           >
-            <div className="staynex-testimonials__quote-body">
-              <QuoteMark />
-              <blockquote className="staynex-testimonials__quote">{active.quote}</blockquote>
+            <div className="staynex-testimonials__quote-card">
+              <span className="staynex-testimonials__quote-mark staynex-testimonials__quote-mark--open" aria-hidden="true">
+                &ldquo;
+              </span>
+              <blockquote className="staynex-testimonials__quote">
+                <p>{active.quote}</p>
+              </blockquote>
+              <span className="staynex-testimonials__quote-mark staynex-testimonials__quote-mark--close" aria-hidden="true">
+                &rdquo;
+              </span>
             </div>
             <footer className="staynex-testimonials__author">
               <div className="staynex-testimonials__author-text">
@@ -78,7 +78,7 @@ export default function HomeTestimonialsSection({
                 <img
                   className="staynex-testimonials__avatar"
                   src={image}
-                  alt=""
+                  alt={`${active.name}, ${role}`}
                   width={56}
                   height={56}
                   decoding="async"
