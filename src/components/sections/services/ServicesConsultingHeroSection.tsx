@@ -31,8 +31,8 @@ export default function ServicesConsultingHeroSection({ content }: { content: Co
             className="staynex-services-hero__image"
             src={backgroundImage || FALLBACK_IMAGE}
             alt={`${title} — professional real estate services`}
-            width={1800}
-            height={380}
+            width={1280}
+            height={340}
             decoding="async"
             fetchPriority="high"
           />

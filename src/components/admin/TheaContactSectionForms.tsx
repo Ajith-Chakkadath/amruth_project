@@ -3,10 +3,12 @@
 import { useMemo } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import ContactHqIconPicker from "@/components/admin/ContactHqIconPicker";
+import ContactSocialIconPicker from "@/components/admin/ContactSocialIconPicker";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
 import { theaContactInquiryDefaults } from "@/data/thea-contact-sections";
 import { normalizeStaynexContactIcon } from "@/data/staynex-contact-icon-options";
+import { normalizeStaynexSocialIcon } from "@/data/staynex-social-icon-options";
 
 type SectionFormProps = {
   section: { id: string; type: string; order: number; data: Record<string, unknown> };
@@ -84,7 +86,7 @@ function toFormValues(data: Record<string, unknown>): FormValues {
   const socialLinks = (
     (data.socialLinks as Array<Record<string, unknown>>) ?? theaContactInquiryDefaults.socialLinks
   ).map((item) => ({
-    platform: (item.platform as string) ?? "facebook",
+    platform: normalizeStaynexSocialIcon((item.platform as string) ?? "facebook"),
     href: (item.href as string) ?? "",
   }));
 
@@ -162,6 +164,7 @@ export function ContactInquirySectionForm({
   });
   const matrixMapImage = watch("matrixMapImage");
   const heroBackgroundImage = watch("heroBackgroundImage");
+  const socialLinks = watch("socialLinks");
 
   function handleValid(values: FormValues) {
     onSave({
@@ -185,7 +188,7 @@ export function ContactInquirySectionForm({
       }),
       followUsHeading: values.followUsHeading.trim(),
       socialLinks: values.socialLinks.map((item) => ({
-        platform: item.platform.trim(),
+        platform: normalizeStaynexSocialIcon(item.platform),
         href: item.href.trim(),
       })),
       formTitle: values.formTitle.trim(),
@@ -327,10 +330,14 @@ export function ContactInquirySectionForm({
         </label>
         {socialFields.map((field, index) => (
           <div key={field.id} className="admin-section-card">
-            <label>
-              Platform (facebook, twitter, instagram)
-              <input {...register(`socialLinks.${index}.platform` as const, { required: true })} />
-            </label>
+            <input type="hidden" {...register(`socialLinks.${index}.platform` as const)} />
+            <ContactSocialIconPicker
+              value={socialLinks?.[index]?.platform}
+              onChange={(value) =>
+                setValue(`socialLinks.${index}.platform`, value, { shouldDirty: true })
+              }
+              fallbackKey="facebook"
+            />
             <label>
               Profile URL
               <input {...register(`socialLinks.${index}.href` as const, { required: true })} />

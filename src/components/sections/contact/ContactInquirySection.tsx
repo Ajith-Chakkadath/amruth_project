@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { z } from "zod";
 import type { contactInquiryDataSchema } from "@/schemas/sections";
 import StaynexContactIcon from "@/components/icons/StaynexContactIcon";
+import StaynexSocialIcon from "@/components/icons/StaynexSocialIcon";
 import { normalizeStaynexContactIcon } from "@/data/staynex-contact-icon-options";
 import { theaContactInquiryDefaults } from "@/data/thea-contact-sections";
 import {
@@ -22,28 +23,7 @@ function ContactDetailIcon({ icon, className }: { icon: string; className?: stri
 }
 
 function SocialIcon({ platform }: { platform: string }) {
-  const key = platform.toLowerCase();
-  if (key === "facebook") {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-        <path d="M13.5 22v-8h2.7l.4-3.2H13.5V8.4c0-.9.3-1.6 1.7-1.6h1.7V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10.8H8v3.2h2.2V22h3.3z" />
-      </svg>
-    );
-  }
-  if (key === "instagram") {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="12" cy="12" r="3.4" stroke="currentColor" strokeWidth="1.8" />
-        <circle cx="17.2" cy="6.8" r="1" fill="currentColor" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-      <path d="M18.9 3H21l-6.6 7.5L22 21h-5.2l-4.1-5.4L7.8 21H3.7l7.1-8.1L2 3h5.3l3.7 4.9L18.9 3zm-1.8 16.2h1.7L7.1 4.7H5.3l11.8 14.5z" />
-    </svg>
-  );
+  return <StaynexSocialIcon platform={platform} size={16} />;
 }
 
 function isMailIcon(icon: string) {
