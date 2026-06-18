@@ -8,6 +8,7 @@ const siteGlobalSchema = new Schema(
     footerColumns: { type: Schema.Types.Mixed, required: true },
     footerMeta: { type: Schema.Types.Mixed, required: true },
     logoSrc: { type: String },
+    faviconSrc: { type: String },
     featureFlags: { type: Schema.Types.Mixed, default: {} },
     seoDefaults: {
       type: {

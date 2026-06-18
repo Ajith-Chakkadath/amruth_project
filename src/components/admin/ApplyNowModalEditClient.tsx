@@ -103,6 +103,7 @@ export default function ApplyNowModalEditClient() {
           legal: [],
         },
         logoSrc: currentJson.data?.logoSrc,
+        faviconSrc: currentJson.data?.faviconSrc,
         featureFlags: currentJson.data?.featureFlags,
         seoDefaults: currentJson.data?.seoDefaults,
         applyNowModal: {

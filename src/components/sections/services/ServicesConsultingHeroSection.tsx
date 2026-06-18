@@ -27,16 +27,18 @@ export default function ServicesConsultingHeroSection({ content }: { content: Co
     <section className="staynex-services-hero">
       <div className="staynex-services-hero__shell">
         <div className="staynex-services-hero__card">
-          <img
-            className="staynex-services-hero__image"
-            src={backgroundImage || FALLBACK_IMAGE}
-            alt={`${title} — professional real estate services`}
-            width={1280}
-            height={340}
-            decoding="async"
-            fetchPriority="high"
-          />
-          <div className="staynex-services-hero__overlay" aria-hidden="true" />
+          <div className="staynex-services-hero__media">
+            <img
+              className="staynex-services-hero__image"
+              src={backgroundImage || FALLBACK_IMAGE}
+              alt={`${title} — professional real estate services`}
+              width={1280}
+              height={340}
+              decoding="async"
+              fetchPriority="high"
+            />
+            <div className="staynex-services-hero__overlay" aria-hidden="true" />
+          </div>
           <div className="staynex-services-hero__content">
             <p className="staynex-services-hero__badge">{badge}</p>
             <h1 className="staynex-services-hero__title">{title}</h1>

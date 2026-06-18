@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ContactHqIconPicker from "@/components/admin/ContactHqIconPicker";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import {
   defaultHeaderActions,
   defaultFooterColumns,
@@ -124,6 +125,7 @@ export default function SiteGlobalEditClient() {
   const [seoDefaultDescription, setSeoDefaultDescription] = useState(
     defaultSeoDefaults.defaultDescription,
   );
+  const [faviconSrc, setFaviconSrc] = useState("");
   const [clientLogosFlag, setClientLogosFlag] = useState(true);
   const [legalLinks, setLegalLinks] = useState(
     defaultFooterMeta.legal.map((item) =>
@@ -192,6 +194,7 @@ export default function SiteGlobalEditClient() {
         setSeoDefaultDescription(
           d.seoDefaults?.defaultDescription ?? defaultSeoDefaults.defaultDescription,
         );
+        setFaviconSrc((d.faviconSrc as string) ?? "");
       } catch (e) {
         if (!cancelled) setMessage(e instanceof Error ? e.message : "Load error");
       } finally {
@@ -340,6 +343,7 @@ export default function SiteGlobalEditClient() {
         defaultTitle: seoDefaultTitle.trim() || undefined,
         defaultDescription: seoDefaultDescription.trim() || undefined,
       },
+      faviconSrc: faviconSrc.trim() || undefined,
       featureFlags: { clientLogos: clientLogosFlag },
       headerActions: resolveHeaderActions({
         contactLabel: headerContactLabel.trim() || defaultHeaderActions.contactLabel,
@@ -985,6 +989,29 @@ export default function SiteGlobalEditClient() {
                 placeholder={defaultSeoDefaults.defaultDescription}
               />
             </label>
+
+            <ImageUploadField
+              label="Favicon"
+              value={faviconSrc}
+              onChange={setFaviconSrc}
+              folder="site-global/favicon"
+              placeholder="Upload .ico, .png, or .svg (square, 32×32 or larger)"
+            />
+            <p className="admin-muted" style={{ margin: "0 0 16px" }}>
+              Browser tab icon. Leave empty to use the default Staynex pill logo. Recommended: square
+              PNG, SVG, or ICO at 32×32px or larger.
+            </p>
+            {faviconSrc.trim() ? (
+              <button
+                type="button"
+                className="admin-button-secondary"
+                style={{ marginBottom: 16 }}
+                onClick={() => setFaviconSrc("")}
+              >
+                Use default Staynex favicon
+              </button>
+            ) : null}
+
             <label style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <input
                 type="checkbox"

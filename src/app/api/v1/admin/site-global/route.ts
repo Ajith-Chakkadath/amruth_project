@@ -60,6 +60,7 @@ export async function PATCH(request: Request) {
         footerColumns: parsed.data.footerColumns,
         footerMeta: parsed.data.footerMeta,
         logoSrc: parsed.data.logoSrc,
+        faviconSrc: parsed.data.faviconSrc,
         featureFlags: parsed.data.featureFlags ?? {},
         seoDefaults: parsed.data.seoDefaults,
         applyNowModal: parsed.data.applyNowModal,
