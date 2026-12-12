@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { heroDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type HeroContent = z.infer<typeof heroDataSchema>;
 
@@ -15,26 +16,16 @@ export default function HeroSection({
       ? content.backgroundImage
       : "/home/hero-bg.jpg";
 
-  const normalizedTitleLines = (() => {
-    const joined = content.title.join(" ").replace(/\s+/g, " ").trim().toLowerCase();
-    const target = "empowering businesses & professionals for a smarter future";
-
-    if (joined === target) {
-      return ["Empowering", "Businesses &", "Professionals for a", "Smarter Future"];
-    }
-
-    return content.title;
-  })();
-
   return (
     <section className="hero-section" id={anchorId ?? undefined}>
       <div className="hero-section__background" aria-hidden="true">
-        <img
+        <CmsImage
           className="hero-section__background-image"
           src={heroBackgroundImage}
           alt=""
           width={1600}
           height={900}
+          priority
           decoding="async"
           fetchPriority="high"
         />
@@ -45,7 +36,7 @@ export default function HeroSection({
       <div className="hero-section__content section-shell">
         <div className="hero-section__copy">
           <h1 className="hero-section__title">
-            {normalizedTitleLines.map((line) => (
+            {content.title.map((line) => (
               <span key={line}>{line}</span>
             ))}
           </h1>

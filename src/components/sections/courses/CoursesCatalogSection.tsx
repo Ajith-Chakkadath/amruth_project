@@ -1,9 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useMemo, useState } from "react";
 import type { z } from "zod";
 import type { coursesCatalogDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type CoursesCatalogContent = z.infer<typeof coursesCatalogDataSchema>;
 
@@ -166,9 +166,11 @@ export default function CoursesCatalogSection({ content }: { content: CoursesCat
                 {pageCourses.map((course) => (
                   <article key={course.title} className="course-card">
                     <div className="course-card__media">
-                      <img
+                      <CmsImage
                         src={resolveCourseImage(course as unknown as Record<string, unknown>)}
-                        alt={course.title}
+                        alt={course.imageAlt ?? course.title}
+                        width={800}
+                        height={600}
                         className="course-card__image"
                       />
                       <span className="course-card__badge">{getCourseLevelLabel(course)}</span>

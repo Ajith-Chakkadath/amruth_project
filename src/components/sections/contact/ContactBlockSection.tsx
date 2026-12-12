@@ -40,7 +40,7 @@ export default function ContactBlockSection({ content }: { content: ContactData 
       const res = await fetch("/api/v1/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validation.data),
+        body: JSON.stringify({ ...validation.data, website: String(fd.get("website") ?? "") }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -70,6 +70,7 @@ export default function ContactBlockSection({ content }: { content: ContactData 
             noValidate
             style={{ marginTop: 24, maxWidth: 520 }}
           >
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="contact-form__honeypot" />
             <label className="contact-form__field">
               <span>Name</span>
               <input

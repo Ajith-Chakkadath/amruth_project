@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type ImageUploadFieldProps = {
   label: string;
@@ -49,6 +50,7 @@ export default function ImageUploadField({
     const payload = {
       fileName: file.name,
       contentType: file.type || "application/octet-stream",
+      fileSize: file.size,
       folder,
     };
 
@@ -156,7 +158,7 @@ export default function ImageUploadField({
 
       {value ? (
         <div style={{ display: "grid", gap: 8 }}>
-          <img
+          <CmsImage
             src={value}
             alt=""
             width={240}

@@ -1,0 +1,233 @@
+:root {
+  --color-header-bg: rgba(255, 255, 255, 0.9);
+  --color-border: #e2e8f0;
+  /* --color-primary: #0b3d91; */
+  --color-primary:#091E44;
+  --color-primary-dark: #0a1f44;
+  /* --color-accent: #c8a96a; */
+  --color-accent:#C9A14A;
+  --color-brand-green: #00a86b;
+  --color-text: #2b2b2b;
+  --color-text-muted: #64748b;
+  --color-heading: #0f172a;
+  --color-surface: #f8fafc;
+  --color-surface-strong: #eff4fa;
+  --header-padding-inline: 20px;
+  --header-height: 46px;
+  --logo-size: 30px;
+  --radius-logo: 11px;
+  /* --font-display: "Montserrat", "Avenir Next", "Segoe UI", sans-serif; */
+  --font-display: var(--font-inter), sans-serif;
+  --font-body: var(--font-open-sans), "Segoe UI", sans-serif;
+  --shadow-soft: 0 12px 24px rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 16px 40px rgba(15, 23, 42, 0.06);
+  --shell-width: 1700px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 1000;
+  transform: translateY(-150%);
+  padding: 0.5rem 0.75rem;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: 0 0 6px 6px;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* Removed .owtc-app empty ruleset */
+
+.section-shell {
+  width: min(var(--shell-width), calc(100% - 0px));
+  margin: 0 auto;
+}
+
+@media (min-width: 1044px) {
+  .section-shell {
+    padding-inline: 64px !important;
+  }
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-primary);
+}
+
+.section-title span {
+  display: block;
+}
+
+.section-title--light {
+  color: #ffffff;
+}
+
+.section-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.section-accent {
+  width: 80px;
+  height: 6px;
+  margin-bottom: 32px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.section-heading {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-heading__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-primary);
+  max-width: 557.36px;
+}
+
+.section-heading__description {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 17px 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 1.125rem;
+  font-weight: 600;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button--gold {
+  color: var(--color-primary-dark);
+  background: var(--color-accent);
+  box-shadow: 0 10px 18px rgba(200, 169, 106, 0.28);
+}
+
+.button--ghost {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(2px);
+}
+
+.button--compact {
+  min-height: 60px;
+  padding-inline: 40px;
+  font-size: 1rem;
+}
+
+.contact-form__ok {
+  color: #00a86b;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.contact-form__err,
+.field-error {
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.input-invalid {
+  border-color: #ef4444 !important;
+}
+
+.courses-catalog__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 5rem 2.5rem;
+  background: #fdfdfd;
+  border: 1px dashed #ced6e3;
+  border-radius: 14px;
+  color: #4c5d74;
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.01);
+}
+
+.courses-catalog__empty svg {
+  width: 56px;
+  height: 56px;
+  color: #c7a353;
+  opacity: 0.7;
+}
+

@@ -2,76 +2,26 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import ImageUploadField from "@/components/admin/ImageUploadField";
-import IconPicker from "./IconPicker";
-
-type NavItem = { label: string; href: string };
-type PageSummary = { slug: string; title: string };
-type FooterLink = { label: string; href: string };
-type ContactRow = { type: "location" | "phone" | "mail"; value: string };
-type FooterMetaLink = { label: string; href: string; icon?: string };
-type FooterLinkColumn = { title: string; links: FooterLink[] };
-type FooterContactColumn = { title: string; contact: ContactRow[] };
-type FooterColumn = FooterLinkColumn | FooterContactColumn;
-
-function formatMetaLinks(items: Array<string | FooterMetaLink>, fallbackHref: string) {
-  return items
-    .map((item) => {
-      if (typeof item === "string") {
-        return `${item}|${fallbackHref}`;
-      }
-      return `${item.label}|${item.href || fallbackHref}`;
-    })
-    .join("\n");
-}
-
-function toEditableSocialLinks(items: Array<string | FooterMetaLink>): FooterMetaLink[] {
-  const normalized = items
-    .map((item) => {
-      if (typeof item === "string") {
-        return { icon: "globe", label: item, href: "/contact" };
-      }
-      return {
-        icon: item.icon || "globe",
-        label: item.label || "",
-        href: item.href || "/contact",
-      };
-    })
-    .filter((item) => item.label || item.href || item.icon);
-
-  return normalized.length > 0 ? normalized : [{ icon: "globe", label: "", href: "/contact" }];
-}
-
-function parseLegalMetaLinks(input: string): FooterMetaLink[] {
-  return input
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const parts = line.split("|").map((part) => part.trim());
-      if (parts.length >= 2) {
-        return { label: parts[0], href: parts[1] || "" };
-      }
-      return { label: parts[0], href: "" };
-    })
-    .filter((item) => item.label);
-}
-
-function isLinkColumn(column: FooterColumn): column is FooterLinkColumn {
-  return "links" in column;
-}
-
-function emptyLinkColumn(): FooterLinkColumn {
-  return { title: "", links: [{ label: "", href: "" }] };
-}
-
-function emptyContactColumn(): FooterContactColumn {
-  return { title: "", contact: [{ type: "location", value: "" }] };
-}
-
-function getPageHref(page: PageSummary) {
-  return page.slug === "home" ? "/" : `/${page.slug}`;
-}
+import SiteGlobalNavigationSection from "./SiteGlobalNavigationSection";
+import SiteGlobalFooterSection from "./SiteGlobalFooterSection";
+import SiteGlobalMetaSection from "./SiteGlobalMetaSection";
+import type {
+  FooterColumn,
+  FooterLink,
+  FooterMetaLink,
+  ContactRow,
+  NavItem,
+  PageSummary,
+} from "./site-global-types";
+import {
+  emptyContactColumn,
+  emptyLinkColumn,
+  formatMetaLinks,
+  getPageHref,
+  isLinkColumn,
+  parseLegalMetaLinks,
+  toEditableSocialLinks,
+} from "./site-global-utils";
 
 export default function SiteGlobalEditClient() {
   const [loading, setLoading] = useState(true);
@@ -328,223 +278,35 @@ export default function SiteGlobalEditClient() {
         <h1 style={{ marginTop: 0 }}>Site global</h1>
         <p className="admin-muted">Manage the website navigation (header navlinks) and footer content.</p>
         <form className="admin-form" onSubmit={onSave}>
-          <h2>Navigation</h2>
-          <p className="admin-muted" style={{ marginTop: 0 }}>
-            Changing a navbar label only changes the text. To change the actual route, edit the
-            page slug in <strong>Admin &gt; Pages</strong>.
-          </p>
-          {navItems.map((item, i) => (
-            <div key={i} style={{ display: "grid", gap: 8, marginBottom: 12 }}>
-              <select
-                value={pages.some((page) => (page.slug === "home" ? "/" : `/${page.slug}`) === item.href) ? item.href : ""}
-                onChange={(e) => {
-                  if (!e.target.value) return;
-                  updateNav(i, "href", e.target.value);
-                }}
-              >
-                <option value="">Select an existing page route</option>
-                {pages.map((page) => {
-                  const href = page.slug === "home" ? "/" : `/${page.slug}`;
-                  return (
-                    <option key={page.slug} value={href}>
-                      {page.title} ({href})
-                    </option>
-                  );
-                })}
-              </select>
-              <div style={{ display: "flex", gap: 8 }}>
-              <input
-                value={item.label}
-                onChange={(e) => updateNav(i, "label", e.target.value)}
-                placeholder="Label"
-              />
-              <input
-                value={item.href}
-                onChange={(e) => updateNav(i, "href", e.target.value)}
-                placeholder="Href"
-              />
-              </div>
-              <button
-                type="button"
-                className="admin-button-secondary"
-                onClick={() => removeNavItem(i)}
-              >
-                Remove nav item
-              </button>
-              <p className="admin-muted" style={{ margin: 0 }}>
-                Current link: <strong>{item.href || "(empty)"}</strong>
-              </p>
-            </div>
-          ))}
-          <button
-            type="button"
-            className="admin-button-secondary"
-            onClick={addNavItem}
-          >
-            Add nav item
-          </button>
-          <h2>Footer columns</h2>
-          <p className="admin-muted" style={{ marginTop: 0 }}>
-            Build footer columns with forms instead of editing JSON directly.
-          </p>
-          {footerColumns.map((column, columnIndex) => (
-            <div
-              key={columnIndex}
-              style={{
-                display: "grid",
-                gap: 12,
-                marginBottom: 16,
-                padding: 16,
-                border: "1px solid #e2e8f0",
-                borderRadius: 12,
-              }}
-            >
-              <label>
-                Column title
-                <input
-                  value={column.title}
-                  onChange={(e) => updateFooterColumnTitle(columnIndex, e.target.value)}
-                  placeholder="Quick Links"
-                />
-              </label>
-
-              {isLinkColumn(column) ? (
-                <div style={{ display: "grid", gap: 12 }}>
-                  <h3 style={{ margin: 0 }}>Links</h3>
-                  {column.links.map((link, linkIndex) => (
-                    <div
-                      key={linkIndex}
-                      style={{
-                        display: "grid",
-                        gap: 8,
-                        padding: 12,
-                        border: "1px solid #e2e8f0",
-                        borderRadius: 10,
-                      }}
-                    >
-                      <div style={{ display: "flex", gap: 8 }}>
-                        <input
-                          value={link.label}
-                          onChange={(e) =>
-                            updateFooterLink(columnIndex, linkIndex, "label", e.target.value)
-                          }
-                          placeholder="Link label"
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        className="admin-button-secondary"
-                        onClick={() => removeFooterLink(columnIndex, linkIndex)}
-                      >
-                        Remove link
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    className="admin-button-secondary"
-                    onClick={() => addFooterLink(columnIndex)}
-                  >
-                    Add link
-                  </button>
-                </div>
-              ) : (
-                <div style={{ display: "grid", gap: 12 }}>
-                  <h3 style={{ margin: 0 }}>Contact rows</h3>
-                  {column.contact.map((row, rowIndex) => (
-                    <div
-                      key={rowIndex}
-                      style={{
-                        display: "grid",
-                        gap: 8,
-                        padding: 12,
-                        border: "1px solid #e2e8f0",
-                        borderRadius: 10,
-                      }}
-                    >
-                      <select
-                        value={row.type}
-                        onChange={(e) =>
-                          updateFooterContact(columnIndex, rowIndex, "type", e.target.value)
-                        }
-                      >
-                        <option value="location">Location</option>
-                        <option value="phone">Phone</option>
-                        <option value="mail">Mail</option>
-                      </select>
-                      <input
-                        value={row.value}
-                        onChange={(e) =>
-                          updateFooterContact(columnIndex, rowIndex, "value", e.target.value)
-                        }
-                        placeholder="info@example.com"
-                      />
-                      <button
-                        type="button"
-                        className="admin-button-secondary"
-                        onClick={() => removeFooterContactRow(columnIndex, rowIndex)}
-                      >
-                        Remove contact row
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    className="admin-button-secondary"
-                    onClick={() => addFooterContactRow(columnIndex)}
-                  >
-                    Add contact row
-                  </button>
-                </div>
-              )}
-
-              <button
-                type="button"
-                className="admin-button-secondary"
-                onClick={() => removeFooterColumn(columnIndex)}
-              >
-                Remove column
-              </button>
-            </div>
-          ))}
-          <div style={{ display: "flex", gap: 8 }}>
-            <button
-              type="button"
-              className="admin-button-secondary"
-              onClick={() => addFooterColumn("links")}
-            >
-              Add links column
-            </button>
-            <button
-              type="button"
-              className="admin-button-secondary"
-              onClick={() => addFooterColumn("contact")}
-            >
-              Add contact column
-            </button>
-          </div>
-          <h2>Footer meta</h2>
-          <label>
-            Brand
-            <input value={brand} onChange={(e) => setBrand(e.target.value)} />
-          </label>
-          <label>
-            Description
-            <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
-          </label>
-          <label>
-            Copyright
-            <input value={copyright} onChange={(e) => setCopyright(e.target.value)} />
-          </label>
-          <label>
-            Legal links (one per line: label|href)
-            <textarea
-              rows={3}
-              value={legalLinks}
-              onChange={(e) => setLegalLinks(e.target.value)}
-              placeholder="Privacy Policy|/privacy"
-            />
-          </label>
+          <SiteGlobalNavigationSection
+            navItems={navItems}
+            pages={pages}
+            updateNav={updateNav}
+            addNavItem={addNavItem}
+            removeNavItem={removeNavItem}
+          />
+          <SiteGlobalFooterSection
+            footerColumns={footerColumns}
+            updateFooterColumnTitle={updateFooterColumnTitle}
+            updateFooterLink={updateFooterLink}
+            addFooterLink={addFooterLink}
+            removeFooterLink={removeFooterLink}
+            updateFooterContact={updateFooterContact}
+            addFooterContactRow={addFooterContactRow}
+            removeFooterContactRow={removeFooterContactRow}
+            addFooterColumn={addFooterColumn}
+            removeFooterColumn={removeFooterColumn}
+          />
+          <SiteGlobalMetaSection
+            brand={brand}
+            description={description}
+            copyright={copyright}
+            legalLinks={legalLinks}
+            setBrand={setBrand}
+            setDescription={setDescription}
+            setCopyright={setCopyright}
+            setLegalLinks={setLegalLinks}
+          />
           <button type="submit" disabled={saving}>
             {saving ? "Saving…" : "Save"}
           </button>

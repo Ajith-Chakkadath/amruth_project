@@ -1,12 +1,12 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import type { z } from "zod";
 import type { ElementType } from "react";
 import { useState } from "react";
 import * as LucideIcons from "lucide-react";
 import type { servicesAccordionDataSchema } from "@/schemas/sections";
 import SimpleIcon from "../SimpleIcon";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type ServicesAccordionContent = z.infer<typeof servicesAccordionDataSchema>;
 
@@ -104,9 +104,11 @@ export default function ServicesAccordionSection({ content }: { content: Service
                     </div>
 
                     <div className="services-accordion-page__media">
-                      <img
+                      <CmsImage
                         src={card.iconImage ?? "/home/headquarters.png"}
                         alt=""
+                        width={800}
+                        height={600}
                         className="services-accordion-page__image"
                       />
                     </div>

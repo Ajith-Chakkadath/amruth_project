@@ -11,6 +11,7 @@ import {
 import { connectMongo } from "@/lib/mongoose";
 import ContactLead from "@/models/ContactLead";
 import { env } from "@/env";
+import { checkContactRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const fullContactSchema = contactInquiryFormSchema;
 
@@ -19,6 +20,21 @@ const simpleContactSchema = contactBlockFormSchema.extend({
   company: z.string().optional().default(""),
   inquiryType: z.string().optional().default(""),
 });
+
+const honeypotSchema = z.object({ website: z.string().max(200).optional().default("") });
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => {
+    const entities: Record<string, string> = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character] ?? character;
+  });
+}
 
 function parseContactBody(body: unknown) {
   const full = fullContactSchema.safeParse(body);
@@ -50,15 +66,29 @@ function parseContactBody(body: unknown) {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
   let body: unknown;
   try {
     body = await request.json();
   } catch {
     return jsonError("bad_request", "Invalid JSON", 400);
   }
+
+  const honeypot = honeypotSchema.safeParse(body);
+  if (honeypot.success && honeypot.data.website.trim()) {
+    return jsonData({ received: true });
+  }
+
   const parsed = parseContactBody(body);
   if (!parsed.success) {
     return jsonError("validation_error", "Invalid payload", 422, parsed.error.flatten());
+  }
+
+  const emailLimit = checkContactRateLimit(ip, parsed.data.email);
+  if (!emailLimit.allowed) {
+    return jsonError("rate_limited", "Too many contact submissions. Please try again later.", 429, {
+      retryAfterSeconds: emailLimit.retryAfterSeconds,
+    });
   }
 
   await connectMongo();
@@ -75,17 +105,17 @@ export async function POST(request: Request) {
     try {
       const resend = new Resend(env.RESEND_API_KEY);
       const from =
-        process.env.CONTACT_FROM_EMAIL?.trim() || "OWTC Contact <onboarding@resend.dev>";
+        env.CONTACT_FROM_EMAIL?.trim() || "OWBS Contact <onboarding@resend.dev>";
       await resend.emails.send({
         from,
         to: env.CONTACT_TO_EMAIL,
-        subject: `Website contact from ${parsed.data.name}`,
+        subject: `Website contact from ${escapeHtml(parsed.data.name)}`,
         html: `
-          <p><strong>From:</strong> ${parsed.data.name} &lt;${parsed.data.email}&gt;</p>
-          <p><strong>Phone:</strong> ${parsed.data.phone || "-"}</p>
-          <p><strong>Company:</strong> ${parsed.data.company || "-"}</p>
-          <p><strong>Primary Interest:</strong> ${parsed.data.inquiryType || "-"}</p>
-          <p>${parsed.data.message.replace(/</g, "&lt;")}</p>
+          <p><strong>From:</strong> ${escapeHtml(parsed.data.name)} &lt;${escapeHtml(parsed.data.email)}&gt;</p>
+          <p><strong>Phone:</strong> ${escapeHtml(parsed.data.phone || "-")}</p>
+          <p><strong>Company:</strong> ${escapeHtml(parsed.data.company || "-")}</p>
+          <p><strong>Primary Interest:</strong> ${escapeHtml(parsed.data.inquiryType || "-")}</p>
+          <p>${escapeHtml(parsed.data.message)}</p>
         `,
       });
     } catch (e) {

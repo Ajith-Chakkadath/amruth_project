@@ -15,7 +15,7 @@ export default function InvestmentSection({ content }: { content: InvestmentCont
     ? (legacyContent.heading as string[]).filter((line) => typeof line === "string" && line)
     : typeof legacyContent.title === "string" && legacyContent.title
       ? [legacyContent.title]
-      : ["Why Partners Choose", "One World Capital"];
+      : ["Why Partners Choose", "One World Business School"];
 
   const legacyDescription =
     typeof legacyContent.description === "string" ? legacyContent.description : "";
@@ -36,7 +36,7 @@ export default function InvestmentSection({ content }: { content: InvestmentCont
   const quoteText =
     typeof legacyContent.quoteText === "string" && legacyContent.quoteText
       ? legacyContent.quoteText
-      : '"One World Capital provides the vision and the vehicle for international expansion that few others can match."';
+      : '"One World Business School provides the vision and the vehicle for international expansion that few others can match."';
   const quoteAuthor =
     typeof legacyContent.quoteAuthor === "string" && legacyContent.quoteAuthor
       ? legacyContent.quoteAuthor

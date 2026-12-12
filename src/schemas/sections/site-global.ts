@@ -1,0 +1,2 @@
+export { siteGlobalPayloadSchema } from "./definitions";
+

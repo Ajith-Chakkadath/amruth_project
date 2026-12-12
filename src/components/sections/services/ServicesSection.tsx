@@ -1,9 +1,9 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import type { z } from "zod";
 import type { servicesDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type ServicesContent = z.infer<typeof servicesDataSchema>;
 
@@ -26,7 +26,13 @@ export default function ServicesSection({ content }: { content: ServicesContent 
           {content.cards.slice(0, 3).map((card) => (
             <article key={card.title} className="service-card service-card--featured">
               <div className="service-card__media">
-                <img src={card.iconImage ?? "/home/hero-bg.jpg"} alt={card.title} className="service-card__image" />
+                <CmsImage
+                  src={card.iconImage ?? "/home/hero-bg.jpg"}
+                  alt={card.title}
+                  width={800}
+                  height={600}
+                  className="service-card__image"
+                />
               </div>
               <div className="service-card__body">
                 <span className="service-card__badge">{card.category || "PROGRAM"}</span>

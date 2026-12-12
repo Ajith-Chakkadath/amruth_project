@@ -2,6 +2,8 @@ import { unstable_cache } from "next/cache";
 import { draftMode } from "next/headers";
 import { getFallbackPageView } from "@/data/fallback-pages";
 import { cacheTags } from "@/lib/cache-tags";
+import { sanitizeCmsData } from "@/lib/safe-url";
+import { env } from "@/env";
 import { connectMongo } from "@/lib/mongoose";
 import Page from "@/models/Page";
 import type { PageSection } from "@/types/section";
@@ -20,7 +22,11 @@ export type PublicPageView = {
 
 function toPlainSections(sections: unknown): PageSection[] {
   if (!Array.isArray(sections)) return [];
-  return sections as PageSection[];
+  return sections.map((section) => {
+    if (!section || typeof section !== "object") return section;
+    const value = section as Record<string, unknown>;
+    return { ...value, data: sanitizeCmsData(value.data) };
+  }) as PageSection[];
 }
 
 function pageToPublicView(
@@ -59,10 +65,8 @@ async function fetchPublishedPage(slug: string): Promise<PublicPageView | null> 
   const page = await Page.findOne({ slug }).lean();
   if (!page) return null;
 
-  const isDev = process.env.NODE_ENV === "development";
-
   if (page.status !== "published") {
-    if (!isDev) return null;
+    if (!env.ENABLE_DRAFT_PUBLIC) return null;
     return pageToPublicView(page, { published: false, isPreview: true });
   }
 

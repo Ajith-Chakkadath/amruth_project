@@ -14,18 +14,18 @@ export const defaultFooterColumns = [
     title: "Quick Links",
     links: [
       { label: "About Us", href: "/about" },
-      { label: "Our Faculty", href: "/faculty" },
+      { label: "Our Faculty", href: "/about" },
       { label: "Research Papers", href: "/research" },
-      { label: "Partnerships", href: "/partnerships" },
+      { label: "Partnerships", href: "/contact" },
     ],
   },
   {
     title: "Programs",
     links: [
-      { label: "Executive MBA", href: "/programs/executive-mba" },
-      { label: "Data Science for Biz", href: "/programs/data-science" },
-      { label: "Innovation Strategy", href: "/programs/innovation-strategy" },
-      { label: "Incubation Program", href: "/programs/incubation" },
+      { label: "Executive MBA", href: "/courses" },
+      { label: "Data Science for Biz", href: "/courses" },
+      { label: "Innovation Strategy", href: "/courses" },
+      { label: "Incubation Program", href: "/incubation" },
     ],
   },
   {
@@ -49,10 +49,7 @@ export const defaultFooterMeta = {
   ],
   copyright:
     "© 2024 One World Business School & Incubation Centre FZE. All rights reserved.",
-  legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-  ],
+  legal: [],
 };
 
 export const defaultApplyNowModal = {

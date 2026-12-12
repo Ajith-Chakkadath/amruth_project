@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { safeHref } from "@/lib/safe-url";
 
 export type NavItem = { label: string; href: string; active?: boolean };
 
@@ -69,12 +70,13 @@ export default function SiteHeader({
           aria-label="Primary"
         >
           {validNavItems.map((item) => {
-            const active = isActive(pathname, item.href);
+            const href = safeHref(item.href);
+            const active = isActive(pathname, href);
             return (
               <Link
                 key={item.label}
                 className={`site-nav__link${active ? " site-nav__link--active" : ""}`}
-                href={item.href}
+                href={href}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setIsMenuOpen(false)}
               >

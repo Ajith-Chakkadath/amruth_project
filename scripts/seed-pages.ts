@@ -17,7 +17,7 @@ import { nanoid } from "nanoid";
 
 import Page from "../src/models/Page";
 
-const uri = process.env.MONGODB_URI;
+const uri = process.env.MONGODB_URI ?? "";
 if (!uri) {
   console.error("Missing MONGODB_URI");
   process.exit(1);
@@ -153,7 +153,7 @@ const PAGES_TO_ENSURE: PageSeed[] = [
       },
       secondaryAction: {
         label: "Download Brochure",
-        href: "/brochure",
+        href: "/courses",
       },
     }),
   ],

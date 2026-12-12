@@ -5,6 +5,7 @@ import { connectMongo } from "@/lib/mongoose";
 import { getSiteGlobalRaw } from "@/lib/content/site-global";
 import SiteGlobal from "@/models/SiteGlobal";
 import { siteGlobalPayloadSchema } from "@/schemas/sections";
+import { getAdminSession, hasRole } from "@/lib/authz";
 
 export async function GET() {
   const session = await auth();
@@ -20,9 +21,12 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
-  const session = await auth();
-  if (!session?.user?.id) {
+  const session = await getAdminSession();
+  if (!session) {
     return jsonError("unauthorized", "Sign in required", 401);
+  }
+  if (!hasRole(session.user.role, "admin")) {
+    return jsonError("forbidden", "Administrator role required", 403);
   }
   let body: unknown;
   try {

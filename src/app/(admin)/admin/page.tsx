@@ -17,7 +17,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="admin-shell admin-dashboard">
       <nav className="admin-nav admin-dashboard__nav">
-        <strong className="admin-dashboard__brand">OWTC Admin</strong>
+        <strong className="admin-dashboard__brand">OWBS Admin</strong>
         <div className="admin-dashboard__nav-links">
           <Link href="/">View site</Link>
           <Link href="/admin/site-global">Site global</Link>

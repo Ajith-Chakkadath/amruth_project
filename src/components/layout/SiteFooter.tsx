@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Globe, Landmark, Mail, Phone, icons, type LucideIcon } from "lucide-react";
+import { safeHref } from "@/lib/safe-url";
 
 type FooterLink = { label: string; href: string };
 type ContactRow = { type: "location" | "phone" | "mail"; value: string };
@@ -21,7 +22,7 @@ function normalizeMetaLinks(
       }
       return {
         label: item.label,
-        href: typeof item.href === "string" && item.href.trim() !== "" ? item.href : "",
+        href: typeof item.href === "string" && item.href.trim() !== "" ? safeHref(item.href, "") : "",
         icon: item.icon,
       };
     })
@@ -121,8 +122,8 @@ export default function SiteFooter({
                   .filter(isValidFooterLink)
                   .map((item) => (
                     <li key={item.label}>
-                      {item.href ? (
-                        <Link href={item.href}>{item.label}</Link>
+                      {item.href && safeHref(item.href, "") ? (
+                        <Link href={safeHref(item.href, "")}>{item.label}</Link>
                       ) : (
                         <span>{item.label}</span>
                       )}

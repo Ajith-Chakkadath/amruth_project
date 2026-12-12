@@ -12,6 +12,9 @@ const contactLeadSchema = new Schema(
   { timestamps: true },
 );
 
+contactLeadSchema.index({ email: 1, createdAt: -1 });
+contactLeadSchema.index({ createdAt: 1 }, { expireAfterSeconds: 60 * 60 * 24 * 730 });
+
 export type ContactLeadDoc = InferSchemaType<typeof contactLeadSchema> & {
   _id: mongoose.Types.ObjectId;
 };

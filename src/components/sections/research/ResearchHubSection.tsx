@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import type { researchHubDataSchema } from "@/schemas/sections";
 import SimpleIcon from "@/components/sections/SimpleIcon";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type ResearchContent = z.infer<typeof researchHubDataSchema>;
 
@@ -8,7 +9,14 @@ export default function ResearchHubSection({ content }: { content: ResearchConte
   return (
     <section className="research-section">
       <div className="research-hero">
-        <img src={content.heroImage} alt="" className="research-hero__bg" />
+        <CmsImage
+          src={content.heroImage}
+          alt={content.heroImageAlt ?? ""}
+          width={1600}
+          height={900}
+          priority
+          className="research-hero__bg"
+        />
         <div className="research-hero__overlay" />
         <div className="research-hero__inner section-shell">
           <div className="research-hero__content">
@@ -33,7 +41,7 @@ export default function ResearchHubSection({ content }: { content: ResearchConte
 
       <div className="research-overview section-shell">
         <div className="research-overview__image-wrap">
-          <img src={content.overviewImage} alt="" className="research-overview__image" />
+          <CmsImage src={content.overviewImage} alt={content.overviewImageAlt ?? ""} width={800} height={800} className="research-overview__image" />
           <div className="research-overview__shape" />
         </div>
         <div className="research-overview__copy">
@@ -95,7 +103,7 @@ export default function ResearchHubSection({ content }: { content: ResearchConte
           </div>
         </div>
         <div className="research-simulation__visual">
-          <img src={content.simulationImage} alt="" />
+          <CmsImage src={content.simulationImage} alt={content.simulationImageAlt ?? ""} width={900} height={600} />
         </div>
       </div>
     </section>

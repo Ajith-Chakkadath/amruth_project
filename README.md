@@ -1,4 +1,4 @@
-# One World Trade Centre FZE — dynamic marketing site
+# One World Business School & Incubation Centre FZE — dynamic marketing site
 
 Next.js (App Router) marketing site with **MongoDB + Mongoose**, **section-based pages**, **draft/publish**, **tag-based cache invalidation** (`revalidateTag`), **Auth.js credentials** admin, structured JSON APIs under `/api/v1/admin/*`, and optional **Resend** email for the contact form.
 
@@ -24,8 +24,8 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/owtc`
    - `AUTH_SECRET` — `openssl rand -base64 32`
    - `AUTH_URL` — e.g. `http://localhost:3000` (production: your public URL)
-   - `PREVIEW_SECRET` — random string; used for draft preview (below)
    - Optional mail: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`
+   - Development-only API: set `ENABLE_DEV_API=1` explicitly to enable `/api/dev/resolve-page`; it returns 404 by default in every environment.
 
 2. Install and seed:
 
@@ -34,7 +34,7 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    pnpm seed
    ```
 
-   Default admin: **`admin@owtc-fze.com`** / **`AdminChangeMe!`** (override with `ADMIN_PASSWORD` when seeding).
+   Set a strong `ADMIN_PASSWORD` before seeding.
 
 3. Run dev server:
 
@@ -49,26 +49,25 @@ docker run -d -p 27017:27017 --name mongo mongo:7
 
 ## First visit / empty database
 
-If MongoDB has no `Page` documents yet (before `pnpm seed`), the marketing routes **`/`, `/about`, `/services`, `/contact`** still render using built‑in **fallback content** from [`src/data/fallback-pages.ts`](src/data/fallback-pages.ts). After seeding, the database is the source of truth. In **development**, unpublished drafts are also shown (with the preview banner) so you are not stuck on 404 before the first publish.
+If MongoDB has no `Page` documents yet (before `pnpm seed`), the marketing routes **`/`, `/about`, `/services`, `/contact`** still render using built‑in **fallback content** from [`src/data/fallback-pages.ts`](src/data/fallback-pages.ts). After seeding, the database is the source of truth. Unpublished drafts are never public by default; set `ENABLE_DRAFT_PUBLIC=1` only when that development behavior is explicitly required.
 
-To confirm a slug is served from MongoDB vs static fallback (dev only): `GET /api/dev/resolve-page?slug=home` — response field `source` is `"database"` or `"fallback"`. This route returns **404 in production**.
+To confirm a slug is served from MongoDB vs static fallback when explicitly enabled: `GET /api/dev/resolve-page?slug=home` — response field `source` is `"database"` or `"fallback"`. This route returns **404 unless `ENABLE_DEV_API=1`**.
 
 ## Content model
 
 - **`SiteGlobal`** — navigation, footer, logo path, `featureFlags` (e.g. hide client logos section), `seoDefaults`.
 - **`Page`** — `slug` (`home`, `about`, `services`, `contact`), **draft** `sections[]`, **live** `publishedSections[]`, `status`, SEO fields (`seoTitle`, `seoDescription`, `ogImage`, `canonicalPath`).
-- Each section: `{ id, type, order, data }` with `type` in `hero | intro | services | whyChoose | investment | clientLogos | cta | contact`.
+- Each section: `{ id, type, order, data }` with `type` in `hero | intro | services | servicesGrid | servicesAccordion | servicesCTA | coursesCatalog | whyChoose | investment | clientLogos | cta | contact | aboutHero | aboutOverview | aboutIntro | aboutCTA | aboutVisionMission | aboutFramework | aboutAdvantage | aboutValues | homeIncubationHighlight | incubation | globalStandards | contactHero | contactInquiry | servicesHero | industriesHero | industriesGrid | industriesCta | researchHub`.
 
 Editors work on **draft** `sections`. Use **Publish** in the admin page editor to copy draft → `publishedSections` and set `status: published`. Visitors read published data unless **preview** is enabled.
 
 ## Preview (draft)
 
-1. Set `PREVIEW_SECRET` in `.env.local`.
-2. Visit:
+1. Sign in at `/admin/login`.
+2. Open `/preview/{slug}` (for example, `/preview/home`) to view draft sections.
+3. Visit `/api/preview/disable` when you need to clear a draft-mode cookie.
 
-   `/api/preview?secret=YOUR_SECRET&redirect=/`
-
-Next.js **draft mode** is enabled; marketing routes then render **draft** sections. A small banner appears at the bottom.
+Preview pages require an authenticated admin session. The legacy shared-secret preview URL is no longer used.
 
 ## Caching
 
@@ -92,10 +91,15 @@ Admin routes require a session cookie (sign in via `/admin/login`).
 | `pnpm lint`      | ESLint                     |
 | `pnpm typecheck` | TypeScript (no emit)       |
 | `pnpm seed`      | Seed MongoDB + admin user  |
+| `pnpm seed:pages` | Insert missing pages without overwriting admin edits |
 
 ## CI
 
 GitHub Actions (`.github/workflows/ci.yml`) runs `lint`, `typecheck`, and `build` with dummy `MONGODB_URI` / `SKIP_ENV_VALIDATION=1`.
+
+## Authentication architecture
+
+Next.js 16 uses [`src/proxy.ts`](src/proxy.ts) as the Auth.js request proxy. Its matcher is `/admin/:path*`, so browser requests to admin pages are authenticated before rendering. API routes perform their own session checks and return JSON `401` responses rather than HTML redirects. The development page-resolution helper is separate and disabled unless `ENABLE_DEV_API=1` is explicitly configured.
 
 ## Production notes
 

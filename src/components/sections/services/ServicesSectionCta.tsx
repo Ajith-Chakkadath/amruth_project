@@ -8,7 +8,7 @@ const DEFAULT_CONTENT: ServicesCtaContent = {
   description:
     "Our experts are ready to provide tailored advice for your unique business needs. Contact us today to discuss how we can partner for your success.",
   primaryAction: { label: "Book a Consultation", href: "/contact" },
-  secondaryAction: { label: "Download Brochure", href: "/brochure" },
+  secondaryAction: { label: "Explore Courses", href: "/courses" },
 };
 
 export default function ServicesSectionCta({

@@ -1,4 +1,36 @@
 import type { PageSection } from "@/types/section";
+import type { z } from "zod";
+import {
+  aboutAdvantageDataSchema,
+  aboutCtaDataSchema,
+  aboutFrameworkDataSchema,
+  aboutHeroDataSchema,
+  aboutOverviewDataSchema,
+  aboutValuesDataSchema,
+  aboutVisionMissionDataSchema,
+  clientLogosDataSchema,
+  contactDataSchema,
+  contactHeroDataSchema,
+  contactInquiryDataSchema,
+  coursesCatalogDataSchema,
+  ctaDataSchema,
+  globalStandardsDataSchema,
+  heroDataSchema,
+  homeIncubationHighlightDataSchema,
+  incubationDataSchema,
+  industriesCtaDataSchema,
+  industriesGridDataSchema,
+  industriesHeroDataSchema,
+  introDataSchema,
+  investmentDataSchema,
+  researchHubDataSchema,
+  serviceHeroDataSchema,
+  servicesAccordionDataSchema,
+  servicesCtaDataSchema,
+  servicesDataSchema,
+  servicesGridDataSchema,
+  whyChooseDataSchema,
+} from "@/schemas/sections";
 import HeroSection from "./home/HeroSection";
 import IntroSection from "./home/IntroSection";
 import ServicesSection from "./services/ServicesSection";
@@ -15,7 +47,7 @@ import AboutAdvantageSection from "./about/AboutAdvantageSection";
 import AboutValuesSection from "./about/AboutValuesSection";
 import ContactHeroSection from "./contact/ContactHeroSection";
 import IncubationPageSection from "./incubation/IncubationPageSection";
-import GlobalStandardsSection from "./home/Globalstandardsection";
+import GlobalStandardsSection from "./home/GlobalStandardsSection";
 import ContactInquirySection from "./contact/ContactInquirySection";
 import AboutOverviewSection from "./about/AboutOverviewSection";
 import AboutFrameworkSection from "./about/AboutFrameworkSection";
@@ -25,6 +57,9 @@ import ServicesHeroSection from "./services/ServicesHeroSection";
 import CoursesCatalogSection from "./courses/CoursesCatalogSection";
 import ResearchHubSection from "./research/ResearchHubSection";
 import HomeIncubationHighlightSection from "./home/HomeIncubationHighlightSection";
+import IndustriesHeroSection from "./industries/IndustriesHeroSection";
+import IndustriesGridSection from "./industries/IndustriesGridSection";
+import IndustriesCta from "./industries/IndustriesCta";
 
 export default function SectionRenderer({
   pageSlug,
@@ -60,14 +95,14 @@ export default function SectionRenderer({
     case "hero":
       return (
         <HeroSection
-          content={section.data as never}
+          content={section.data as z.infer<typeof heroDataSchema>}
           anchorId={pageSlug === "home" ? "home" : undefined}
         />
       );
     case "intro":
       return (
         <IntroSection
-          content={section.data as never}
+          content={section.data as z.infer<typeof introDataSchema>}
           anchorId={pageSlug === "home" ? "services" : undefined}
         />
       );
@@ -93,69 +128,75 @@ export default function SectionRenderer({
                 stat:
                   (data.stat as { value?: string; label?: string }) ??
                   { value: "50+", label: "Startups Accelerated" },
-              } as never
+              } as z.infer<typeof homeIncubationHighlightDataSchema>
             }
           />
         );
       }
-      return <IncubationPageSection content={section.data as never} />;
+      return <IncubationPageSection content={section.data as z.infer<typeof incubationDataSchema>} />;
     case "homeIncubationHighlight":
-      return <HomeIncubationHighlightSection content={section.data as never} />;
+      return <HomeIncubationHighlightSection content={section.data as z.infer<typeof homeIncubationHighlightDataSchema>} />;
     case "globalStandards":
-      return <GlobalStandardsSection content={section.data as never} />;
+      return <GlobalStandardsSection content={section.data as z.infer<typeof globalStandardsDataSchema>} />;
     case "services":
-      return <ServicesSection content={section.data as never} />;
+      return <ServicesSection content={section.data as z.infer<typeof servicesDataSchema>} />;
 
     case "whyChoose":
-      return <WhyChooseSection content={section.data as never} />;
+      return <WhyChooseSection content={section.data as z.infer<typeof whyChooseDataSchema>} />;
     case "investment":
-      return <InvestmentSection content={section.data as never} />;
+      return <InvestmentSection content={section.data as z.infer<typeof investmentDataSchema>} />;
     case "clientLogos":
-      return <ClientLogosSection content={section.data as never} />;
+      return <ClientLogosSection content={section.data as z.infer<typeof clientLogosDataSchema>} />;
     case "cta":
       if (pageSlug === "about") {
-        return <AboutCta content={section.data as never} />;
+        return <AboutCta content={section.data as z.infer<typeof aboutCtaDataSchema>} />;
       }
       return (
         <CtaSection
-          content={section.data as never}
+          content={section.data as z.infer<typeof ctaDataSchema>}
           anchorId={pageSlug === "contact" ? undefined : "contact"}
         />
       );
     case "contact":
-      return <ContactBlockSection content={section.data as never} />;
+      return <ContactBlockSection content={section.data as z.infer<typeof contactDataSchema>} />;
     case "contactHero":
-      return <ContactHeroSection content={section.data as never} />;
+      return <ContactHeroSection content={section.data as z.infer<typeof contactHeroDataSchema>} />;
     case "contactInquiry":
-      return <ContactInquirySection content={section.data as never} />;
+      return <ContactInquirySection content={section.data as z.infer<typeof contactInquiryDataSchema>} />;
     case "servicesHero":
-      return <ServicesHeroSection content={section.data as never} />;
+      return <ServicesHeroSection content={section.data as z.infer<typeof serviceHeroDataSchema>} />;
     case "servicesAccordion":
-      return <ServicesAccordionSection content={section.data as never} />;
+      return <ServicesAccordionSection content={section.data as z.infer<typeof servicesAccordionDataSchema>} />;
     case "servicesGrid":
-      return <ServicesGridSection content={section.data as never} />;
+      return <ServicesGridSection content={section.data as z.infer<typeof servicesGridDataSchema>} />;
     case "servicesCTA":
-      return <ServicesSectionCta content={section.data as never}/>;
+      return <ServicesSectionCta content={section.data as z.infer<typeof servicesCtaDataSchema>}/>;
     case "coursesCatalog":
-      return <CoursesCatalogSection content={section.data as never} />;
+      return <CoursesCatalogSection content={section.data as z.infer<typeof coursesCatalogDataSchema>} />;
     case "aboutHero":
-      return <AboutHeroSection content={section.data as never} />;
+      return <AboutHeroSection content={section.data as z.infer<typeof aboutHeroDataSchema>} />;
     case "aboutOverview":
-      return <AboutOverviewSection content={section.data as never} />;
+      return <AboutOverviewSection content={section.data as z.infer<typeof aboutOverviewDataSchema>} />;
     case "aboutIntro":
-      return <AboutOverviewSection content={section.data as never} />;
+      return <AboutOverviewSection content={section.data as z.infer<typeof aboutOverviewDataSchema>} />;
     case "aboutVisionMission":
-      return <AboutVisionMissionSection content={section.data as never} />;
+      return <AboutVisionMissionSection content={section.data as z.infer<typeof aboutVisionMissionDataSchema>} />;
     case "aboutFramework":
-      return <AboutFrameworkSection content={section.data as never} />;
+      return <AboutFrameworkSection content={section.data as z.infer<typeof aboutFrameworkDataSchema>} />;
     case "aboutAdvantage":
-      return <AboutAdvantageSection content={section.data as never} />;
+      return <AboutAdvantageSection content={section.data as z.infer<typeof aboutAdvantageDataSchema>} />;
     case "aboutValues":
-      return <AboutValuesSection content={section.data as never} />;
+      return <AboutValuesSection content={section.data as z.infer<typeof aboutValuesDataSchema>} />;
     case "aboutCTA":
-      return <AboutCta content={section.data as never} />;
+      return <AboutCta content={section.data as z.infer<typeof aboutCtaDataSchema>} />;
     case "researchHub":
-      return <ResearchHubSection content={section.data as never} />;
+      return <ResearchHubSection content={section.data as z.infer<typeof researchHubDataSchema>} />;
+    case "industriesHero":
+      return <IndustriesHeroSection content={section.data as z.infer<typeof industriesHeroDataSchema>} />;
+    case "industriesGrid":
+      return <IndustriesGridSection content={section.data as z.infer<typeof industriesGridDataSchema>} />;
+    case "industriesCta":
+      return <IndustriesCta content={section.data as z.infer<typeof industriesCtaDataSchema>} />;
     default:
       return null;
   }

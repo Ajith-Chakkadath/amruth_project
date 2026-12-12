@@ -23,7 +23,7 @@ const introData = {
   eyebrow: "About Us",
   title: ["Diverse UAE Free Zone", "Strategic Operations"],
   description:
-    "One World Trade Centre FZE operates at the intersection of global trade and innovation. We provide seamless corporate solutions from our professional headquarters, leveraging the unique economic advantages of the UAE to scale international businesses.",
+    "One World Business School & Incubation Centre FZE operates at the intersection of business education, entrepreneurship, and innovation. We provide practical pathways for professionals and ventures to scale internationally.",
   highlights: [
     "Expertise in multi-jurisdictional licensing",
     "Direct access to global trade corridors",
@@ -374,7 +374,7 @@ const whyChooseData = {
 
 const investmentData = {
   id: "investment",
-  heading: ["Why Partners Choose", "One World Capital"],
+  heading: ["Why Partners Choose", "One World Business School"],
   items: [
     {
       icon: "✓",
@@ -396,7 +396,7 @@ const investmentData = {
     },
   ],
   quoteText:
-    '"One World Capital provides the vision and the vehicle for international expansion that few others can match."',
+    '"One World Business School provides the vision and the vehicle for international expansion that few others can match."',
   quoteAuthor: "Strategic Portfolio Insight",
   quoteRole: "Global Division",
 };
@@ -411,7 +411,7 @@ const clientLogosData = {
 };
 
 const ctaData = {
-  title: "Partner with One World Trade Centre FZE for Global Trade and Investment Solutions",
+  title: "Partner with One World Business School & Incubation Centre FZE for Global Business Solutions",
   description:
     "Our advisors are ready to help you navigate the complexities of global commerce and UAE market opportunities.",
   action: { label: "Request a Strategic Consultation", href: "/contact" },
@@ -422,7 +422,7 @@ const servicesCtaData = {
   description:
     "Partner with us now to explore solutions that drive growth and innovation.",
   primaryAction: { label: "Email Us Today", href: "/contact" },
-  secondaryAction: { label: "Download Brochure", href: "/brochure" },
+  secondaryAction: { label: "Explore Courses", href: "/courses" },
 };
 
 const coursesCatalogData = {
@@ -540,7 +540,7 @@ const researchHubData = {
 const aboutHeroData = {
   title: "Redefining Excellence",
   description:
-    "One World Trade Centre FZE serves as the strategic bridge for global enterprises entering the dynamic UAE marketplace.",
+    "One World Business School & Incubation Centre FZE serves as a strategic bridge for professionals and ventures entering the dynamic UAE marketplace.",
   backgroundImage: "https://www.figma.com/api/mcp/asset/c4d803f5-67dd-4a5e-8068-fec955887a41",
 };
 
@@ -692,7 +692,7 @@ const contactInquiryData = {
       email: "advisory@oneworld.edu",
     },
   ],
-  mapImage: "https://www.figma.com/api/mcp/asset/a074e368-5cf1-401a-97eb-9bcbce33e4c2",
+  mapImage: "https://www.google.com/maps?q=Nad%20Al%20Sheba%2C%20Dubai%2C%20United%20Arab%20Emirates&output=embed",
   mapLabelTitle: "SPCFZ, Sharjah",
   mapLabelSubtitle: "United Arab Emirates",
 };

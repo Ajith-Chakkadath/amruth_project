@@ -37,7 +37,7 @@ const footerMeta = defaultFooterMeta;
 
 const heroData = {
   badge: "",
-  title: ["Empowering Businesses & Professionals", "for a Smarter Future"],
+  title: ["Empowering", "Businesses &", "Professionals for a", "Smarter Future"],
   description:
     "Bridging the gap between academic excellence and Silicon Valley innovation. Join the next generation of global business leaders.",
   primaryAction: { label: "Explore Courses", href: "/courses" },
@@ -51,7 +51,7 @@ const introData = {
   description:
     "One World Business School and Incubation Centre FZE provides comprehensive educational programs, professional consultancy services, and business incubation support. The company serves aspiring entrepreneurs, business owners, corporates, government agencies, and professionals seeking advanced training in management, AI, technology, and vocational skills. Through research, consultancy, and training, the company aims to drive business growth, professional excellence, and innovation in Sharjah and across the UAE. Clients include startups, SMEs, large corporations, government bodies, and individual learners seeking professional upskilling.",
   
-  image: "/home/headquarters.png",
+  image: "/home/headquarters.jpg",
 };
 
 const servicesData = {
@@ -64,21 +64,21 @@ const servicesData = {
       title: "Digital Leadership & Transformation",
       description:
         "Master the art of leading teams through technical evolution.",
-      iconImage: "/home/headquarters.png",
+      iconImage: "/home/course1.jpg",
       category: "MANAGEMENT",
     },
     {
       title: "AI-Driven Business Analytics",
       description:
         "Utilize advanced data models to drive strategic decision making.",
-      iconImage: "/home/hero-bg.jpg",
+      iconImage: "/home/course2.jpg",
       category: "TECHNOLOGY",
     },
     {
       title: "Startup Scaleup Bootcamp",
       description:
         "Frameworks for rapid growth and sustainable operational scaling.",
-      iconImage: "/home/headquarters.svg",
+      iconImage: "/home/course3.jpg",
       category: "ENTREPRENEURSHIP",
     },
   ],
@@ -88,7 +88,7 @@ const servicesHeroData = {
   title: ["Our Services & Expertise"],
   description:
     "Empowering global business leaders and innovators through strategic consultancy, research-driven insights, and world-class professional training.",
-  backgroundImage: "/home/hero-bg.jpg",
+  // backgroundImage: "/home/hero-bg.jpg",
 };
 
 const servicesAccordionData = {
@@ -97,7 +97,7 @@ const servicesAccordionData = {
       title: "Management & Strategic Consultancy",
       description:
         "Strategic advisory solutions that help businesses achieve sustainable growth, operational efficiency, and competitive market positioning..",
-      iconImage: "/home/headquarters.png",
+      iconImage: "/services/management.jpg",
       category: "management",
       points: ["Business Growth & Expansion Strategy","Corporate Advisory Services","Operational Excellence Planning"],
     },
@@ -105,7 +105,7 @@ const servicesAccordionData = {
       title: "Research & Innovation",
       description:
         "Our state-of-the-art AI labs and incubation facilities support startups and established firms in developing breakthrough technologies.",
-      iconImage: "/home/hero-bg.jpg",
+      iconImage: "/services/research.jpg",
       category: "research",
       points: [
         "AI & Machine Learning Research",
@@ -117,7 +117,7 @@ const servicesAccordionData = {
       title: "Membership Organizations",
       description:
         "Professional membership networks designed to connect entrepreneurs, corporates, investors, and industry leaders through collaboration and business engagement.",
-      iconImage: "/home/headquarters.png",
+      iconImage: "/services/membership.jpg",
       category: "membership",
       points: ["Industry Networking Events","Executive & Professional Communities","Partnership & Collaboration Opportunities"],
     },
@@ -125,7 +125,7 @@ const servicesAccordionData = {
       title: "Manpower & Placement",
       description:
         "Comprehensive recruitment and workforce solutions that connect organizations with skilled professionals across multiple industries.",
-      iconImage: "/home/headquarters.png",
+      iconImage: "/services/manpower.jpg",
       category: "manpower",
       points: ["alent Acquisition & Recruitment","Executive Search & Placement","Internship & Career Support Programs"],
     },
@@ -133,7 +133,7 @@ const servicesAccordionData = {
       title: "Education & Training",
       description:
         "Professional education and skill development programs focused on leadership, technology, business management, and career advancement.",
-      iconImage: "/home/headquarters.png",
+      iconImage: "/services/education.jpg",
       category: "education",
       points: ["Executive & Leadership Training","AI & Technology Programs","Professional Certification Courses"],
     },
@@ -175,21 +175,21 @@ const incubationData = {
       description:
         "When your ideas seem crazy, analyze market gaps, and write your unique value proposition with clarity.",
       points: ["Market Research Support", "SWOT Feasibility Audit"],
-      image: "/home/headquarters.png",
+      image: "/incubation/incub.jpg",
     },
     {
       title: "MVP Development",
       description:
         "Build the first viable product in under 90 days with low-cost development and user-centric features.",
       points: ["UI/UX Prototyping", "Packaging Resources"],
-      image: "/home/hero-bg.jpg",
+      image: "/incubation/incub2.jpg",
     },
     {
       title: "Market Growth",
       description:
         "Go-to-market strategies that actually work. We connect you with first customers and help refine product-market fit.",
       points: ["Sales Mentorship Programs", "Capital & Partner Network"],
-      image: "/home/headquarters.png",
+      image: "/incubation/incub3.jpg",
     },
   ],
   portfolioTitle: "Portfolio Highlights",
@@ -206,7 +206,7 @@ const incubationData = {
         { value: "300%", label: "Growth" },
         { value: "$12M", label: "Series A" },
       ],
-      image: "/home/hero-bg.jpg",
+      image: "/incubation/incub4.jpg",
     },
     {
       category: "SUSTAINABILITY",
@@ -217,7 +217,7 @@ const incubationData = {
         { value: "50+", label: "Partners" },
         { value: "2.4k", label: "Tons CO2 Saved" },
       ],
-      image: "/home/headquarters.png",
+      image: "/incubation/incub5.jpg",
     },
   ],
   image: "/home/incubation.jpg",
@@ -298,7 +298,7 @@ const servicesCtaData = {
   description:
     "Partner with us now to explore solutions that drive growth and innovation.",
   primaryAction: { label: "Email Us Today", href: "/contact" },
-  secondaryAction: { label: "Download Brochure", href: "/brochure" },
+  secondaryAction: { label: "Explore Courses", href: "/courses" },
 };
 
 const coursesCatalogData = {
@@ -318,7 +318,7 @@ const coursesCatalogData = {
         "Master the complete life of modern corporate leadership and learn to drive organizational growth through strategy.",
       skills: ["Leadership", "Policy", "Conflict Resolution", "MBA"],
       weeks: "12 Weeks",
-      image: "/home/headquarters.png",
+      image: "/courses/course1.jpg",
     },
     {
       badge: "Intermediate",
@@ -329,7 +329,7 @@ const coursesCatalogData = {
         "A comprehensive guide for entrepreneurs to validate business models, secure funding, and scale operations.",
       skills: ["Pitching", "Venture Capital", "MVP Dev"],
       weeks: "8 Weeks",
-      image: "/home/hero-bg.jpg",
+      image: "/courses/course2.jpg",
     },
     {
       badge: "Advanced",
@@ -340,7 +340,7 @@ const coursesCatalogData = {
         "Bridge the gap between raw data and business insights. Learn tools like SQL, Python, and Tableau for decision-making.",
       skills: ["Data Viz", "Predictive Modeling", "BI Tools"],
       weeks: "16 Weeks",
-      image: "/home/headquarters.svg",
+      image: "/courses/course3.jpg",
     },
     {
       badge: "Beginner",
@@ -351,7 +351,7 @@ const coursesCatalogData = {
         "Learn how to create compelling brand stories and execute multi-channel marketing campaigns across diverse markets.",
       skills: ["Branding", "Social Media", "Analytics"],
       weeks: "6 Weeks",
-      image: "/home/headquarters.png",
+      image: "/courses/course4.jpg",
     },
   ],
 };
@@ -363,7 +363,7 @@ const researchHubData = {
     "One World Business School and Incubation Centre FZE operates at the intersection of academic rigor and industrial application, driving breakthroughs in autonomous systems and sustainable frameworks.",
   heroPrimaryAction: { label: "Explore Lab Journals", href: "/contact" },
   heroSecondaryAction: { label: "Submit Proposal", href: "/contact" },
-  heroImage: "/home/hero-bg.jpg",
+  heroImage: "/research/research.png",
   overviewTitle: "Pushing Boundaries Through Interdisciplinary Inquiry",
   overviewDescription:
     "Our research philosophy centers on the integration of theoretical frameworks with real-world technical implementation. We provide the infrastructure for scholars and entrepreneurs to test hypotheses in simulated and physical environments.",
@@ -372,7 +372,7 @@ const researchHubData = {
     "Incubation-Integrated Research Cycles",
     "Cross-Border Academic Partnerships",
   ],
-  overviewImage: "/home/headquarters.png",
+  overviewImage: "/research/research1.jpg",
   pillarsTitle: "Core Research Pillars",
   pillars: [
     {
@@ -410,11 +410,11 @@ const researchHubData = {
   accuracyValue: "98.2%",
   velocityLabel: "DEPLOYMENT VELOCITY",
   velocityValue: "74.5%",
-  simulationImage: "/home/hero-bg.jpg",
+  simulationImage: "/research/research2.jpg",
 };
 
 // const ctaData = {
-//   title: "Partner with One World Trade Centre FZE for Global Trade and Investment Solutions",
+//   title: "Partner with One World Business School & Incubation Centre FZE for Global Business Solutions",
 //   description:
 //     "Our advisors are ready to help you navigate the complexities of global commerce and UAE market opportunities.",
 //   action: { label: "Request a Strategic Consultation", href: "/contact" },
@@ -425,7 +425,7 @@ const aboutHeroData = {
   titleMain: "Generation of Global Leaders.",
   description:
     "One World Business School and Incubation Centre FZE is more than an institution; it's a launchpad for visionary entrepreneurs and industry disruptors in a rapidly evolving global economy.",
-  image: "/home/headquarters.png",
+  image: "/about/about-hero.png",
 };
 
 const aboutOverviewData = {
@@ -439,7 +439,7 @@ const aboutOverviewData = {
     { value: "50+", label: "Startups Incubated" },
     { value: "15+", label: "Global Partnerships" },
   ],
-  images: ["/home/hero-bg.jpg", "/home/headquarters.png"],
+  images: ["/about/overview1.jpg", "/about/overview2.jpg"],
 };
 
 const aboutVisionMissionData = {
@@ -557,7 +557,7 @@ const contactInquiryData = {
       email: "advisory@oneworld.edu",
     },
   ],
-  mapImage: "https://www.figma.com/api/mcp/asset/a074e368-5cf1-401a-97eb-9bcbce33e4c2",
+  mapImage: "https://www.google.com/maps?q=Nad%20Al%20Sheba%2C%20Dubai%2C%20United%20Arab%20Emirates&output=embed",
   mapLabelTitle: "SPCFZ, Sharjah",
   mapLabelSubtitle: "United Arab Emirates",
 };
@@ -601,13 +601,26 @@ async function main() {
   await mongoose.connect(uri);
   console.log("Connected to MongoDB");
 
-  const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD ?? "AdminChangeMe!", 12);
-  await User.findOneAndUpdate(
-    { email: "admin@owbs-fze.com" },
-    { $set: { email: "admin@owbs-fze.com", passwordHash } },
-    { upsert: true },
-  );
-  console.log("Admin user: admin@owbs-fze.com /", process.env.ADMIN_PASSWORD ?? "AdminChangeMe!");
+  const adminEmail = "admin@owbs-fze.com";
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword) {
+    throw new Error("Missing ADMIN_PASSWORD. Set it before running the seed script.");
+  }
+
+  const resetAdminPassword = process.argv.includes("--reset-password");
+  const existingAdmin = await User.findOne({ email: adminEmail });
+
+  if (!existingAdmin) {
+    const passwordHash = await bcrypt.hash(adminPassword, 12);
+    await User.create({ email: adminEmail, passwordHash, role: "admin" });
+    console.log("Admin user created:", adminEmail);
+  } else if (resetAdminPassword) {
+    const passwordHash = await bcrypt.hash(adminPassword, 12);
+    await User.updateOne({ _id: existingAdmin._id }, { $set: { passwordHash } });
+    console.log("Admin password reset:", adminEmail);
+  } else {
+    console.log("Admin user exists; password unchanged:", adminEmail);
+  }
 
   await SiteGlobal.findOneAndUpdate(
     { key: "default" },

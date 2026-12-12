@@ -8,8 +8,7 @@ import { getSiteGlobalCached } from "@/lib/content/site-global";
 import SiteFooter from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import ApplyNowModal from "@/components/apply/ApplyNowModal";
-
-export const dynamic = "force-dynamic";
+import { Suspense } from "react";
 
 export default async function MarketingLayout({
   children,
@@ -31,9 +30,14 @@ export default async function MarketingLayout({
   };
   return (
     <div className="owtc-app">
-      <SiteHeader navItems={navItems} />
-      <main>{children}</main>
-      <ApplyNowModal content={applyNowModal} />
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <Suspense fallback={null}>
+        <SiteHeader navItems={navItems} />
+      </Suspense>
+      <main id="main-content">{children}</main>
+      <Suspense fallback={null}>
+        <ApplyNowModal content={applyNowModal} />
+      </Suspense>
       <SiteFooter columns={footerColumns} meta={footerMeta} />
     </div>
   );

@@ -79,6 +79,16 @@ export const phoneFieldSchema = z
     }
   });
 
+export const optionalPhoneFieldSchema = z
+  .string()
+  .trim()
+  .max(16, "Phone number cannot exceed 15 digits plus country code.")
+  .superRefine((value, ctx) => {
+    if (!value) return;
+    const error = validatePhone(value);
+    if (error) ctx.addIssue({ code: z.ZodIssueCode.custom, message: error });
+  });
+
 export const facilityNameFieldSchema = z
   .string()
   .trim()
@@ -139,7 +149,7 @@ export const enrollNowFormSchema = z.object({
 export const contactInquiryFormSchema = z.object({
   name: alphabeticNameFieldSchema,
   email: emailFieldSchema,
-  phone: phoneFieldSchema,
+  phone: optionalPhoneFieldSchema.default(""),
   company: organizationNameFieldSchema,
   inquiryType: primaryInterestFieldSchema,
   message: contactMessageFieldSchema,

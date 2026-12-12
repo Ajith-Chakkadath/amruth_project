@@ -113,8 +113,8 @@ export default function ApplyNowCard({ content }: { content: ApplyNowModalConten
       </aside>
  
       <div className="apply-now-form-wrap">
-        <h2>{content.formTitle}</h2>
-        <p>{content.formDescription}</p>
+        <h2 id="apply-now-form-title">{content.formTitle}</h2>
+        <p id="apply-now-form-description">{content.formDescription}</p>
  
         <form className="apply-now-form" onSubmit={onSubmit} noValidate>
           <label>

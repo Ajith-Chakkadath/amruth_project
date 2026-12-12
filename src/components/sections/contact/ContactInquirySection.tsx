@@ -8,6 +8,7 @@ import {
   zodErrorsToRecord,
 } from "@/lib/form-validation";
 import type { contactInquiryDataSchema } from "@/schemas/sections";
+import { DEFAULT_MAP_EMBED_URL, isApprovedMapEmbedUrl } from "@/lib/safe-url";
 import SimpleIcon from "../SimpleIcon";
 
 type ContactInquiryContent = z.infer<typeof contactInquiryDataSchema>;
@@ -21,10 +22,10 @@ export default function ContactInquirySection({ content }: { content: ContactInq
     content.officeItems.find((item) => item.icon === "location")?.lines.join(", ") ??
     content.officeItems[0]?.lines.join(", ") ??
     "Nad Al Sheba, Dubai, United Arab Emirates";
-  const mapEmbedUrl =
-    content.mapImage.includes("google.com/maps") || content.mapImage.includes("google.com/maps/embed")
-      ? content.mapImage
-      : `https://www.google.com/maps?q=${encodeURIComponent(officeAddress)}&output=embed`;
+  const fallbackMapUrl = `${DEFAULT_MAP_EMBED_URL.split("?", 1)[0]}?q=${encodeURIComponent(officeAddress)}&output=embed`;
+  const mapEmbedUrl = isApprovedMapEmbedUrl(content.mapImage)
+    ? content.mapImage
+    : fallbackMapUrl;
   const departmentContacts =
     content.departmentContacts && content.departmentContacts.length > 0
       ? content.departmentContacts
@@ -64,7 +65,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
       const res = await fetch("/api/v1/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validation.data),
+        body: JSON.stringify({ ...validation.data, website: String(fd.get("website") ?? "") }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -140,6 +141,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
           ) : null}
  
           <form className="contact-inquiry__form" onSubmit={onSubmit} noValidate>
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="contact-form__honeypot" />
             <div className="contact-inquiry__row">
               <label className="contact-inquiry__field">
                 <span>{formFields.fullNameLabel ?? "Full Name"} *</span>
@@ -233,7 +235,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
             </p>
  
             {message ? (
-              <p className={status === "ok" ? "contact-form__ok" : "contact-form__err"} role="status">
+              <p className={status === "ok" ? "contact-form__ok" : "contact-form__err"} role="status" aria-live="polite">
                 {message}
               </p>
             ) : null}

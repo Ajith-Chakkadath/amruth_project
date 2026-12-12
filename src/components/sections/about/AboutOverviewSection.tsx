@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { aboutOverviewDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type AboutOverviewContent = z.infer<typeof aboutOverviewDataSchema>;
 
@@ -34,9 +35,9 @@ const AboutOverviewSection = ({ content }: { content: AboutOverviewContent }) =>
         <div className="about-intro__media">
           <div className="about-intro__image-stack">
             <div className="about-intro__image-frame about-intro__image-frame--primary">
-              <img
+              <CmsImage
                 src={primaryImage}
-                alt=""
+                alt={content.imageAlts?.[0] ?? ""}
                 width={760}
                 height={560}
                 decoding="async"
@@ -44,9 +45,9 @@ const AboutOverviewSection = ({ content }: { content: AboutOverviewContent }) =>
               />
             </div>
             <div className="about-intro__image-frame about-intro__image-frame--secondary">
-              <img
+              <CmsImage
                 src={secondaryImage}
-                alt=""
+                alt={content.imageAlts?.[1] ?? ""}
                 width={620}
                 height={420}
                 decoding="async"

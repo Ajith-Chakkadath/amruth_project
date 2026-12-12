@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { z } from "zod";
 import { sanitizePhoneInput, validateIncubationFields } from "@/lib/form-validation";
 import type { incubationDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type IncubationContent = z.infer<typeof incubationDataSchema>;
 type ApplicationField = NonNullable<IncubationContent["applicationFields"]>[number];
@@ -69,6 +70,7 @@ export default function IncubationPageSection({ content }: { content: Incubation
           description: step.description,
           points: [],
           image: content.image,
+          imageAlt: undefined,
         }));
 
   const portfolioCards = content.portfolioCards ?? [];
@@ -179,7 +181,13 @@ export default function IncubationPageSection({ content }: { content: Incubation
               </article>
               <span className="incubation-roadmap__index">{index + 1}</span>
               <div className="incubation-roadmap__image-wrap">
-                <img src={item.image} alt={item.title} className="incubation-roadmap__image" />
+                <CmsImage
+                  src={item.image}
+                  alt={item.imageAlt ?? item.title}
+                  width={800}
+                  height={600}
+                  className="incubation-roadmap__image"
+                />
               </div>
             </li>
           ))}
@@ -223,7 +231,15 @@ export default function IncubationPageSection({ content }: { content: Incubation
                   ))}
                 </div>
               </div>
-              {card.image ? <img src={card.image} alt="" className="incubation-portfolio__bg" /> : null}
+              {card.image ? (
+                <CmsImage
+                  src={card.image}
+                  alt={card.imageAlt ?? ""}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  className="incubation-portfolio__bg"
+                />
+              ) : null}
             </article>
           ))}
         </div>

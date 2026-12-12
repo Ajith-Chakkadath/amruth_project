@@ -31,6 +31,7 @@ export function getS3Client() {
         accessKeyId: requiredConfig.accessKeyId!,
         secretAccessKey: requiredConfig.secretAccessKey!,
       },
+    requestChecksumCalculation: "WHEN_REQUIRED",
     });
   }
   return s3Client;
@@ -85,7 +86,6 @@ export async function createPresignedUpload(params: {
     Bucket: requiredConfig.bucketName,
     Key: params.key,
     ContentType: params.contentType,
-    CacheControl: "public, max-age=31536000, immutable",
   });
 
   const uploadUrl = await getSignedUrl(getS3Client(), command, { expiresIn: 300 });

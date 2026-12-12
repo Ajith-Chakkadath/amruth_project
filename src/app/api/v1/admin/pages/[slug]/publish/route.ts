@@ -1,4 +1,4 @@
-import { auth } from "@/auth";
+import { getAdminSession, hasRole } from "@/lib/authz";
 import { jsonData, jsonError } from "@/lib/api-response";
 import { revalidatePage } from "@/lib/revalidate-content";
 import { connectMongo } from "@/lib/mongoose";
@@ -8,9 +8,12 @@ import type { PageSection } from "@/types/section";
 type RouteContext = { params: Promise<{ slug: string }> };
 
 export async function POST(_request: Request, context: RouteContext) {
-  const session = await auth();
-  if (!session?.user?.id) {
+  const session = await getAdminSession();
+  if (!session) {
     return jsonError("unauthorized", "Sign in required", 401);
+  }
+  if (!hasRole(session.user.role, "admin")) {
+    return jsonError("forbidden", "Administrator role required", 403);
   }
   const { slug } = await context.params;
   await connectMongo();

@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { introDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type IntroContent = z.infer<typeof introDataSchema>;
 
@@ -28,9 +29,9 @@ export default function IntroSection({
         <div className="intro-section__media">
           <div className="intro-section__media-frame">
             <span className="intro-section__accent" aria-hidden="true"></span>
-            <img
+            <CmsImage
               src={content.image}
-              alt="Modern One World Trade Centre FZE headquarters interior"
+              alt={content.imageAlt ?? "Modern One World Business School headquarters interior"}
               width={1200}
               height={800}
               decoding="async"

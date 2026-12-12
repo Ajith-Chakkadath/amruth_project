@@ -8,6 +8,7 @@ import SiteGlobal from "@/models/SiteGlobal";
 import { parseSectionData } from "@/schemas/sections";
 import { z } from "zod";
 import type { PageSection } from "@/types/section";
+import { getAdminSession, hasRole } from "@/lib/authz";
 
 const patchBodySchema = z.object({
   title: z.string().min(1).optional(),
@@ -46,8 +47,8 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
-  const session = await auth();
-  if (!session?.user?.id) {
+  const session = await getAdminSession();
+  if (!session) {
     return jsonError("unauthorized", "Sign in required", 401);
   }
   const { slug } = await context.params;
@@ -60,6 +61,9 @@ export async function PATCH(request: Request, context: RouteContext) {
   const parsed = patchBodySchema.safeParse(body);
   if (!parsed.success) {
     return jsonError("validation_error", "Invalid payload", 422, parsed.error.flatten());
+  }
+  if (parsed.data.status === "published" && !hasRole(session.user.role, "admin")) {
+    return jsonError("forbidden", "Administrator role required to publish", 403);
   }
 
   let normalizedSections: PageSection[] | undefined;

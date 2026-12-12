@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { aboutAdvantageDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type AboutAdvantageContent = z.infer<typeof aboutAdvantageDataSchema>;
 
@@ -23,9 +24,9 @@ export default function AboutAdvantageSection({
 
         <div className="about-advantage__media">
           <div className="about-advantage__image-frame">
-            <img
+            <CmsImage
               src={content.image}
-              alt="Aerial business district with global expansion imagery"
+              alt={content.imageAlt ?? "Aerial business district with global expansion imagery"}
               width={1200}
               height={800}
               decoding="async"

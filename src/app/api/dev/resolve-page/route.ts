@@ -1,12 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { resolvePageForRequest } from "@/lib/content/pages";
+import { env } from "@/env";
 
 /**
  * Development helper: see whether a slug resolves from MongoDB or static fallback.
- * Not available in production.
+ * Disabled by default and never available unless explicitly enabled.
  */
 export async function GET(req: NextRequest) {
-  if (process.env.NODE_ENV === "production") {
+  if (!env.ENABLE_DEV_API) {
     return new NextResponse("Not found", { status: 404 });
   }
 

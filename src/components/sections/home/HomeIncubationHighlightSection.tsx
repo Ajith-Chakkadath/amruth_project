@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { homeIncubationHighlightDataSchema } from "@/schemas/sections";
+import CmsImage from "@/components/marketing/CmsImage";
 
 type HomeIncubationHighlightContent = z.infer<typeof homeIncubationHighlightDataSchema>;
 
@@ -26,7 +27,13 @@ export default function HomeIncubationHighlightSection({
         </ol>
       </div>
       <div className="home-incubation-highlight__media">
-        <img src={content.image} alt={content.title} className="home-incubation-highlight__image" />
+        <CmsImage
+          src={content.image}
+          alt={content.imageAlt ?? content.title}
+          width={800}
+          height={800}
+          className="home-incubation-highlight__image"
+        />
         <div className="home-incubation-highlight__stat">
           <span className="home-incubation-highlight__stat-value">{content.stat.value}</span>
           <span className="home-incubation-highlight__stat-label">{content.stat.label}</span>
