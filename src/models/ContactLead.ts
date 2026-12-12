@@ -19,6 +19,8 @@ const contactLeadSchema = new Schema(
   { timestamps: true },
 );
 
+contactLeadSchema.index({ source: 1, createdAt: -1 });
+
 export type ContactLeadDoc = InferSchemaType<typeof contactLeadSchema> & {
   _id: mongoose.Types.ObjectId;
 };

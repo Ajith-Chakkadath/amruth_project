@@ -64,8 +64,8 @@ export default function IntroSection({
           <div className="cx-foundation__divider" aria-hidden="true" />
 
           <div className="cx-foundation__stats" role="list">
-            {stats.map((stat) => (
-              <div key={`${stat.value}-${stat.label}`} className="cx-foundation__stat" role="listitem">
+            {stats.map((stat, index) => (
+              <div key={`${stat.value}-${stat.label}-${index}`} className="cx-foundation__stat" role="listitem">
                 <p className="cx-foundation__stat-value">{stat.value}</p>
                 <p className="cx-foundation__stat-label">{stat.label}</p>
               </div>

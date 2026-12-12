@@ -6,10 +6,10 @@ import { connectMongo } from "@/lib/mongoose";
 import Page from "@/models/Page";
 import { parseSectionData } from "@/schemas/sections";
 import { z } from "zod";
-import { SECTION_TYPES, type PageSection } from "@/types/section";
+import { RENDERED_SECTION_TYPES, type PageSection } from "@/types/section";
 
 const postBodySchema = z.object({
-  type: z.enum(SECTION_TYPES),
+  type: z.enum(RENDERED_SECTION_TYPES),
   data: z.unknown(),
   order: z.number().optional(),
 });

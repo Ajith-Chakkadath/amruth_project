@@ -3,12 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { defaultApplyNowModal } from "@/data/site-defaults";
-
-type CustomField = {
-  label: string;
-  placeholder: string;
-  inputType: "text" | "email" | "number";
-};
+import ApplyNowCustomFields, { type CustomField } from "@/components/admin/ApplyNowCustomFields";
 
 export default function ApplyNowModalEditClient() {
   const [loading, setLoading] = useState(true);
@@ -290,52 +285,12 @@ export default function ApplyNowModalEditClient() {
               onChange={(e) => setMessagePlaceholder(e.target.value)}
             />
           </label>
-          <h3 style={{ marginBottom: 0 }}>Additional input fields</h3>
-          <p className="admin-muted" style={{ marginTop: 0 }}>
-            Add extra fields that should appear in the form.
-          </p>
-          {customFields.map((field, index) => (
-            <div
-              key={index}
-              style={{
-                display: "grid",
-                gap: 8,
-                padding: 12,
-                border: "1px solid #e2e8f0",
-                borderRadius: 10,
-                marginBottom: 8,
-              }}
-            >
-              <input
-                value={field.label}
-                onChange={(e) => updateCustomField(index, "label", e.target.value)}
-                placeholder="Field label"
-              />
-              <input
-                value={field.placeholder}
-                onChange={(e) => updateCustomField(index, "placeholder", e.target.value)}
-                placeholder="Placeholder"
-              />
-              <select
-                value={field.inputType}
-                onChange={(e) => updateCustomField(index, "inputType", e.target.value)}
-              >
-                <option value="text">Text</option>
-                <option value="email">Email</option>
-                <option value="number">Number</option>
-              </select>
-              <button
-                type="button"
-                className="admin-button-secondary"
-                onClick={() => removeCustomField(index)}
-              >
-                Remove field
-              </button>
-            </div>
-          ))}
-          <button type="button" className="admin-button-secondary" onClick={addCustomField}>
-            Add input field
-          </button>
+          <ApplyNowCustomFields
+            fields={customFields}
+            onChange={updateCustomField}
+            onRemove={removeCustomField}
+            onAdd={addCustomField}
+          />
           <label>
             Terms checkbox text
             <textarea rows={2} value={termsText} onChange={(e) => setTermsText(e.target.value)} />

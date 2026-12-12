@@ -3,9 +3,12 @@ import { auth } from "@/auth";
 import { jsonData, jsonError } from "@/lib/api-response";
 import { buildS3ObjectKey, createPresignedUpload } from "@/lib/s3";
 
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
 const bodySchema = z.object({
   fileName: z.string().min(1),
-  contentType: z.string().min(1),
+  contentType: z.enum(["image/jpeg", "image/png", "image/webp", "image/avif"]),
+  fileSize: z.number().int().positive().max(MAX_UPLOAD_BYTES),
   folder: z.string().min(1),
 });
 
@@ -32,6 +35,7 @@ export async function POST(request: Request) {
     const upload = await createPresignedUpload({
       key,
       contentType: parsed.data.contentType,
+      contentLength: parsed.data.fileSize,
     });
 
     return jsonData({

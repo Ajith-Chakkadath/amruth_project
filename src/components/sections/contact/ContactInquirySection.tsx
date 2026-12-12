@@ -1,6 +1,7 @@
 "use client";
 
 import type { z } from "zod";
+import Image from "next/image";
 import type { contactInquiryDataSchema } from "@/schemas/sections";
 import ContactLeadFieldError from "@/components/forms/ContactLeadFieldError";
 import { useContactLeadForm } from "@/hooks/useContactLeadForm";
@@ -139,6 +140,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
                 noValidate
                 suppressHydrationWarning
               >
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
                 <div className="cx-contact__form-row">
                   <label
                     className={`cx-contact__field${errors.name ? " cx-contact__field--invalid" : ""}`}
@@ -300,7 +302,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
             </h2>
             <p className="cx-contact__matrix-subtitle">{matrix.subtitle}</p>
             <div className="cx-contact__matrix-media">
-              <img
+              <Image
                 src={matrix.mapImage}
                 alt={regionalHubMapAlt({
                   imageAlt: matrix.mapImageAlt,
@@ -311,6 +313,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
                 height={400}
                 decoding="async"
                 loading="lazy"
+                unoptimized={matrix.mapImage.startsWith("http")}
               />
             </div>
             <a className="cx-contact__matrix-link" href={matrix.linkHref}>

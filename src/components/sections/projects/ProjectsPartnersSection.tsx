@@ -1,6 +1,7 @@
 "use client";
 
 import type { z } from "zod";
+import Image from "next/image";
 import type { projectsPartnersDataSchema } from "@/schemas/sections";
 import ContactLeadFieldError from "@/components/forms/ContactLeadFieldError";
 import { useContactLeadForm } from "@/hooks/useContactLeadForm";
@@ -73,6 +74,7 @@ export default function ProjectsPartnersSection({
             noValidate
             suppressHydrationWarning
           >
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
             <label
               className={`cx-projects-partners__field${errors.name ? " cx-projects-partners__field--invalid" : ""}`}
             >
@@ -181,7 +183,7 @@ export default function ProjectsPartnersSection({
 
         <aside className="cx-projects-partners__aside" aria-label="Location and contact">
           <div className="cx-projects-partners__map">
-            <img
+            <Image
               src={mapImage}
               alt={rakZoneMapAlt({
                 imageAlt: content?.mapImageAlt,
@@ -190,6 +192,7 @@ export default function ProjectsPartnersSection({
               width={960}
               height={480}
               decoding="async"
+              unoptimized={mapImage.startsWith("http")}
             />
           </div>
           <div className="cx-projects-partners__info">

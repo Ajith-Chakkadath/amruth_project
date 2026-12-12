@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { aboutLeadershipDataSchema } from "@/schemas/sections";
 import { executivePortraitAlt } from "@/lib/image-alt";
 
@@ -22,13 +23,14 @@ export default function AboutLeadershipSection({ content }: { content: AboutLead
             {members.map((member) => (
               <article key={member.name} className="cx-about-leader">
                 <div className="cx-about-leader__media">
-                  <img
+                  <Image
                     className="cx-about-leader__image"
                     src={member.image}
                     alt={executivePortraitAlt(member)}
                     width={400}
                     height={400}
                     decoding="async"
+                    unoptimized={member.image.startsWith("http")}
                   />
                 </div>
                 <h3 className="cx-about-leader__name">{member.name}</h3>

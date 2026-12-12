@@ -23,11 +23,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   /* suppressHydrationWarning on html/body: browser extensions often inject attrs (e.g. cz-shortcut-listen). */
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="owtc-app" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="cx-app" suppressHydrationWarning>
         {children}
       </body>
     </html>
   );
 }
-

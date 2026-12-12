@@ -38,28 +38,10 @@ export default function SiteHeader({
       typeof item?.label === "string" &&
       item.label.trim() !== "",
   );
-  const preferredNav = [
-    { keys: ["home"], href: "/", label: "Home" },
-    { keys: ["about", "about us"], href: "/about", label: "About us" },
-    { keys: ["services"], href: "/services", label: "Services" },
-    { keys: ["projects"], href: "/projects", label: "Projects" },
-    { keys: ["contact", "contact us"], href: "/contact", label: "Contact us" },
-  ];
-
-  const displayNavItems = preferredNav
-    .map(({ keys, href, label }) => {
-      const found = validNavItems.find((item) =>
-        keys.includes(item.label.trim().toLowerCase()),
-      );
-      if (found) {
-        return {
-          label: found.label.trim() || label,
-          href: normalizeSitePath(found.href, href),
-        };
-      }
-      return { label, href };
-    })
-    .slice(0, 5);
+  const displayNavItems = validNavItems.map((item) => ({
+    label: item.label.trim(),
+    href: normalizeSitePath(item.href, "/"),
+  }));
 
   return (
     <header className="site-header site-header--institutional">

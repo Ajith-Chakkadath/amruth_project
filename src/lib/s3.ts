@@ -78,6 +78,7 @@ export function buildS3AssetUrl(key: string) {
 export async function createPresignedUpload(params: {
   key: string;
   contentType: string;
+  contentLength: number;
 }) {
   assertS3Config();
 
@@ -85,6 +86,7 @@ export async function createPresignedUpload(params: {
     Bucket: requiredConfig.bucketName,
     Key: params.key,
     ContentType: params.contentType,
+    ContentLength: params.contentLength,
     CacheControl: "public, max-age=31536000, immutable",
   });
 

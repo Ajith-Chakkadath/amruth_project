@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 export type ApplyNowModalContent = {
   panelTitle: string;
   panelDescription: string;
@@ -29,6 +33,53 @@ export type ApplyNowModalContent = {
 };
 
 export default function ApplyNowCard({ content }: { content: ApplyNowModalContent }) {
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("loading");
+    setFeedback(null);
+
+    const form = new FormData(event.currentTarget);
+    const customFields = content.customFields
+      .map((field, index) => `${field.label}: ${String(form.get(`custom-${index}`) ?? "").trim()}`)
+      .filter((field) => !field.endsWith(":"));
+    const message = [
+      String(form.get("message") ?? "").trim(),
+      `City: ${String(form.get("city") ?? "").trim()}`,
+      `Experience: ${String(form.get("experience") ?? "").trim()}`,
+      ...customFields,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      const response = await fetch("/api/v1/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(form.get("fullName") ?? "").trim(),
+          email: String(form.get("email") ?? "").trim(),
+          phone: String(form.get("phone") ?? "").trim(),
+          company: String(form.get("city") ?? "").trim(),
+          inquiryType: "Apply Now",
+          message,
+          source: "contact",
+          website: "",
+        }),
+      });
+      const json = await response.json();
+      if (!response.ok) throw new Error(json?.error?.message ?? "Unable to submit application");
+      setStatus("success");
+      setFeedback("Application received.");
+      event.currentTarget.reset();
+    } catch (error) {
+      setStatus("error");
+      setFeedback(error instanceof Error ? error.message : "Unable to submit application");
+    }
+  }
+
   return (
     <div className="apply-now-card">
       <aside className="apply-now-panel">
@@ -45,27 +96,27 @@ export default function ApplyNowCard({ content }: { content: ApplyNowModalConten
         <h2>{content.formTitle}</h2>
         <p>{content.formDescription}</p>
 
-        <form className="apply-now-form">
+        <form className="apply-now-form" onSubmit={handleSubmit}>
           <label>
             <span>{content.fullNameLabel}</span>
-            <input type="text" placeholder={content.fullNamePlaceholder} />
+            <input name="fullName" type="text" placeholder={content.fullNamePlaceholder} required />
           </label>
 
           <div className="apply-now-form__row">
             <label>
               <span>{content.phoneLabel}</span>
-              <input type="text" placeholder={content.phonePlaceholder} />
+              <input name="phone" type="text" placeholder={content.phonePlaceholder} />
             </label>
             <label>
               <span>{content.emailLabel}</span>
-              <input type="email" placeholder={content.emailPlaceholder} />
+              <input name="email" type="email" placeholder={content.emailPlaceholder} required />
             </label>
           </div>
 
           <div className="apply-now-form__row">
             <label>
               <span>{content.cityLabel}</span>
-              <select defaultValue="">
+              <select name="city" defaultValue="">
                 <option value="" disabled>
                   {content.cityPlaceholder}
                 </option>
@@ -76,7 +127,7 @@ export default function ApplyNowCard({ content }: { content: ApplyNowModalConten
             </label>
             <label>
               <span>{content.experienceLabel}</span>
-              <select defaultValue="">
+              <select name="experience" defaultValue="">
                 <option value="" disabled>
                   {content.experiencePlaceholder}
                 </option>
@@ -89,12 +140,12 @@ export default function ApplyNowCard({ content }: { content: ApplyNowModalConten
 
           <label>
             <span>{content.messageLabel}</span>
-            <textarea rows={4} placeholder={content.messagePlaceholder} />
+            <textarea name="message" rows={4} placeholder={content.messagePlaceholder} required />
           </label>
           {content.customFields.map((field, index) => (
             <label key={`${field.label}-${index}`}>
               <span>{field.label}</span>
-              <input type={field.inputType} placeholder={field.placeholder} />
+              <input name={`custom-${index}`} type={field.inputType} placeholder={field.placeholder} />
             </label>
           ))}
 
@@ -107,7 +158,14 @@ export default function ApplyNowCard({ content }: { content: ApplyNowModalConten
             <span>{content.marketingConsentText}</span>
           </label>
 
-          <button type="submit">{content.submitLabel}</button>
+          <button type="submit" disabled={status === "loading"}>
+            {status === "loading" ? "Submitting..." : content.submitLabel}
+          </button>
+          {feedback ? (
+            <p className={status === "success" ? "contact-form__ok" : "contact-form__err"} role="status">
+              {feedback}
+            </p>
+          ) : null}
         </form>
       </div>
     </div>

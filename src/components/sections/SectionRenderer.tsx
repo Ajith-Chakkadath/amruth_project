@@ -4,11 +4,10 @@ import IntroSection from "./home/IntroSection";
 import ServicesSection from "./services/ServicesSection";
 import ServicesGridSection from "./services/ServicesGridSection";
 import ServicesAccordionSection from "./services/ServicesAccordionSection";
-import WhyChooseSection from "./home/WhyChooseSection";
-import ClientLogosSection from "./home/ClientLogosSection";
 import CtaSection from "./home/CtaSection";
-import GlobalStandardsSection from "./home/Globalstandardsection";
+import GlobalStandardsSection from "./home/GlobalStandardsSection";
 import ContactBlockSection from "./contact/ContactBlockSection";
+import ContactHeroSection from "./contact/ContactHeroSection";
 import AboutHeroSection from "./about/AboutHeroSection";
 import AboutMissionSection from "./about/AboutMissionSection";
 import AboutLeadershipSection from "./about/AboutLeadershipSection";
@@ -64,10 +63,6 @@ export default function SectionRenderer({
                   ? "aboutOverview"
             : section.type;
 
-  if (normalizedType === "clientLogos" && featureFlags?.clientLogos === false) {
-    return null;
-  }
-
   switch (normalizedType) {
     case "hero":
       return (
@@ -90,10 +85,6 @@ export default function SectionRenderer({
     case "globalStandards":
       return <GlobalStandardsSection content={section.data as never} />;
 
-    case "whyChoose":
-      return <WhyChooseSection content={section.data as never} />;
-    case "clientLogos":
-      return <ClientLogosSection content={section.data as never} />;
     case "cta":
       if (pageSlug === "about") {
         return <AboutCta content={section.data as never} />;
@@ -107,7 +98,7 @@ export default function SectionRenderer({
     case "contact":
       return <ContactBlockSection content={section.data as never} />;
     case "contactHero":
-      return null;
+      return <ContactHeroSection content={section.data as never} />;
     case "contactInquiry":
       return <ContactInquirySection content={section.data as never} />;
     case "servicesHero":
@@ -133,13 +124,13 @@ export default function SectionRenderer({
     case "aboutIntro":
       return <AboutOverviewSection content={section.data as never} />;
     case "aboutVisionMission":
-      return <AboutMissionSection content={section.data as never} />;
+      return <AboutVisionMissionSection content={section.data as never} />;
     case "aboutFramework":
       return <AboutFrameworkSection content={section.data as never} />;
     case "aboutAdvantage":
       return <AboutAdvantageSection content={section.data as never} />;
     case "aboutValues":
-      return <AboutRegulatorySection content={section.data as never} />;
+      return <AboutValuesSection content={section.data as never} />;
     case "aboutCTA":
       return <AboutCta content={section.data as never} />;
     case "projectsHero":

@@ -1,0 +1,619 @@
+/* -------------------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+/* About page — Cryptonexis reference layout (.cx-about-*)                   */
+/* -------------------------------------------------------------------------- */
+
+.cx-about-hero {
+  background: #f3f3f3;
+  padding: clamp(48px, 6vw, 72px) 0 clamp(40px, 5vw, 56px);
+}
+
+.cx-about-hero__shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.cx-about-hero__eyebrow {
+  margin: 0 0 clamp(28px, 4vw, 40px);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.cx-about-hero__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+  column-gap: clamp(24px, 4vw, 48px);
+  align-items: end;
+  margin-bottom: clamp(24px, 3vw, 32px);
+}
+
+.cx-about-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.6vw + 0.75rem, 96px);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: clamp(0.25px, 0.08vw, 1px);
+  line-height: clamp(2.2rem, 3.5vw + 0.7rem, 94px);
+  color: #000000;
+}
+
+.cx-about-hero__title span {
+  display: block;
+}
+
+.cx-about-hero__side {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 0.95vw, 15px);
+  line-height: 1.65;
+  color: #666666;
+  max-width: 32ch;
+  align-self: end;
+}
+
+.cx-about-hero__description {
+  margin: 0 0 clamp(32px, 4vw, 48px);
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.75;
+  color: #666666;
+}
+
+.cx-about-hero__media {
+  width: 100%;
+}
+
+.cx-about-hero__image {
+  display: block;
+  width: 90%;
+  aspect-ratio: 21 / 9;
+  max-height: min(520px, 52vh);
+  object-fit: cover;
+  object-position: center 30%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Mission */
+.cx-about-mission {
+  background: #ececec;
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.cx-about-mission__inner {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.32fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.cx-about-mission__label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.cx-about-mission__headline {
+  margin: 0 0 24px;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.4vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #000000;
+  max-width: 28ch;
+}
+
+.cx-about-mission__headline-bold {
+  font-weight: 700;
+}
+
+.cx-about-mission__description {
+  margin: 0;
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 0.95vw, 16px);
+  line-height: 1.75;
+  color: #666666;
+}
+
+.cx-about-mission__divider {
+  height: 1px;
+  background: #d1d5db;
+  margin: clamp(32px, 4vw, 40px) 0;
+}
+
+.cx-about-mission__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px);
+}
+
+.cx-about-mission__pillar-title {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.cx-about-mission__pillar-text {
+  margin: 0;
+  max-width: 38ch;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  color: #666666;
+}
+
+/* Leadership */
+.cx-about-leadership {
+  background: #f3f3f3;
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+
+.cx-about-leadership__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.cx-about-leadership__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.cx-about-leadership__aside {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  text-align: right;
+}
+
+.cx-about-leadership__divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin-bottom: clamp(28px, 3.5vw, 36px);
+}
+
+.cx-about-leadership__panel {
+  background: #ffffff;
+  border: 1px solid #e8eaed;
+  padding: clamp(28px, 3vw, 40px);
+}
+
+.cx-about-leadership__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+}
+
+.cx-about-leader__media {
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: #e8eaed;
+}
+
+.cx-about-leader__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(1) contrast(1.06);
+}
+
+.cx-about-leader__name {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.cx-about-leader__role {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.cx-about-leader__bio {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  color: #666666;
+  max-width: 36ch;
+}
+
+/* Regulatory */
+.cx-about-regulatory {
+  background: linear-gradient(120deg, #000613 0%, #000613 50%, #001f3f 50%, #001f3f 100%);
+  padding: clamp(64px, 8vw, 96px) 0;
+  color: #ffffff;
+}
+
+.cx-about-regulatory__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  column-gap: clamp(40px, 5vw, 64px);
+  align-items: start;
+}
+
+.cx-about-regulatory__badge {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cx-about-regulatory__title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.cx-about-regulatory__description {
+  margin: 0 0 32px;
+  max-width: 58ch;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 0.95vw, 16px);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.cx-about-regulatory__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 32px;
+}
+
+.cx-about-regulatory__stat-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.cx-about-regulatory__stat-rule {
+  width: 1px;
+  align-self: stretch;
+  min-height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.cx-about-regulatory__stat-value {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.1rem, 1.2vw, 1.35rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cx-about-regulatory__stat-label {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.cx-about-regulatory__card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: clamp(28px, 3vw, 36px);
+}
+
+.cx-about-regulatory__card-icon {
+  display: block;
+  margin-bottom: 18px;
+  color: #c48a55;
+}
+
+.cx-about-regulatory__card-icon-svg {
+  width: 26px;
+  height: 26px;
+}
+
+.cx-about-regulatory__card-title {
+  margin: 0 0 20px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.cx-about-regulatory__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cx-about-regulatory__list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cx-about-regulatory__list-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cx-about-regulatory__list-icon-svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* CTA */
+.cx-about-cta {
+  background: #ffffff;
+  padding: clamp(72px, 9vw, 104px) 0;
+  border-top: 1px solid #e8eaed;
+}
+
+.cx-about-cta__inner {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.cx-about-cta__title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #000000;
+}
+
+.cx-about-cta__title span {
+  display: block;
+}
+
+.cx-about-cta__description {
+  margin: 0 auto 32px;
+  max-width: 52ch;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.7;
+  color: #666666;
+}
+
+@media (min-width: 1101px) {
+  .cx-about-cta__inner {
+    max-width: 860px;
+  }
+
+  .cx-about-cta__title {
+    margin-bottom: 24px;
+    font-size: clamp(2.5rem, 3.2vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .cx-about-cta__title span {
+    display: inline;
+  }
+
+  .cx-about-cta__title span + span::before {
+    content: " ";
+  }
+
+  .cx-about-cta__description {
+    max-width: 680px;
+    margin-bottom: 36px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #666666;
+  }
+}
+
+.cx-about-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.cx-about-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: opacity 160ms ease, background-color 160ms ease;
+}
+
+.cx-about-cta__btn--primary {
+  background: #061225;
+  border-color: #061225;
+  color: #ffffff;
+}
+
+.cx-about-cta__btn--secondary {
+  background: #ffffff;
+  border-color: #d9d9d9;
+  color: #000000;
+}
+
+.cx-about-cta__btn:hover,
+.cx-about-cta__btn:focus-visible {
+  opacity: 0.88;
+}
+
+@media (min-width: 1101px) {
+  .cx-about-hero__title {
+    font-size: clamp(3.75rem, 4.8vw, 96px);
+    line-height: clamp(3.65rem, 4.7vw, 94px);
+    letter-spacing: 1px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .cx-about-hero__title {
+    font-size: 96px;
+    line-height: 94px;
+    letter-spacing: 1px;
+  }
+
+  .cx-about-hero__title span {
+    white-space: nowrap;
+  }
+
+  .cx-about-cta__title {
+    white-space: nowrap;
+  }
+
+  .cx-about-hero__description {
+    font-size: 17px;
+  }
+
+  .cx-about-mission__headline {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .cx-about-hero__head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cx-about-hero__side {
+    max-width: none;
+    align-self: start;
+  }
+
+  .cx-about-hero__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: 400px;
+  }
+
+  .cx-about-mission__inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cx-about-mission__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cx-about-leadership__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cx-about-regulatory__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cx-about-regulatory {
+    background: #001f3f;
+  }
+}
+
+@media (max-width: 640px) {
+  .cx-about-leadership__header {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .cx-about-leadership__aside {
+    text-align: left;
+  }
+
+  .cx-about-regulatory__stats {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cx-about-regulatory__stat-wrap {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cx-about-regulatory__stat-rule {
+    display: none;
+  }
+
+  .cx-about-cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cx-about-cta__btn {
+    width: 100%;
+  }
+}
+

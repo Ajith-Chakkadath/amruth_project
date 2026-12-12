@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { aboutAdvantageDataSchema } from "@/schemas/sections";
 
 type AboutAdvantageContent = z.infer<typeof aboutAdvantageDataSchema>;
@@ -23,12 +24,13 @@ export default function AboutAdvantageSection({
 
         <div className="about-advantage__media">
           <div className="about-advantage__image-frame">
-            <img
+            <Image
               src={content.image}
               alt="Aerial business district with global expansion imagery"
               width={1200}
               height={800}
               decoding="async"
+              unoptimized={content.image.startsWith("http")}
               className="about-advantage__image"
             />
           </div>

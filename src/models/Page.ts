@@ -26,6 +26,8 @@ const pageSchema = new Schema(
   { timestamps: true },
 );
 
+pageSchema.index({ status: 1 });
+
 export type PageDoc = InferSchemaType<typeof pageSchema> & { _id: mongoose.Types.ObjectId };
 
 const Page: Model<PageDoc> = mongoose.models.Page ?? mongoose.model<PageDoc>("Page", pageSchema);

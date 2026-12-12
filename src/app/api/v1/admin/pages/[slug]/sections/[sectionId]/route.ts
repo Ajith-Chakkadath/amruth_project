@@ -6,6 +6,7 @@ import Page from "@/models/Page";
 import { parseSectionData } from "@/schemas/sections";
 import { z } from "zod";
 import type { PageSection } from "@/types/section";
+import { RENDERED_SECTION_TYPES } from "@/types/section";
 
 const patchBodySchema = z.object({
   order: z.number().optional(),
@@ -14,9 +15,6 @@ const patchBodySchema = z.object({
 });
 
 function normalizeType(value: string) {
-  if (value === "industrieshero") return "industriesHero";
-  if (value === "industriesgrid") return "industriesGrid";
-  if (value === "industriescta") return "industriesCta";
   if (value === "servicesaccordion") return "servicesAccordion";
   if (value === "servicescta") return "servicesCTA";
   if (value === "aboutIntro") return "aboutOverview";
@@ -70,6 +68,9 @@ export async function PATCH(request: Request, context: RouteContext) {
   const current = sections[idx];
   const incomingType = parsed.data.type ?? current.type;
   const type = normalizeType(String(incomingType));
+  if (!RENDERED_SECTION_TYPES.includes(type as (typeof RENDERED_SECTION_TYPES)[number])) {
+    return jsonError("validation_error", "Unsupported section type", 422);
+  }
   if (parsed.data.data !== undefined) {
     try {
       const data = parseSectionData(type, parsed.data.data);

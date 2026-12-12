@@ -11,8 +11,6 @@ import ScrollToTopOnNavigate from "@/components/layout/ScrollToTopOnNavigate";
 import SiteHeader from "@/components/layout/SiteHeader";
 import ApplyNowModal from "@/components/apply/ApplyNowModal";
 
-export const dynamic = "force-dynamic";
-
 export default async function MarketingLayout({
   children,
 }: {
@@ -38,10 +36,13 @@ export default async function MarketingLayout({
     ...((global?.applyNowModal as Partial<typeof defaultApplyNowModal> | undefined) ?? {}),
   };
   return (
-    <div className="owtc-app cx-site">
+    <div className="cx-app cx-site">
+      <a className="cx-skip-link" href="#main-content">
+        Skip to main content
+      </a>
       <ScrollToTopOnNavigate />
       <SiteHeader navItems={navItems} brandTitle={headerBrand} />
-      <main className="cx-site__main">{children}</main>
+      <main id="main-content" className="cx-site__main">{children}</main>
       <ApplyNowModal content={applyNowModal} />
       <SiteFooter
         columns={footerColumns}

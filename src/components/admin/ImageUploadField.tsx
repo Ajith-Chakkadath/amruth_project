@@ -49,7 +49,8 @@ export default function ImageUploadField({
   async function requestPresign(file: File) {
     const payload = {
       fileName: file.name,
-      contentType: file.type || "application/octet-stream",
+      contentType: file.type,
+      fileSize: file.size,
       folder,
     };
 

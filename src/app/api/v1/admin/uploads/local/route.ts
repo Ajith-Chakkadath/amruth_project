@@ -3,6 +3,15 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { auth } from "@/auth";
 import { jsonData, jsonError } from "@/lib/api-response";
 
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
+const IMAGE_EXTENSIONS = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/avif": "avif",
+} as const;
+
 function sanitizeSegment(value: string) {
   return value
     .trim()
@@ -37,9 +46,16 @@ export async function POST(request: Request) {
   if (!(file instanceof File)) {
     return jsonError("validation_error", "File is required", 422);
   }
+  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+    return jsonError("validation_error", "Only JPEG, PNG, WebP, and AVIF images are allowed", 422);
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return jsonError("validation_error", "Image must be 5 MB or smaller", 422);
+  }
 
   const folder = sanitizeSegment(folderValue || "misc");
-  const fileName = sanitizeFileName(file.name || "upload");
+  const fileStem = (file.name || "upload").replace(/\.[^/.]+$/, "");
+  const fileName = `${sanitizeFileName(fileStem)}.${IMAGE_EXTENSIONS[file.type as keyof typeof IMAGE_EXTENSIONS]}`;
   const uniqueName = `${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID()}-${fileName}`;
   const relativeDir = path.join("uploads", folder);
   const publicDir = path.join(process.cwd(), "public", relativeDir);

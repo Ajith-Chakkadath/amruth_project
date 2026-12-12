@@ -44,20 +44,7 @@ function pageToPublicView(
 
   let effectiveSections = toPlainSections(source);
   if (page.slug === "home") {
-    const desiredOrder: Record<string, number> = {
-      hero: 0,
-      intro: 1,
-      globalStandards: 2,
-    };
-
-    effectiveSections = effectiveSections
-      .filter((s) => desiredOrder[String(s.type)] !== undefined)
-      .map((s) => {
-        const t = String(s.type);
-        if (s.order === desiredOrder[t]) return s;
-        return { ...s, order: desiredOrder[t] };
-      })
-      .sort((a, b) => a.order - b.order);
+    effectiveSections = effectiveSections.sort((a, b) => a.order - b.order);
   }
   return {
     slug: page.slug,

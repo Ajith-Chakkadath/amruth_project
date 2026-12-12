@@ -1,8 +1,9 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element */
 import type { z } from "zod";
 import { useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import Image from "next/image";
 import type { servicesAccordionDataSchema } from "@/schemas/sections";
 import SimpleIcon from "../SimpleIcon";
 
@@ -29,12 +30,16 @@ export default function ServicesAccordionSection({ content }: { content: Service
         <div className="services-accordion-page__list">
           {content.cards.map((card, index) => {
             const isOpen = openIndex === index;
+            const triggerId = `services-accordion-trigger-${index}`;
+            const panelId = `services-accordion-panel-${index}`;
             return (
               <article key={card.title} className={`services-accordion-page__item${isOpen ? " is-open" : ""}`}>
                 <button
                   type="button"
+                  id={triggerId}
                   className="services-accordion-page__trigger"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => setOpenIndex((prev) => (prev === index ? -1 : index))}
                 >
                   <span className="services-accordion-page__lead">
@@ -47,12 +52,12 @@ export default function ServicesAccordionSection({ content }: { content: Service
                     <span className="services-accordion-page__title">{card.title}</span>
                   </span>
                   <span className="services-accordion-page__chevron" aria-hidden="true">
-                    {isOpen ? "^" : "v"}
+                    {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="services-accordion-page__panel">
+                  <div id={panelId} role="region" aria-labelledby={triggerId} className="services-accordion-page__panel">
                     <div className="services-accordion-page__copy">
                       <p className="services-accordion-page__description">{card.description}</p>
                       {Array.isArray(card.points) && card.points.length > 0 && (
@@ -65,10 +70,11 @@ export default function ServicesAccordionSection({ content }: { content: Service
                     </div>
 
                     <div className="services-accordion-page__media">
-                      <img
+                      <Image
                         src={card.iconImage ?? "/home/headquarters.png"}
                         alt={card.title}
                         className="services-accordion-page__image"
+                        unoptimized={card.iconImage?.startsWith("http") ?? false}
                       />
                     </div>
                   </div>

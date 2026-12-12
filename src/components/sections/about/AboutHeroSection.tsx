@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { aboutHeroDataSchema } from "@/schemas/sections";
 
 type AboutHeroContent = z.infer<typeof aboutHeroDataSchema>;
@@ -40,14 +41,15 @@ export default function AboutHeroSection({ content }: { content: AboutHeroConten
         <p className="cx-about-hero__description">{description}</p>
 
         <div className="cx-about-hero__media">
-          <img
+          <Image
             className="cx-about-hero__image"
             src={imageSrc}
             alt="Cryptonexis institutional headquarters architecture"
             width={1600}
             height={720}
             decoding="async"
-            fetchPriority="high"
+            priority
+            unoptimized={imageSrc.startsWith("http")}
           />
         </div>
       </div>

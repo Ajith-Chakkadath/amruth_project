@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { projectsGridDataSchema } from "@/schemas/sections";
 import { PROJECT_GRID_IMAGE_ALTS } from "@/data/image-alt-defaults";
 import { projectImageAlt } from "@/lib/image-alt";
@@ -54,13 +55,14 @@ export default function ProjectsGridSection({ content }: { content?: ProjectsGri
         {items.map((item) => (
           <li key={`${item.category}-${item.title}`} className="cx-projects-grid__item">
             <div className="cx-projects-grid__media">
-              <img
+              <Image
                 src={item.image}
                 alt={projectImageAlt(item)}
                 width={800}
                 height={800}
                 loading="lazy"
                 decoding="async"
+                unoptimized={item.image.startsWith("http")}
               />
             </div>
             <div className="cx-projects-grid__caption">

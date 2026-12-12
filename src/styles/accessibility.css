@@ -1,0 +1,149 @@
+
+/* ==========================================================================
+   Accessibility — visible keyboard focus (:focus-visible)
+   ========================================================================== */
+
+.cx-app :is(
+  a[href],
+  button,
+  input:not([type="hidden"]),
+  textarea,
+  select,
+  summary,
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [tabindex]:not([tabindex="-1"])
+):focus:not(:focus-visible) {
+  outline: none;
+}
+
+.cx-app :is(
+  a[href],
+  button,
+  input:not([type="hidden"]),
+  textarea,
+  select,
+  summary,
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: var(--cx-focus-ring-offset);
+}
+
+/* Contact / projects lead forms — suppress the mouse-focus outline only */
+.cx-app .cx-contact__input:focus:not(:focus-visible),
+.cx-app .cx-projects-partners__input:focus:not(:focus-visible) {
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
+}
+
+.cx-site .brand:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.admin-form input:focus-visible,
+.admin-form textarea:focus-visible,
+.admin-form select:focus-visible,
+.admin-form button:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 0;
+  border-color: var(--cx-focus-ring-color);
+  box-shadow: var(--cx-focus-ring-shadow);
+}
+
+.admin-nav a:focus-visible,
+.admin-nav button:focus-visible,
+.admin-section-form button:focus-visible,
+.admin-button-secondary:focus-visible,
+.admin-inquiry-delete:focus-visible,
+.admin-icon-picker__trigger:focus-visible,
+.admin-icon-picker__item:focus-visible,
+.admin-icon-picker__search:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 2px;
+}
+
+.apply-now-form input:focus-visible,
+.apply-now-form select:focus-visible,
+.apply-now-form textarea:focus-visible,
+.apply-now-form button:focus-visible,
+.apply-now-modal__close:focus-visible,
+.apply-now-modal__backdrop:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 2px;
+}
+
+.services-accordion-page__trigger:focus-visible,
+.header-button:focus-visible,
+.button:focus-visible,
+.hero-section__button:focus-visible,
+.cta-section__button:focus-visible,
+.about-cta__button:focus-visible,
+.industries-hero__button-secondary:focus-visible,
+.industries-cta__button:focus-visible,
+.industries-cta__button-secondary:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 3px;
+}
+
+.cx-projects-partners__submit:focus-visible,
+.cx-contact__submit:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 4px var(--cx-focus-ring-color),
+    0 0 0 6px rgba(10, 31, 68, 0.35);
+}
+
+a.cx-contact__hq-value:focus-visible,
+.cx-contact__matrix-link:focus-visible,
+.cx-projects-partners__info-email:focus-visible,
+.sl-licensing__card-link:focus-visible,
+.cx-foundation-card__link:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.cx-button:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 3px;
+}
+
+.cx-site .site-footer__links a:focus-visible,
+.cx-site a.site-footer__contact-value:focus-visible,
+.cx-site .site-footer__cta-button:focus-visible,
+.site-footer__legal a:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 3px;
+}
+
+.cx-about-cta__btn:focus-visible {
+  outline: var(--cx-focus-ring-width) solid var(--cx-focus-ring-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cx-app :is(
+    a[href],
+    button,
+    input:not([type="hidden"]),
+    textarea,
+    select,
+    summary,
+    [role="button"],
+    [role="link"],
+    [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    transition: outline-offset 120ms ease, box-shadow 120ms ease;
+  }
+}

@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { aboutOverviewDataSchema } from "@/schemas/sections";
 import { aboutSectionImageAlt } from "@/lib/image-alt";
 
@@ -35,7 +36,7 @@ const AboutOverviewSection = ({ content }: { content: AboutOverviewContent }) =>
         <div className="about-intro__media">
           <div className="about-intro__image-stack">
             <div className="about-intro__image-frame about-intro__image-frame--primary">
-              <img
+              <Image
                 src={primaryImage}
                 alt={aboutSectionImageAlt({
                   title: content.title,
@@ -45,11 +46,12 @@ const AboutOverviewSection = ({ content }: { content: AboutOverviewContent }) =>
                 width={760}
                 height={560}
                 decoding="async"
+                unoptimized={primaryImage.startsWith("http")}
                 className="about-intro__image"
               />
             </div>
             <div className="about-intro__image-frame about-intro__image-frame--secondary">
-              <img
+              <Image
                 src={secondaryImage}
                 alt={aboutSectionImageAlt({
                   title: content.title,
@@ -59,6 +61,7 @@ const AboutOverviewSection = ({ content }: { content: AboutOverviewContent }) =>
                 width={620}
                 height={420}
                 decoding="async"
+                unoptimized={secondaryImage.startsWith("http")}
                 className="about-intro__image"
               />
             </div>

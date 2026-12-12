@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { heroDataSchema } from "@/schemas/sections";
 
 type HeroContent = z.infer<typeof heroDataSchema>;
@@ -82,14 +83,15 @@ export default function HeroSection({
         <div className="cx-hero__visual">
           <div className="cx-hero__frame">
             <div className="cx-hero__media">
-              <img
+              <Image
                 className="cx-hero__image"
                 src={heroImage}
                 alt="Institutional architecture representing secure digital asset infrastructure"
                 width={640}
                 height={800}
                 decoding="async"
-                fetchPriority="high"
+                priority
+                unoptimized={heroImage.startsWith("http")}
               />
               <div className="cx-hero__card">
                 <h2 className="cx-hero__card-label">{overlayLabel}</h2>

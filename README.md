@@ -1,4 +1,4 @@
-# One World Trade Centre FZE — dynamic marketing site
+# CryptoNexis — dynamic marketing site
 
 Next.js (App Router) marketing site with **MongoDB + Mongoose**, **section-based pages**, **draft/publish**, **tag-based cache invalidation** (`revalidateTag`), **Auth.js credentials** admin, structured JSON APIs under `/api/v1/admin/*`, and optional **Resend** email for the contact form.
 
@@ -21,7 +21,7 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    cp .env.example .env.local
    ```
 
-   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/owtc`
+   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/cryptonexis`
    - `AUTH_SECRET` — `openssl rand -base64 32`
    - `AUTH_URL` — e.g. `http://localhost:3000` (production: your public URL)
    - `PREVIEW_SECRET` — random string; used for draft preview (below)
@@ -34,7 +34,8 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    pnpm seed
    ```
 
-   Default admin: **`admin@owtc-fze.com`** / **`AdminChangeMe!`** (override with `ADMIN_PASSWORD` when seeding).
+   Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before seeding to create the admin account.
+   The default seed preserves existing content. Use `pnpm seed -- --force` or `SEED_RESET=1 pnpm seed` only for an intentional reset.
 
 3. Run dev server:
 
@@ -47,11 +48,15 @@ docker run -d -p 27017:27017 --name mongo mongo:7
 
 **Auth / `ClientFetchError: Failed to fetch`:** Use the same host as `AUTH_URL` (e.g. if `.env.local` has `AUTH_URL=http://localhost:3000`, open the app at `http://localhost:3000`, not `http://127.0.0.1:3000`). Disable ad blockers for localhost — some block `/api/auth/*`. After changing `AUTH_URL`, restart `next dev` so `next.config.mjs` can inline `NEXTAUTH_URL`.
 
+**Auth architecture:** `src/proxy.ts` protects `/admin/:path*` with the Auth.js session handler. The proxy allows `/admin/login`; protected admin pages also enforce the session in the admin layout. API routes perform their own `auth()` checks and return JSON `401` responses instead of redirects.
+
 ## First visit / empty database
 
 If MongoDB has no `Page` documents yet (before `pnpm seed`), the marketing routes **`/`, `/about`, `/services`, `/contact`** still render using built‑in **fallback content** from [`src/data/fallback-pages.ts`](src/data/fallback-pages.ts). After seeding, the database is the source of truth. In **development**, unpublished drafts are also shown (with the preview banner) so you are not stuck on 404 before the first publish.
 
 To confirm a slug is served from MongoDB vs static fallback (dev only): `GET /api/dev/resolve-page?slug=home` — response field `source` is `"database"` or `"fallback"`. This route returns **404 in production**.
+
+The admin editor intentionally shows only the section types listed for each page, including the `home` whitelist. Unsupported draft sections remain stored but are not shown in the editor until the page whitelist is updated.
 
 ## Content model
 

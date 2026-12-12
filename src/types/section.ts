@@ -6,9 +6,7 @@ export const SECTION_TYPES = [
   "servicesAccordion",
   "servicesCTA",
   "servicesLicensing",
-  "coursesCatalog",
   "whyChoose",
-  "investment",
   "clientLogos",
   "cta",
   "contact",
@@ -23,16 +21,10 @@ export const SECTION_TYPES = [
   "aboutFramework",
   "aboutAdvantage",
   "aboutValues",
-  "homeIncubationHighlight",
-  "incubation",
   "globalStandards",
   "contactHero",
   "contactInquiry",
   "servicesHero",
-  "industriesHero",
-  "industriesGrid",
-  "industriesCta",
-  "researchHub",
   "projectsHero",
   "projectsGrid",
   "projectsIntegrity",
@@ -40,6 +32,8 @@ export const SECTION_TYPES = [
 ] as const;
 
 export type SectionType = (typeof SECTION_TYPES)[number];
+
+export const RENDERED_SECTION_TYPES = SECTION_TYPES;
 
 export type PageSection = {
   id: string;
