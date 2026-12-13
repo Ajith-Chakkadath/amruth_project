@@ -1,4 +1,4 @@
-# One World Trade Centre FZE — dynamic marketing site
+# THEA Medical Store L.L.C — dynamic marketing site
 
 Next.js (App Router) marketing site with **MongoDB + Mongoose**, **section-based pages**, **draft/publish**, **tag-based cache invalidation** (`revalidateTag`), **Auth.js credentials** admin, structured JSON APIs under `/api/v1/admin/*`, and optional **Resend** email for the contact form.
 
@@ -21,10 +21,9 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    cp .env.example .env.local
    ```
 
-   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/owtc`
+   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/theamedical`
    - `AUTH_SECRET` — `openssl rand -base64 32`
    - `AUTH_URL` — e.g. `http://localhost:3000` (production: your public URL)
-   - `PREVIEW_SECRET` — random string; used for draft preview (below)
    - Optional mail: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`
 
 2. Install and seed:
@@ -34,7 +33,7 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    pnpm seed
    ```
 
-   Default admin: **`admin@owtc-fze.com`** / **`AdminChangeMe!`** (override with `ADMIN_PASSWORD` when seeding).
+   Provide `ADMIN_EMAIL` and `ADMIN_PASSWORD` when seeding the first admin account.
 
 3. Run dev server:
 
@@ -42,14 +41,14 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    pnpm dev
    ```
 
-- Public site: `/`, `/about`, `/services`, `/contact`
+- Public site: `/`, `/about`, `/services`, `/products`, `/clients`, `/contact`
 - Admin: `/admin` (sign in at `/admin/login`)
 
 **Auth / `ClientFetchError: Failed to fetch`:** Use the same host as `AUTH_URL` (e.g. if `.env.local` has `AUTH_URL=http://localhost:3000`, open the app at `http://localhost:3000`, not `http://127.0.0.1:3000`). Disable ad blockers for localhost — some block `/api/auth/*`. After changing `AUTH_URL`, restart `next dev` so `next.config.mjs` can inline `NEXTAUTH_URL`.
 
 ## First visit / empty database
 
-If MongoDB has no `Page` documents yet (before `pnpm seed`), the marketing routes **`/`, `/about`, `/services`, `/contact`** still render using built‑in **fallback content** from [`src/data/fallback-pages.ts`](src/data/fallback-pages.ts). After seeding, the database is the source of truth. In **development**, unpublished drafts are also shown (with the preview banner) so you are not stuck on 404 before the first publish.
+If MongoDB has no `Page` documents yet (before `pnpm seed`), the marketing routes **`/`, `/about`, `/services`, `/products`, `/clients`, `/contact`, `/privacy`, and `/terms`** still render using built-in **fallback content** from [`src/data/fallback-pages.ts`](src/data/fallback-pages.ts). After seeding, the database is the source of truth. In **development**, unpublished drafts are also shown (with the preview banner) so you are not stuck on 404 before the first publish.
 
 To confirm a slug is served from MongoDB vs static fallback (dev only): `GET /api/dev/resolve-page?slug=home` — response field `source` is `"database"` or `"fallback"`. This route returns **404 in production**.
 
@@ -57,18 +56,13 @@ To confirm a slug is served from MongoDB vs static fallback (dev only): `GET /ap
 
 - **`SiteGlobal`** — navigation, footer, logo path, `featureFlags` (e.g. hide client logos section), `seoDefaults`.
 - **`Page`** — `slug` (`home`, `about`, `services`, `contact`), **draft** `sections[]`, **live** `publishedSections[]`, `status`, SEO fields (`seoTitle`, `seoDescription`, `ogImage`, `canonicalPath`).
-- Each section: `{ id, type, order, data }` with `type` in `hero | intro | services | whyChoose | investment | clientLogos | cta | contact`.
+- Each section: `{ id, type, order, data }` with a supported marketing section type from [`src/types/section.ts`](src/types/section.ts).
 
 Editors work on **draft** `sections`. Use **Publish** in the admin page editor to copy draft → `publishedSections` and set `status: published`. Visitors read published data unless **preview** is enabled.
 
 ## Preview (draft)
 
-1. Set `PREVIEW_SECRET` in `.env.local`.
-2. Visit:
-
-   `/api/preview?secret=YOUR_SECRET&redirect=/`
-
-Next.js **draft mode** is enabled; marketing routes then render **draft** sections. A small banner appears at the bottom.
+Authenticated admins can use `/preview/[slug]` to review draft page content before publishing.
 
 ## Caching
 
@@ -95,11 +89,14 @@ Admin routes require a session cookie (sign in via `/admin/login`).
 
 ## CI
 
-GitHub Actions (`.github/workflows/ci.yml`) runs `lint`, `typecheck`, and `build` with dummy `MONGODB_URI` / `SKIP_ENV_VALIDATION=1`.
+GitHub Actions (`.github/workflows/ci.yml`) runs `lint`, `typecheck`, and `build` with dummy `MONGODB_URI` / `AUTH_SECRET` values.
 
 ## Production notes
 
 - Set real `MONGODB_URI`, `AUTH_SECRET`, `AUTH_URL` on the host.
 - Run `pnpm seed` once against production DB (or automate).
 - Restrict MongoDB network access (Atlas IP allowlist / VPC).
-- Change the default admin password immediately after first login.
+- Use a strong unique admin password and restrict production database access.
+### Theme
+
+The public marketing experience intentionally uses a light-only theme. No dark-mode toggle is exposed.

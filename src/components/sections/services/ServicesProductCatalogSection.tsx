@@ -1,7 +1,9 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { servicesProductCatalogDataSchema } from "@/schemas/sections";
 import { theaServicesProductCatalogDefaults } from "@/data/thea-services-sections";
 import { theaPharmaceuticalMedicinesCatalogDefaults } from "@/data/thea-products-sections";
+import { isSafeRelativeOrHttpUrl } from "@/lib/security";
 
 type Content = z.infer<typeof servicesProductCatalogDataSchema>;
 
@@ -40,21 +42,29 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
         ? theaPharmaceuticalMedicinesCatalogDefaults.products 
         : theaServicesProductCatalogDefaults.products;
 
+  const safeFilterId = (value: string) => (/^[a-z0-9_-]+$/.test(value) ? value : "all");
+  const safeFilters = Array.from(
+    new Map(
+      filters.map((filter) => {
+        const id = safeFilterId(filter.id);
+        return [id, { ...filter, id }] as const;
+      }),
+    ).values(),
+  );
   const defaultFilterId =
-    filters.find((f) => f.id === "all")?.id ?? filters[0]?.id ?? "all";
+    safeFilters.find((f) => f.id === "all")?.id ?? safeFilters[0]?.id ?? "all";
+  const primaryFilters = safeFilters.filter((f) => f.id !== "consumables");
+  const secondaryFilters = safeFilters.filter((f) => f.id === "consumables");
 
-  const primaryFilters = filters.filter((f) => f.id !== "consumables");
-  const secondaryFilters = filters.filter((f) => f.id === "consumables");
-
-  const filterCss = filters
+  const filterCss = safeFilters
     .filter((f) => f.id !== "all")
     .map(
       (f) =>
-        `.cx-site .thea-services-catalog:has(#thea-catalog-filter-${f.id}:checked) .thea-services-catalog__card:not([data-filter-id="${f.id}"]) { display: none; }`,
+        `.thea-site .thea-services-catalog:has(#thea-catalog-filter-${f.id}:checked) .thea-services-catalog__card:not([data-filter-id="${f.id}"]) { display: none; }`,
     )
     .join("\n");
 
-  function renderFilter(filter: (typeof filters)[number]) {
+  function renderFilter(filter: (typeof safeFilters)[number]) {
     return (
       <span key={filter.id} className="thea-services-catalog__filter-wrap">
         <input
@@ -110,12 +120,13 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
               theaPharmaceuticalMedicinesCatalogDefaults.products.find((p) => p.title === product.title);
             const image = product.image?.trim() || defaultProduct?.image || "";
             const href = product.href?.trim();
-            const filterId = product.filterId || "all";
+            const safeHref = href && isSafeRelativeOrHttpUrl(href) ? href : "";
+            const filterId = safeFilterId(product.filterId || "all");
 
             const media = (
               <div className="thea-services-catalog__media">
                 {image ? (
-                  <img
+                  <Image
                     className="thea-services-catalog__image"
                     src={image}
                     alt={product.title}
@@ -139,11 +150,11 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
               </div>
             );
 
-            if (href) {
+            if (safeHref) {
               return (
                 <a
                   key={productKey}
-                  href={href}
+                  href={safeHref}
                   className="thea-services-catalog__card thea-services-catalog__card--link"
                   data-filter-id={filterId}
                 >

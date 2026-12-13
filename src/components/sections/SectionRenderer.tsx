@@ -15,6 +15,7 @@ import HomeQuickInquirySection from "./home/HomeQuickInquirySection";
 import HomeWhyChooseSection from "./home/HomeWhyChooseSection";
 import GlobalStandardsSection from "./home/Globalstandardsection";
 import ContactBlockSection from "./contact/ContactBlockSection";
+import ContactHeroSection from "./contact/ContactHeroSection";
 import AboutHeroSection from "./about/AboutHeroSection";
 import AboutMissionSection from "./about/AboutMissionSection";
 import AboutLeadershipSection from "./about/AboutLeadershipSection";
@@ -146,8 +147,10 @@ export default function SectionRenderer({
       return <HomeWhyChooseSection content={section.data as never} />;
 
     case "whyChoose":
+      if (pageSlug === "home") return null;
       return <WhyChooseSection content={section.data as never} />;
     case "clientLogos":
+      if (pageSlug === "home") return null;
       return <ClientLogosSection content={section.data as never} />;
     case "cta":
       if (pageSlug === "about") {
@@ -162,7 +165,7 @@ export default function SectionRenderer({
     case "contact":
       return <ContactBlockSection content={section.data as never} />;
     case "contactHero":
-      return null;
+      return <ContactHeroSection content={section.data as never} />;
     case "contactInquiry":
       return (
         <ContactInquirySection
@@ -239,7 +242,7 @@ export default function SectionRenderer({
     case "aboutAdvantage":
       return <AboutAdvantageSection content={section.data as never} />;
     case "aboutValues":
-      return <AboutRegulatorySection content={section.data as never} />;
+      return <AboutValuesSection content={section.data as never} />;
     case "aboutCTA":
       return <AboutCta content={section.data as never} />;
     case "projectsHero":

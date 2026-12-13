@@ -5,14 +5,13 @@ import {
   defaultHeaderActions,
   defaultNavItems,
 } from "@/data/site-defaults";
+import { Suspense } from "react";
 import { getSiteGlobalCached } from "@/lib/content/site-global";
 import ConditionalSiteFooter from "@/components/layout/ConditionalSiteFooter";
 import { type FooterColumn } from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
 import ApplyNowModal from "@/components/apply/ApplyNowModal";
 import HashScrollHandler from "@/components/navigation/HashScrollHandler";
-
-export const dynamic = "force-dynamic";
 
 export default async function MarketingLayout({
   children,
@@ -40,15 +39,17 @@ export default async function MarketingLayout({
     ...((global?.headerActions as Partial<typeof defaultHeaderActions> | undefined) ?? {}),
   };
   return (
-    <div className="owtc-app cx-site">
+    <div className="thea-app thea-site">
       <SiteHeader
         navItems={navItems}
         brandTitle={headerBrand}
         headerActions={headerActions}
       />
-      <main className="cx-site__main">{children}</main>
+      <main className="thea-site__main">{children}</main>
       <HashScrollHandler />
-      <ApplyNowModal content={applyNowModal} />
+      <Suspense fallback={null}>
+        <ApplyNowModal content={applyNowModal} />
+      </Suspense>
       <ConditionalSiteFooter columns={footerColumns} meta={footerMeta} />
     </div>
   );

@@ -5,10 +5,10 @@ type ProjectsHeroContent = z.infer<typeof projectsHeroDataSchema>;
 
 const DEFAULT_EYEBROW = "INSTITUTIONAL PORTFOLIO";
 
-const DEFAULT_TITLE = ["Strategic Digital", "Assets & NFT", "Infrastructure"];
+const DEFAULT_TITLE = ["Healthcare Supply", "Projects &", "Deployments"];
 
 const DEFAULT_DESCRIPTION =
-  "Archiving the evolution of institutional-grade tokenization and distributed ledger deployments across the MENA region.";
+  "Selected healthcare supply and equipment coordination work serving providers across the UAE.";
 
 function normalizeTitleLines(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
@@ -19,38 +19,21 @@ function resolveProjectsHeroContent(content?: ProjectsHeroContent) {
   const cmsTitleLines = normalizeTitleLines(content?.titleLines);
   const cmsDescription = content?.description?.trim() ?? "";
 
-  const hasReferenceTitle =
-    cmsTitleLines.length === 3 &&
-    cmsTitleLines[0] === "Strategic Digital" &&
-    cmsTitleLines[1] === "Assets & NFT" &&
-    cmsTitleLines[2] === "Infrastructure";
-
-  const hasCombinedReferenceTitle =
-    cmsTitleLines.length === 1 &&
-    cmsTitleLines[0].replace(/\s+/g, " ").trim() === DEFAULT_TITLE.join(" ");
-
-  const titleLooksLikeDescription = cmsTitleLines.join(" ").includes("Archiving the evolution");
-  const descriptionLooksLikeTitle =
-    cmsDescription.includes("Strategic Digital") && cmsDescription.includes("Infrastructure");
+  const titleContainsLegacyContent = /digital assets|nft|token|distributed ledger/i.test(
+    cmsTitleLines.join(" "),
+  );
+  const descriptionContainsLegacyContent = /digital assets|nft|token|distributed ledger/i.test(
+    cmsDescription,
+  );
 
   return {
-    eyebrow: content?.eyebrow?.trim() || DEFAULT_EYEBROW,
+    eyebrow: content?.eyebrow?.trim() || "HEALTHCARE PORTFOLIO",
     titleLines:
-      hasReferenceTitle && !titleLooksLikeDescription
-        ? cmsTitleLines
-        : hasCombinedReferenceTitle
-          ? DEFAULT_TITLE
-        : descriptionLooksLikeTitle
-          ? DEFAULT_TITLE
-          : cmsTitleLines.length === 3 && cmsTitleLines[0] !== "Institutional"
-            ? cmsTitleLines
-            : DEFAULT_TITLE,
+      titleContainsLegacyContent || cmsTitleLines.length !== 3
+        ? DEFAULT_TITLE
+        : cmsTitleLines,
     description:
-      titleLooksLikeDescription
-        ? cmsTitleLines.join(" ")
-        : cmsDescription === DEFAULT_DESCRIPTION || cmsDescription.includes("Archiving the evolution")
-          ? cmsDescription || DEFAULT_DESCRIPTION
-          : DEFAULT_DESCRIPTION,
+      descriptionContainsLegacyContent ? DEFAULT_DESCRIPTION : cmsDescription || DEFAULT_DESCRIPTION,
   };
 }
 

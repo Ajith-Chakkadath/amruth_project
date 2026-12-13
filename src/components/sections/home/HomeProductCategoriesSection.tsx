@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { homeProductCategoriesDataSchema } from "@/schemas/sections";
 
@@ -46,7 +47,9 @@ function CategoryCard({ category }: { category: CategoryItem }) {
       className={`thea-products__card thea-products__card--${layout} thea-products__card--${theme}`}
     >
       {category.image?.trim() ? (
-        <img
+        <Image
+          width={800}
+          height={600}
           className="thea-products__card-image"
           src={category.image}
           alt={category.title}

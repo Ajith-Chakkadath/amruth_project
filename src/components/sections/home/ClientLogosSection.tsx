@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { clientLogosDataSchema } from "@/schemas/sections";
 
@@ -29,9 +30,11 @@ export default function ClientLogosSection({ content }: { content: LogosContent 
                 className="flex items-center justify-center p-4 hover:scale-105 transition-transform"
               >
                 {src ? (
-                  <img
+                  <Image
                     src={src}
                     alt={alt}
+                    width={160}
+                    height={48}
                     className="max-h-12 w-auto object-contain pointer-events-none"
                     loading="lazy"
                   />

@@ -8,132 +8,6 @@ import SiteGlobal from "@/models/SiteGlobal";
 import { parseSectionData } from "@/schemas/sections";
 import { z } from "zod";
 import type { PageSection } from "@/types/section";
-import { nanoid } from "nanoid";
-
-function buildHomeSections(): PageSection[] {
-  const defs: Array<{ type: PageSection["type"]; order: number; data: Record<string, unknown> }> = [
-    {
-      type: "hero",
-      order: 0,
-      data: {
-        badge: "ENTERPRISE GRADE INTELLIGENCE",
-        title: ["POWERING", "SECURE", "AND", "FUTURE", "TECHNOLOGY"],
-        description:
-          "Adam Technology L.L.C. delivers high-precision digital infrastructure for the modern era. We architect, secure, and scale enterprise systems with industrial-grade resilience.",
-        primaryAction: { label: "EXPLORE SERVICES", href: "/services" },
-        secondaryAction: { label: "BOOK FREE ADVICE", href: "/contact" },
-        backgroundImage: "/home/hero-building.jpg",
-      },
-    },
-    {
-      type: "intro",
-      order: 1,
-      data: {
-        eyebrow: "About Us",
-        title: ["THE ARCHITECT OF", "ENTERPRISE", "TRUST"],
-        description:
-          "Headquartered in Dubai, Adam Technology L.L.C. stands at the intersection of security and innovation. We provide the sovereign digital foundations that global enterprises rely on.",
-        highlights: [],
-        image: "/home/headquarters.png",
-        more: "",
-        href: "/about",
-        icon: "",
-        expcount: 10,
-      },
-    },
-    {
-      type: "services",
-      order: 2,
-      data: {
-        eyebrow: "OUR CAPABILITIES",
-        title: "CORE PILLARS",
-        description:
-          "Modular solutions designed to scale with the complexity of your operational demands.",
-        backgroundImage: "",
-        cards: [
-          {
-            icon: "security",
-            title: "CYBER SECURITY",
-            description:
-              "Defensive architecture and threat intelligence systems built to withstand the most sophisticated breaches.",
-          },
-          {
-            icon: "online",
-            title: "DATA & CLOUD",
-            description:
-              "High-performance cloud migration and sovereign data warehousing for sensitive enterprise assets.",
-          },
-          {
-            icon: "innovation",
-            title: "SOFTWARE & DEV",
-            description:
-              "Custom enterprise software engineered with a security-first methodology and technical excellence.",
-          },
-          {
-            icon: "corporate",
-            title: "CONSULTING",
-            description:
-              "Strategic advisory and specialized workforce training to foster a culture of technological resilience.",
-          },
-        ],
-      },
-    },
-    {
-      type: "whyChoose",
-      order: 3,
-      data: {
-        title: "",
-        subheading: "",
-        items: [
-          {
-            icon: "ShieldCheck",
-            title: "END-TO-END SECURITY",
-            description:
-              "We don't just 'treat' security; we build it into the DNA of every solution. From physical server security to encrypted application layers, your data remains impenetrable.",
-            tags: ["ENCRYPTION", "ZERO TRUST", "SOVEREIGN CONTROL"],
-          },
-          {
-            icon: "Sparkles",
-            title: "FUTURE-READY TECH",
-            description:
-              "Anticipating the next decade of digital evolution. Our stacks are built for modularity, ensuring you can integrate AI, Blockchain, and Quantum protocols seamlessly.",
-            tags: ["AI-DRIVEN", "EDGE READY", "SCALABLE MESH"],
-          },
-        ],
-      },
-    },
-    {
-      type: "clientLogos",
-      order: 4,
-      data: {
-        eyebrow: "TRUSTED BY INSTITUTIONAL LEADERS",
-        logos: [
-          { src: "", alt: "GLOBAL BANK" },
-          { src: "", alt: "TECH LOGISTICS" },
-          { src: "", alt: "DUBAI URBAN" },
-          { src: "", alt: "GOV SECTOR" },
-          { src: "", alt: "CORE ENERGY" },
-        ],
-      },
-    },
-    {
-      type: "cta",
-      order: 5,
-      data: {
-        title: "SYSTEM DEPLOYMENT STARTS HERE",
-        description: "Secure your digital future with the UAE's premier technical architectural firm.",
-        action: { label: "BOOK CONSULTATION", href: "/contact" },
-      },
-    },
-  ];
-
-  return defs.map((d) => ({
-    id: nanoid(),
-    type: d.type,
-    order: d.order,
-    data: parseSectionData(d.type, d.data) as Record<string, unknown>,
-  }));
-}
 
 const patchBodySchema = z.object({
   title: z.string().min(1).optional(),
@@ -157,37 +31,6 @@ const patchBodySchema = z.object({
 
 type RouteContext = { params: Promise<{ slug: string }> };
 
-function ensureHomeHasSections(sections: PageSection[]): PageSection[] {
-  const defaults = buildHomeSections();
-  const desiredTypes = ["whyChoose", "clientLogos"];
-
-  let next = [...sections];
-  for (const t of desiredTypes) {
-    if (next.some((s) => String(s.type) === t)) continue;
-    const fallback = defaults.find((s) => String(s.type) === t);
-    if (fallback) next.push(fallback);
-  }
-
-  const desiredOrder: Record<string, number> = {
-    hero: 0,
-    intro: 1,
-    services: 2,
-    whyChoose: 3,
-    clientLogos: 4,
-    cta: 5,
-  };
-
-  next = next.map((s) => {
-    const t = String(s.type);
-    if (desiredOrder[t] === undefined) return s;
-    if (s.order === desiredOrder[t]) return s;
-    return { ...s, order: desiredOrder[t] };
-  });
-
-  next.sort((a, b) => a.order - b.order);
-  return next;
-}
-
 export async function GET(_request: Request, context: RouteContext) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -197,55 +40,9 @@ export async function GET(_request: Request, context: RouteContext) {
   const slug = rawSlug.toLowerCase();
   await connectMongo();
 
-  if (slug === "home") {
-    const existingDoc = await Page.findOne({ slug });
-    if (existingDoc) {
-      const nextSections = ensureHomeHasSections(existingDoc.sections as PageSection[]);
-      const nextPublished = ensureHomeHasSections(
-        (existingDoc.publishedSections as PageSection[]) ?? [],
-      );
-
-      const normalizeForCompare = (list: PageSection[]) =>
-        list.map((s) => ({ id: s.id, type: s.type, order: s.order }));
-
-      const currentSections = existingDoc.sections as PageSection[];
-      const currentPublished = (existingDoc.publishedSections as PageSection[]) ?? [];
-
-      const sectionsChanged =
-        JSON.stringify(normalizeForCompare(nextSections)) !==
-        JSON.stringify(normalizeForCompare(currentSections));
-      const publishedChanged =
-        JSON.stringify(normalizeForCompare(nextPublished)) !==
-        JSON.stringify(normalizeForCompare(currentPublished));
-
-      if (sectionsChanged) existingDoc.set("sections", JSON.parse(JSON.stringify(nextSections)));
-      if (publishedChanged)
-        existingDoc.set("publishedSections", JSON.parse(JSON.stringify(nextPublished)));
-      if (sectionsChanged || publishedChanged) await existingDoc.save();
-
-      return jsonData(existingDoc.toObject());
-    }
-  } else {
-    const existing = await Page.findOne({ slug }).lean();
-    if (existing) return jsonData(existing);
-  }
-
-  if (slug !== "home") {
-    return jsonError("not_found", "Page not found", 404);
-  }
-
-  const created = await Page.create({
-    slug: "home",
-    title: "Home",
-    status: "draft",
-    sections: buildHomeSections(),
-    publishedSections: [],
-    seoTitle: "THEA Medical Store | Medical Supplies & Equipment",
-    seoDescription:
-      "THEA Medical Store delivers premium pharmaceutical products and cutting-edge medical equipment solutions for healthcare providers across the UAE.",
-  });
-
-  return jsonData(created.toObject());
+  const existing = await Page.findOne({ slug }).lean();
+  if (!existing) return jsonError("not_found", "Page not found", 404);
+  return jsonData(existing);
 }
 
 export async function PATCH(request: Request, context: RouteContext) {

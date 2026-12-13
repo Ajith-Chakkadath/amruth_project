@@ -55,12 +55,12 @@ export const defaultFooterMeta = {
 };
 
 export const defaultApplyNowModal = {
-  panelTitle: "Unlock Your Potential",
+  panelTitle: "Request Medical Supply Support",
   panelDescription:
-    "Join a global community of innovators and business leaders in Dubai's premier business hub.",
-  panelHighlights: ["Elite Faculty", "Global Network", "Startup Incubator"],
+    "Share your procurement or equipment requirement and our team will follow up.",
+  panelHighlights: ["MOHAP Certified", "UAE Distribution", "Clinical Support"],
   formTitle: "Request Information",
-  formDescription: "Fill in the details below to receive a personalized program consultation.",
+  formDescription: "Fill in the details below to receive support from THEA Medical Store.",
   fullNameLabel: "FULL NAME",
   fullNamePlaceholder: "Enter your full name",
   phoneLabel: "PHONE NUMBER",
@@ -70,11 +70,11 @@ export const defaultApplyNowModal = {
   cityLabel: "SELECT CITY",
   cityPlaceholder: "Choose City",
   cityOptions: ["Dubai", "Abu Dhabi", "Sharjah"],
-  experienceLabel: "EXPERIENCE",
-  experiencePlaceholder: "Years of Experience",
-  experienceOptions: ["0-2 Years", "3-5 Years", "6-10 Years", "10+ Years"],
+  experienceLabel: "REQUEST URGENCY",
+  experiencePlaceholder: "Choose urgency",
+  experienceOptions: ["Standard", "Priority", "Urgent"],
   messageLabel: "MESSAGE (OPTIONAL)",
-  messagePlaceholder: "Tell us about your career goals...",
+  messagePlaceholder: "Tell us about your medical supply requirements...",
   customFields: [] as Array<{
     label: string;
     placeholder: string;
@@ -82,7 +82,7 @@ export const defaultApplyNowModal = {
   }>,
   termsText: "I agree to the Terms of Service and Privacy Policy.",
   marketingConsentText: "I consent to receive promotional offers and communication via email and SMS.",
-  submitLabel: "ENROLL NOW",
+  submitLabel: "SUBMIT REQUEST",
 };
 
 /** Site-wide SEO fallbacks (admin Site Global + metadata). */
@@ -137,4 +137,3 @@ export const defaultPageSeoBySlug: Record<
       "Explore THEA Medical Store partnerships and healthcare supply deployments serving providers across the UAE.",
   },
 };
-

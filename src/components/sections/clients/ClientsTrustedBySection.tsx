@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { clientsTrustedByDataSchema } from "@/schemas/sections";
 import { theaClientsTrustedByDefaults } from "@/data/thea-clients-sections";
@@ -23,7 +24,7 @@ export default function ClientsTrustedBySection({ content }: { content: Content 
             return (
               <li key={`${alt}-${index}`} className="thea-clients-trusted__logo-item">
                 {src ? (
-                  <img
+                  <Image
                     src={src}
                     alt={alt}
                     className="thea-clients-trusted__logo-image"

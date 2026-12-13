@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { homeAboutDataSchema } from "@/schemas/sections";
 
@@ -34,7 +35,7 @@ export default function HomeAboutSection({
           <div className="thea-about__media">
             <div className="thea-about__frame">
               {image ? (
-                <img
+                <Image
                   className="thea-about__image"
                   src={image}
                   alt={`${title} — THEA Medical Store`}

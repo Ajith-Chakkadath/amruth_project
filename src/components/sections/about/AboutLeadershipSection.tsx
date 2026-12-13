@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutLeadershipDataSchema } from "@/schemas/sections";
 import { theaAboutLeadershipDefaults } from "@/data/thea-about-sections";
@@ -28,10 +29,10 @@ export default function AboutLeadershipSection({ content }: { content: AboutLead
             <article key={member.name} className="thea-about-leader">
               <div className="thea-about-leader__media">
                 {member.image?.trim() ? (
-                  <img
+                  <Image
                     className="thea-about-leader__image"
                     src={member.image}
-                    alt=""
+                    alt={member.name}
                     width={320}
                     height={380}
                     decoding="async"

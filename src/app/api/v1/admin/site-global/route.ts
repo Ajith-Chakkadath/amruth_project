@@ -24,6 +24,9 @@ export async function PATCH(request: Request) {
   if (!session?.user?.id) {
     return jsonError("unauthorized", "Sign in required", 401);
   }
+  if (session.user.role !== "admin") {
+    return jsonError("forbidden", "Administrator access required", 403);
+  }
   let body: unknown;
   try {
     body = await request.json();

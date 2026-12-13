@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { servicesCapabilityCardsDataSchema } from "@/schemas/sections";
 import { theaServicesCapabilityCardsDefaults } from "@/data/thea-services-sections";
@@ -18,14 +19,15 @@ export default function ServicesCapabilityCardsSection({ content }: { content: C
               (item) => item.title === card.title,
             );
             const image = card.image?.trim() || defaultCard?.image || "";
+            const imageSrc = image.startsWith("/") ? image.split("?", 1)[0] : image;
 
             return (
               <article key={card.title} className="thea-services-cards__card">
                 <div className="thea-services-cards__media">
-                  {image ? (
-                    <img
+                  {imageSrc ? (
+                    <Image
                       className="thea-services-cards__image"
-                      src={image}
+                      src={imageSrc}
                       alt={card.title}
                       width={400}
                       height={260}

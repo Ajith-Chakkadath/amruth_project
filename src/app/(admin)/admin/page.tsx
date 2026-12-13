@@ -18,7 +18,7 @@ export default async function AdminDashboardPage() {
   return (
     <div className="admin-shell admin-dashboard">
       <nav className="admin-nav admin-dashboard__nav">
-        <strong className="admin-dashboard__brand">ADAM CONTROL</strong>
+        <strong className="admin-dashboard__brand">THEA CONTROL</strong>
         <div className="admin-dashboard__nav-links">
           <Link href="/">View site</Link>
           <Link href="/admin/site-global">Site global</Link>
@@ -27,7 +27,7 @@ export default async function AdminDashboardPage() {
       </nav>
       <div className="admin-card admin-dashboard__card">
         <header className="admin-dashboard__header">
-          <p className="admin-dashboard__eyebrow">PROTOCOL CONTROL</p>
+          <p className="admin-dashboard__eyebrow">CONTENT CONTROL</p>
           <h1 className="admin-dashboard__title">
             <span>ADMIN</span>
             <span>SECURELY</span>

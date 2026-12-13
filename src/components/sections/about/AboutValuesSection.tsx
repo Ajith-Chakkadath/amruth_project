@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutValuesDataSchema } from "@/schemas/sections";
 import * as Icons from "lucide-react";
@@ -11,7 +12,7 @@ export default function AboutValuesSection({ content }: { content: AboutValuesCo
     titleText.includes("\n") ? titleText : titleText.replace(/\s+and\s+/i, " AND\n");
   const leadText =
     (content.description ?? "").trim() ||
-    "ADAM TECHNOLOGY L.L.C. operates under strict regulatory frameworks, ensuring global compliance and institutional security standards.";
+    "THEA Medical Store operates under strict healthcare and supply standards, supporting dependable service for providers across the UAE.";
   const reach = content.reach ?? {
     title: "GLOBAL REACH",
     image: "/home/headquarters.png",
@@ -49,9 +50,9 @@ export default function AboutValuesSection({ content }: { content: AboutValuesCo
 
         <article className="about-values__reach">
           <div className="about-values__reach-image-wrap">
-            <img
+            <Image
               src={reach.image}
-              alt=""
+              alt={reach.title}
               width={420}
               height={320}
               className="about-values__reach-image"

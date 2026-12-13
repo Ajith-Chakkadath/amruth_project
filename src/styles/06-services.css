@@ -1,0 +1,436 @@
+/* -------------------------------------------------------------------------- */
+/* Services & Licensing — institutional luxury fintech                         */
+/* -------------------------------------------------------------------------- */
+
+.sl-licensing {
+  --sl-navy: #061225;
+  --sl-gray: #f3f3f3;
+  --sl-border: #d9d9d9;
+  --sl-black: #000000;
+  --sl-muted: rgba(0, 0, 0, 0.52);
+  --sl-font-display: var(--font-montserrat), var(--font-sans);
+  --sl-font-body: var(--font-inter), var(--font-sans);
+}
+
+.thea-site .sl-licensing .section-shell {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* Hero */
+.sl-licensing__hero-band {
+  background: #FAF9FC;
+  padding: clamp(64px, 8vw, 96px) 0 clamp(56px, 7vw, 72px);
+}
+
+.sl-licensing__hero {
+  max-width: min(52ch, 48%);
+}
+
+.sl-licensing__eyebrow {
+  margin: 0 0 24px;
+  font-family: var(--sl-font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.sl-licensing__title {
+  margin: 0;
+  font-family: var(--sl-font-display);
+  font-size: clamp(2.75rem, 5.8vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--sl-black);
+}
+
+.sl-licensing__title span {
+  display: block;
+}
+
+.sl-licensing__lede {
+  margin: clamp(28px, 3.5vw, 40px) 0 0;
+  max-width: 44ch;
+  font-family: var(--sl-font-body);
+  font-size: clamp(16px, 1vw, 20px);
+  line-height: 1.65;
+  color: #43474E;
+}
+
+/* Institutional reliability band */
+.sl-licensing__reliability {
+  background: #000613;
+  padding: clamp(56px, 7vw, 88px) 0;
+}
+
+.sl-licensing__reliability-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+  align-items: center;
+}
+
+.sl-licensing__reliability-title {
+  margin: 0;
+  font-family: var(--sl-font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.sl-licensing__reliability-divider {
+  width: clamp(64px, 10vw, 140px);
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+}
+
+.sl-licensing__reliability-text {
+  margin: 0;
+  max-width: 38ch;
+  justify-self: end;
+  font-family: var(--sl-font-body);
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.75;
+  color: #94A3B8;
+}
+
+/* Service cards */
+.sl-licensing__cards-band {
+  background: #F4F3F6;
+  padding: clamp(64px, 8vw, 88px) 0 clamp(64px, 8vw, 88px);
+}
+
+.sl-licensing__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  
+  background: #ffffff;
+}
+
+.sl-licensing__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100%;
+  padding: clamp(36px, 4.5vw, 52px) clamp(32px, 4vw, 48px);
+  border-right: 1px solid var(--sl-border);
+  transition: background-color 220ms ease;
+}
+
+.sl-licensing__card:last-child {
+  border-right: none;
+}
+
+.sl-licensing__card:hover {
+  background: #fafafa;
+}
+
+.sl-licensing__card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 28px;
+  color: var(--sl-black);
+}
+
+.sl-licensing__card-icon-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.sl-licensing__card-title {
+  margin: 0 0 16px;
+  font-family: var(--sl-font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--sl-black);
+}
+
+.sl-licensing__card-text {
+  margin: 0;
+  flex: 1;
+  max-width: 38ch;
+  font-family: var(--sl-font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--sl-muted);
+}
+
+.sl-licensing__card-link {
+  margin-top: clamp(28px, 3.5vw, 40px);
+  font-family: var(--sl-font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: #000613;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  color: var(--sl-black);
+  transition: opacity 170ms ease;
+}
+
+.sl-licensing__card-link:hover,
+.sl-licensing__card-link:focus-visible {
+  opacity: 0.65;
+}
+
+/* Licensing registry */
+.sl-licensing__registry {
+  background: #ffffff;
+  padding: clamp(64px, 8vw, 96px) 0 clamp(32px, 4vw, 48px);
+}
+
+.sl-licensing__registry-header {
+  margin-bottom: clamp(32px, 4vw, 44px);
+}
+
+.sl-licensing__registry-title {
+  margin: 0;
+  display: inline-block;
+  font-family: var(--sl-font-display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sl-black);
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.sl-licensing__registry-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  height: 3px;
+  background: var(--sl-black);
+}
+
+.sl-licensing__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  
+}
+
+.sl-licensing__table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-family: var(--sl-font-body);
+  font-size: 13px;
+}
+
+.sl-licensing__table thead {
+  background: #0A1F44;
+}
+
+.sl-licensing__table th {
+  padding: 16px 20px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.sl-licensing__table tbody tr {
+  
+  transition: background-color 180ms ease;
+}
+
+.sl-licensing__table tbody tr:nth-child(even) {
+  background: var(--sl-gray);
+}
+
+.sl-licensing__table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.sl-licensing__table td {
+  padding: clamp(20px, 2.5vw, 28px) 20px;
+  color: #000613;
+  vertical-align: middle;
+}
+
+.sl-licensing__cell-license {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  color: #000613;
+}
+
+.sl-licensing__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  padding: 6px 14px;
+  border-radius: 2px;
+  background: var(--sl-black);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.sl-licensing__compliance {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: clamp(24px, 3vw, 32px);
+  padding: clamp(24px, 3vw, 32px) clamp(28px, 3.5vw, 40px);
+  border: 1px solid var(--sl-border);
+  background: var(--sl-gray);
+  overflow: hidden;
+}
+
+.sl-licensing__compliance-text {
+  margin: 0;
+  max-width: min(72ch, calc(100% - 80px));
+  font-family: var(--sl-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #43474E;
+  text-decoration: none;
+  display: block;
+}
+
+.sl-licensing__compliance-watermark {
+  position: absolute;
+  right: clamp(20px, 3vw, 36px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  color: rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.sl-licensing__compliance-icon {
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
+}
+
+@media (max-width: 1023px) {
+  .sl-licensing__hero {
+    max-width: 100%;
+  }
+
+  .sl-licensing__reliability-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    text-align: left;
+  }
+
+  .sl-licensing__reliability-divider {
+    width: 64px;
+    justify-self: start;
+  }
+
+  .sl-licensing__reliability-text {
+    justify-self: start;
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .sl-licensing__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .sl-licensing__card {
+    border-right: none;
+    border-bottom: 1px solid var(--sl-border);
+  }
+
+  .sl-licensing__card:last-child {
+    border-bottom: none;
+  }
+
+  .sl-licensing__table th,
+  .sl-licensing__table td {
+    padding-inline: 14px;
+  }
+
+  .sl-licensing__compliance-text {
+    max-width: 100%;
+    padding-right: 56px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sl-licensing__hero {
+    max-width: min(52ch, 52%);
+  }
+
+  .sl-licensing__title {
+    font-size: clamp(3.25rem, 4.8vw, 5.25rem);
+  }
+
+  .sl-licensing__lede {
+    font-size: clamp(17px, 1.05vw, 19px);
+    line-height: 1.7;
+  }
+}
+
+@media (min-width: 1400px) {
+  .sl-licensing__hero {
+    max-width: 580px;
+  }
+
+  .sl-licensing__title {
+    font-size: clamp(3.75rem, 4.8vw, 5.5rem);
+    line-height: 1.02;
+  }
+
+  .sl-licensing__lede {
+    font-size: 19px;
+    line-height: 1.7;
+    max-width: 46ch;
+  }
+
+  .sl-licensing__reliability-title {
+    font-size: 2.85rem;
+  }
+
+  .sl-licensing__card {
+    padding: 52px 48px 48px;
+  }
+
+  .sl-licensing__card-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .sl-licensing__title {
+    font-size: clamp(4rem, 4.5vw, 5.75rem);
+    line-height: 1.02;
+  }
+
+  .sl-licensing__lede {
+    font-size: 20px;
+    line-height: 1.75;
+    max-width: 48ch;
+  }
+}
+

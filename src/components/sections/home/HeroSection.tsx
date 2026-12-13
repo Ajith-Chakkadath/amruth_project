@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { heroDataSchema } from "@/schemas/sections";
 import HeroMedicalVisual from "./HeroMedicalVisual";
 
@@ -15,7 +16,7 @@ const LEGACY_HERO_IMAGES = new Set([
 function resolveHeroImage(src?: string) {
   const trimmed = src?.trim() ?? "";
   if (!trimmed || LEGACY_HERO_IMAGES.has(trimmed)) {
-    return null;
+    return "/home/thea medical.png";
   }
   return trimmed;
 }
@@ -50,36 +51,51 @@ function ShieldIcon() {
 
 export default function HeroSection({
   content,
+  pageSlug,
   anchorId,
 }: {
   content: HeroContent;
   pageSlug?: string;
   anchorId?: string;
 }) {
-  const customImage = resolveHeroImage(content.backgroundImage);
+  const heroContent: HeroContent = pageSlug === "home"
+    ? {
+        badge: "MOHAP CERTIFIED MEDICAL SUPPLIER",
+        title: ["Reliable Medical", "Supplies &", "Equipment", "Solutions"],
+        description:
+          "Delivering clinical excellence through premium pharmaceutical products and cutting-edge medical equipment solutions tailored for modern healthcare providers.",
+        primaryAction: { label: "Contact Us", href: "/contact" },
+        secondaryAction: { label: "View Catalog", href: "/products" },
+        backgroundImage: "/home/thea medical.png",
+        overlayLabel: "99.9%",
+        overlayText: "Accuracy in medical supply distribution across UAE.",
+      }
+    : content;
+
+  const customImage = resolveHeroImage(heroContent.backgroundImage);
 
   const badge =
-    typeof content.badge === "string" && content.badge.trim() !== ""
-      ? content.badge
+    typeof heroContent.badge === "string" && heroContent.badge.trim() !== ""
+      ? heroContent.badge
       : "MOHAP CERTIFIED MEDICAL SUPPLIER";
 
   const titleLines =
-    Array.isArray(content.title) && content.title.length > 0
-      ? content.title
+    Array.isArray(heroContent.title) && heroContent.title.length > 0
+      ? heroContent.title
       : ["Reliable Medical", "Supplies &", "Equipment", "Solutions"];
 
   const description =
-    typeof content.description === "string" && content.description.trim() !== ""
-      ? content.description
+    typeof heroContent.description === "string" && heroContent.description.trim() !== ""
+      ? heroContent.description
       : "Delivering clinical excellence through premium pharmaceutical products and cutting-edge medical equipment solutions tailored for modern healthcare providers.";
 
-  const statValue = content.overlayLabel?.trim() || "99.9%";
+  const statValue = heroContent.overlayLabel?.trim() || "99.9%";
   const statText =
-    content.overlayText?.trim() ||
+    heroContent.overlayText?.trim() ||
     "Accuracy in medical supply distribution across UAE.";
 
-  const primaryLabel = content.primaryAction?.label?.trim() || "Contact Us";
-  const secondaryLabel = content.secondaryAction?.label?.trim() || "View Catalog";
+  const primaryLabel = heroContent.primaryAction?.label?.trim() || "Contact Us";
+  const secondaryLabel = heroContent.secondaryAction?.label?.trim() || "View Catalog";
   const heroImageAlt = titleLines.join(" ").replace(/\s+/g, " ").trim();
 
   return (
@@ -103,13 +119,13 @@ export default function HeroSection({
             <div className="thea-hero__actions">
               <a
                 className="thea-hero__btn thea-hero__btn--primary"
-                href={content.primaryAction.href}
+                href={heroContent.primaryAction.href}
               >
                 {primaryLabel}
               </a>
               <a
                 className="thea-hero__btn thea-hero__btn--secondary"
-                href={content.secondaryAction.href}
+                href={heroContent.secondaryAction.href}
               >
                 {secondaryLabel}
               </a>
@@ -120,14 +136,13 @@ export default function HeroSection({
             <div className="thea-hero__card">
               <div className="thea-hero__card-surface">
                 {customImage ? (
-                  <img
+                  <Image
                     className="thea-hero__image"
                     src={customImage}
                     alt={heroImageAlt || "Premium medical supplies and clinical equipment"}
                     width={584}
                     height={584}
-                    decoding="async"
-                    fetchPriority="high"
+                    priority
                   />
                 ) : (
                   <HeroMedicalVisual />

@@ -12,6 +12,9 @@ export async function POST(_request: Request, context: RouteContext) {
   if (!session?.user?.id) {
     return jsonError("unauthorized", "Sign in required", 401);
   }
+  if (session.user.role !== "admin") {
+    return jsonError("forbidden", "Administrator access required", 403);
+  }
   const { slug: rawSlug } = await context.params;
   const slug = rawSlug.toLowerCase();
   await connectMongo();

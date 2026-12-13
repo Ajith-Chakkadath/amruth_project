@@ -4,6 +4,7 @@ import { jsonData, jsonError } from "@/lib/api-response";
 import { connectMongo } from "@/lib/mongoose";
 import ContactLead from "@/models/ContactLead";
 import { env } from "@/env";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ValidationRules } from "@/lib/validation";
 
 const bodySchema = z.object({
@@ -23,15 +24,17 @@ const bodySchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, ValidationRules.phone.required)
-    .refine((value) => /^\+?[0-9]+$/.test(value) && !value.slice(1).includes("+"), {
+    .optional()
+    .or(z.literal(""))
+    .refine((value) => !value || /^\+?[0-9]+$/.test(value) && !value.slice(1).includes("+"), {
       message: ValidationRules.phone.pattern,
     })
     .refine((value) => {
+      if (!value) return true;
       const digits = value.replace(/^\+/, "");
       return digits.length >= 8 && digits.length <= 15;
     }, ValidationRules.phone.digits)
-    .regex(ValidationRules.phone.regex, ValidationRules.phone.invalid),
+    .refine((value) => !value || ValidationRules.phone.regex.test(value), ValidationRules.phone.invalid),
   company: z
     .string()
     .trim()
@@ -52,7 +55,29 @@ const bodySchema = z.object({
     .max(1000, ValidationRules.message.max),
 });
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(request: Request) {
+  const limit = checkRateLimit(`contact:${getClientIp(request)}`, {
+    limit: 5,
+    windowMs: 60 * 1000,
+  });
+  if (!limit.allowed) {
+    return jsonError(
+      "rate_limited",
+      "Too many requests. Please try again later.",
+      429,
+      { retryAfterSeconds: limit.retryAfterSeconds },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -76,21 +101,27 @@ export async function POST(request: Request) {
     message: parsed.data.message,
   });
 
-  if (env.RESEND_API_KEY && env.CONTACT_TO_EMAIL) {
+  if (env.RESEND_API_KEY && env.CONTACT_TO_EMAIL && env.CONTACT_FROM_EMAIL) {
     try {
       const resend = new Resend(env.RESEND_API_KEY);
-      const from =
-        process.env.CONTACT_FROM_EMAIL?.trim() || "OWTC Contact <onboarding@resend.dev>";
+      const escaped = {
+        name: escapeHtml(parsed.data.name),
+        email: escapeHtml(parsed.data.email),
+        phone: escapeHtml(parsed.data.phone || "-"),
+        company: escapeHtml(parsed.data.company || "-"),
+        inquiryType: escapeHtml(parsed.data.inquiryType || "-"),
+        message: escapeHtml(parsed.data.message),
+      };
       await resend.emails.send({
-        from,
+        from: env.CONTACT_FROM_EMAIL,
         to: env.CONTACT_TO_EMAIL,
         subject: `Website contact from ${parsed.data.name}`,
         html: `
-          <p><strong>From:</strong> ${parsed.data.name} &lt;${parsed.data.email}&gt;</p>
-          <p><strong>Phone:</strong> ${parsed.data.phone || "-"}</p>
-          <p><strong>Company:</strong> ${parsed.data.company || "-"}</p>
-          <p><strong>Inquiry Type:</strong> ${parsed.data.inquiryType || "-"}</p>
-          <p>${parsed.data.message.replace(/</g, "&lt;")}</p>
+          <p><strong>From:</strong> ${escaped.name} &lt;${escaped.email}&gt;</p>
+          <p><strong>Phone:</strong> ${escaped.phone}</p>
+          <p><strong>Company:</strong> ${escaped.company}</p>
+          <p><strong>Inquiry Type:</strong> ${escaped.inquiryType}</p>
+          <p>${escaped.message}</p>
         `,
       });
     } catch (e) {

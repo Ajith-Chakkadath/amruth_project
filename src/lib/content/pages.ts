@@ -60,63 +60,12 @@ function pageToPublicView(
       : page.sections;
 
   let effectiveSections = toPlainSections(source);
-  const slugOrder =
-    page.slug === "home"
-      ? {
-          hero: 0,
-          homeAbout: 1,
-          homeServicesGrid: 2,
-          homeProductCategories: 3,
-          homeWhyChoose: 4,
-          homeTrustedBy: 5,
-          homeQuickInquiry: 6,
-        }
-      : page.slug === "about"
-        ? {
-            aboutHero: 0,
-            aboutMission: 1,
-            aboutRegulatory: 2,
-            aboutLeadership: 3,
-            aboutInquiry: 4,
-          }
-        : page.slug === "services"
-          ? {
-              servicesPageHero: 0,
-              servicesCapabilityCards: 1,
-              servicesSpecialized: 2,
-              servicesProductCatalog: 3,
-              servicesRegulatory: 4,
-            }
-          : page.slug === "products"
-            ? {
-                productsCatalogShowcase: 0,
-              }
-            : page.slug === "product-detail"
-              ? {
-                  servicesProductCatalog: 0,
-                  productsFooter: 1,
-                }
-          : page.slug === "clients"
-            ? {
-                clientsPageHero: 0,
-                clientsSectors: 1,
-                clientsCompliance: 2,
-                clientsTrustedBy: 3,
-                clientsPartnerCta: 4,
-              }
-            : null;
-
-  if (slugOrder) {
-    const orderMap = slugOrder as unknown as Record<string, number>;
-    effectiveSections = effectiveSections
-      .map((s) => {
-        const t = normalizeSectionType(String(s.type));
-        if (orderMap[t] === undefined) return null;
-        return { ...s, type: t, order: orderMap[t] };
-      })
-      .filter((s): s is PageSection => s !== null)
-      .sort((a, b) => a.order - b.order);
-  }
+  effectiveSections = effectiveSections
+    .map((s) => ({
+      ...s,
+      type: normalizeSectionType(String(s.type)) as PageSection["type"],
+    }))
+    .sort((a, b) => a.order - b.order);
   return {
     slug: page.slug,
     title: page.title,
@@ -168,6 +117,7 @@ export async function getPageDraftView(slug: string): Promise<PublicPageView | n
 
 export async function resolvePageForRequest(slugIn: string): Promise<PublicPageView | null> {
   const slug = slugIn.toLowerCase();
+  if (slug === "projects") return null;
   const { isEnabled } = await draftMode();
   if (isEnabled) {
     const d = await getPageDraftView(slug);

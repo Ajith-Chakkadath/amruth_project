@@ -1,0 +1,111 @@
+/* THEA — cross-page responsive (mobile / laptop / desktop)                     */
+/* -------------------------------------------------------------------------- */
+
+.thea-app.thea-site {
+  overflow-x: clip;
+}
+
+.thea-site img,
+.thea-site video {
+  max-width: 100%;
+  height: auto;
+}
+
+.thea-site [class*="__shell"] {
+  box-sizing: border-box;
+}
+
+.thea-site [class*="__inner"],
+.thea-site [class*="__grid"],
+.thea-site [class*="__body"],
+.thea-site [class*="__copy"] {
+  min-width: 0;
+}
+
+/* Tablet landscape / small laptop (max 1024px) */
+@media (max-width: 1024px) {
+  .thea-site .thea-header--thea .site-header__inner,
+  .thea-site .site-header--thea .site-header__inner {
+    gap: 12px !important;
+  }
+
+  .thea-site .site-header--thea .site-nav--center {
+    gap: clamp(14px, 2vw, 22px) !important;
+  }
+
+  .thea-site .thea-products-showcase__header {
+    max-width: none;
+  }
+
+  .thea-site .thea-products-showcase__title {
+    max-width: none;
+  }
+
+  .thea-site .thea-products-showcase__quality {
+    gap: 16px;
+  }
+
+  .thea-site .thea-products-showcase__quality-certs {
+    gap: 12px 16px;
+  }
+
+  .thea-site .thea-clients-hero__description {
+    max-width: none;
+  }
+
+  .thea-site .thea-services-hero__description {
+    max-width: none;
+  }
+
+  .thea-site .thea-about-hero__description {
+    max-width: none;
+  }
+
+  .thea-site .thea-services-regulatory__table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .thea-site .thea-about-inquiry__map-marker {
+    max-width: min(280px, calc(100% - 24px));
+    padding: 10px 12px;
+  }
+}
+
+/* Tablet portrait (max 768px) */
+@media (max-width: 768px) {
+  .thea-site .thea-products-showcase__quality-certs {
+    justify-content: flex-start;
+  }
+
+  .thea-site .thea-products-showcase__quality-certs span {
+    font-size: clamp(12px, 3.2vw, 16px);
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .thea-site .thea-hero__title {
+    letter-spacing: 0.02em;
+  }
+
+  .thea-site .thea-hero__stat {
+    left: -12px;
+    max-width: min(170px, 70%);
+  }
+
+  .thea-site .thea-products-showcase__badge,
+  .thea-site .thea-clients-hero__badge,
+  .thea-site .thea-services-hero__badge {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .thea-site .thea-products-showcase__quality-copy h3 {
+    font-size: clamp(1.1rem, 5vw, 1.35rem);
+  }
+
+  .thea-site .thea-clients-trusted__title {
+    letter-spacing: 0.08em;
+  }
+}
+

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutRegulatoryDataSchema } from "@/schemas/sections";
 import { theaAboutRegulatoryDefaults } from "@/data/thea-about-sections";
@@ -33,9 +34,11 @@ export default function AboutRegulatorySection({ content }: { content: AboutRegu
               <div className="thea-about-regulatory__logo-card">
                 <div className="thea-about-regulatory__logo-mount">
                   {mohapLogo ? (
-                    <img
+                    <Image
                       src={mohapLogo}
                       alt="MOHAP certification"
+                      width={108}
+                      height={108}
                       className="thea-about-regulatory__logo"
                     />
                   ) : (

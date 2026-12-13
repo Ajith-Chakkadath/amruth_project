@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { servicesSpecializedDataSchema } from "@/schemas/sections";
 import { theaServicesSpecializedDefaults } from "@/data/thea-services-sections";
@@ -42,12 +43,13 @@ function ImageTile({ tile }: { tile: Tile }) {
   const image =
     tile.image?.trim() ||
     (theaServicesSpecializedDefaults.tiles.find((t) => t.variant === "image")?.image ?? "");
+  const imageSrc = normalizeAssetPath(image);
   return (
     <article className="thea-services-specialized__tile thea-services-specialized__tile--image">
-      {image ? (
-        <img
+      {imageSrc ? (
+        <Image
           className="thea-services-specialized__tile-photo"
-          src={image}
+          src={imageSrc}
           alt="Laboratory test tubes and clinical samples"
           width={400}
           height={520}
@@ -66,6 +68,7 @@ function BrandTile({ tile }: { tile: Tile }) {
   const image =
     tile.image?.trim() ||
     (theaServicesSpecializedDefaults.tiles.find((t) => t.variant === "brand")?.image ?? "");
+  const imageSrc = normalizeAssetPath(image);
   const useCustomBrandArt = image ? !isDefaultBrandLogo(image) : false;
   const brandAlt = tile.brandLine?.trim()
     ? `${tile.brandLine.trim()} logo`
@@ -76,9 +79,9 @@ function BrandTile({ tile }: { tile: Tile }) {
       <article
         className="thea-services-specialized__tile thea-services-specialized__tile--brand thea-services-specialized__tile--brand-art"
       >
-        <img
+        <Image
           className="thea-services-specialized__tile-photo"
-          src={image}
+          src={imageSrc}
           alt={brandAlt}
           width={400}
           height={520}
@@ -91,10 +94,10 @@ function BrandTile({ tile }: { tile: Tile }) {
 
   return (
     <article className="thea-services-specialized__tile thea-services-specialized__tile--brand">
-      {image ? (
-        <img
+      {imageSrc ? (
+        <Image
           className="thea-services-specialized__brand-logo thea-services-specialized__brand-logo--mono"
-          src={image}
+          src={imageSrc}
           alt={brandAlt}
           width={80}
           height={80}

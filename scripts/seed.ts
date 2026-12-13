@@ -222,13 +222,18 @@ async function main() {
   await mongoose.connect(uri);
   console.log("Connected to MongoDB");
 
-  const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD ?? "AdminChangeMe!", 12);
+  const adminPassword = process.env.ADMIN_PASSWORD?.trim();
+  if (!adminPassword) {
+    throw new Error("ADMIN_PASSWORD is required to seed the admin account");
+  }
+  const passwordHash = await bcrypt.hash(adminPassword, 12);
+  const adminEmail = process.env.ADMIN_EMAIL ?? "admin@theamedical.ae";
   await User.findOneAndUpdate(
-    { email: "admin@theamedical.ae" },
-    { $set: { email: "admin@theamedical.ae", passwordHash } },
+    { email: adminEmail },
+    { $set: { email: adminEmail, passwordHash, role: "admin" } },
     { upsert: true },
   );
-  console.log("Admin user: admin@theamedical.ae /", process.env.ADMIN_PASSWORD ?? "AdminChangeMe!");
+  console.log("Admin user:", adminEmail);
 
   await SiteGlobal.findOneAndUpdate(
     { key: "default" },

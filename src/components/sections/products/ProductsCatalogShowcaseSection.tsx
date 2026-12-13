@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { z } from "zod";
 import type { productsCatalogShowcaseDataSchema } from "@/schemas/sections";
@@ -65,7 +66,9 @@ export default function ProductsCatalogShowcaseSection({ content }: { content: C
           <article id="pharmaceuticals" className="thea-products-showcase__card thea-products-showcase__card--featured">
             <div className="thea-products-showcase__media">
               {featured.image ? (
-                <img src={featured.image} alt="" className="thea-products-showcase__image" />
+                <Image src={featured.image} alt={featured.title} width={800}
+                height={600}
+                className="thea-products-showcase__image" />
               ) : (
                 <div className="thea-products-showcase__image-placeholder" aria-hidden="true" />
               )}
@@ -82,7 +85,9 @@ export default function ProductsCatalogShowcaseSection({ content }: { content: C
           <article id="equipment" className="thea-products-showcase__card thea-products-showcase__card--equipment">
             <div className="thea-products-showcase__media">
               {equipment.image ? (
-                <img src={equipment.image} alt="" className="thea-products-showcase__image" />
+                <Image src={equipment.image} alt={equipment.title} width={800}
+                height={600}
+                className="thea-products-showcase__image" />
               ) : (
                 <div className="thea-products-showcase__image-placeholder thea-products-showcase__image-placeholder--teal" aria-hidden="true" />
               )}
@@ -99,7 +104,9 @@ export default function ProductsCatalogShowcaseSection({ content }: { content: C
           <article id="surgical" className="thea-products-showcase__card thea-products-showcase__card--surgical">
             <div className="thea-products-showcase__media">
               {surgical.image ? (
-                <img src={surgical.image} alt="" className="thea-products-showcase__image" />
+                <Image src={surgical.image} alt={surgical.title} width={800}
+                height={600}
+                className="thea-products-showcase__image" />
               ) : (
                 <div className="thea-products-showcase__image-placeholder" aria-hidden="true" />
               )}
@@ -113,7 +120,9 @@ export default function ProductsCatalogShowcaseSection({ content }: { content: C
           <article id="consumables" className="thea-products-showcase__card thea-products-showcase__card--consumables">
             <div className="thea-products-showcase__media">
               {consumables.image ? (
-                <img src={consumables.image} alt="" className="thea-products-showcase__image" />
+                <Image src={consumables.image} alt={consumables.title} width={800}
+                height={600}
+                className="thea-products-showcase__image" />
               ) : (
                 <div className="thea-products-showcase__image-placeholder" aria-hidden="true" />
               )}
@@ -131,7 +140,9 @@ export default function ProductsCatalogShowcaseSection({ content }: { content: C
         <article className="thea-products-showcase__banner">
           <div className="thea-products-showcase__banner-media">
             {secondaryBanner.image ? (
-              <img src={secondaryBanner.image} alt="" className="thea-products-showcase__image" />
+              <Image src={secondaryBanner.image} alt={secondaryBanner.title} width={800}
+                height={600}
+                className="thea-products-showcase__image" />
             ) : (
               <div className="thea-products-showcase__image-placeholder thea-products-showcase__image-placeholder--navy" aria-hidden="true" />
             )}

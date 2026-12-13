@@ -29,7 +29,7 @@ export const theaServicesCapabilityCardsDefaults = {
       title: "Equipment Rental",
       description:
         "Flexible leasing and short-term rental solutions for clinics and hospitals to manage peak demand or temporary needs.",
-      image: "/services/equipment-rental.jpg",
+      image: "/services/Container.png",
       features: ["Short-term Leasing", "24/7 Technical Support"],
     },
   ],

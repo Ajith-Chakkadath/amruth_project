@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { homeWhyChooseDataSchema } from "@/schemas/sections";
 import { theaHomeWhyChooseDefaults } from "@/data/thea-home-sections";
@@ -46,7 +47,7 @@ export default function HomeWhyChooseSection({
                 <span className="thea-why__frame" aria-hidden="true" />
                 <figure className="thea-why__figure">
                   {image ? (
-                    <img
+                    <Image
                       className="thea-why__image"
                       src={image}
                       alt={`${title} — healthcare professionals in a modern hospital`}

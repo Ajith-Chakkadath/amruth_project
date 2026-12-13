@@ -42,8 +42,8 @@ export default function AboutVisionMissionSection({
     eyebrow: "",
     title: "VISION 2030",
     quote:
-      '"A world where data is as structural and reliable as steel. We envision the total convergence of industrial engineering and digital protocol."',
-    badge: "PROTOCOL ACTIVE",
+      '"A healthcare system where every provider can rely on accurate products, clear documentation, and responsive medical supply support."',
+    badge: "QUALITY ACTIVE",
   };
   const visionAction =
     (vision as unknown as { action?: { label?: string; href?: string } }).action ??

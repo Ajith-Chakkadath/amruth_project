@@ -20,24 +20,24 @@ export default function IntroSection({
   const rawTitle =
     Array.isArray(content.title) && content.title.length > 0
       ? content.title
-      : ["The Foundation of", "Digital Trust"];
+      : ["The Foundation of", "Reliable Care"];
 
   const titleLines =
     rawTitle.length >= 2
       ? rawTitle
       : rawTitle[0]?.includes("Foundation of") && rawTitle[0]?.includes("Digital Trust")
-        ? ["The Foundation of", "Digital Trust"]
+        ? ["The Foundation of", "Reliable Care"]
         : rawTitle;
 
   const description =
     typeof content.description === "string" && content.description.trim() !== ""
       ? content.description
-      : "Cryptonexis Limited stands at the forefront of the UAE's evolving digital economy. As a pioneer in the regulated issuance of non-fungible tokens, we provide institutional clients with the legal and technical scaffolding required for sophisticated asset management.";
+      : "THEA Medical Store supports healthcare providers across the UAE with dependable pharmaceutical products, medical equipment, and supply coordination.";
 
   const more =
     typeof content.more === "string" && content.more.trim() !== ""
       ? content.more
-      : "Our approach is built on three core pillars: regulatory compliance, architectural integrity, and cryptographic security. We do not participate in speculative retail markets; we build utility-driven ecosystems for the modern enterprise.";
+      : "Our approach is built on three core pillars: regulatory compliance, product quality, and responsive service for healthcare teams.";
 
   const stats =
     content.stats && content.stats.length > 0 ? content.stats : DEFAULT_STATS;
@@ -45,7 +45,7 @@ export default function IntroSection({
   const cardLabel = content.cardLabel?.trim() || "LICENSING AUTHORITY";
   const cardDescription =
     content.cardDescription?.trim() ||
-    "Cryptonexis Limited is registered and regulated within the RAK Economic Zone, adhering to strict financial transparency and digital asset frameworks.";
+    "THEA Medical Store works within UAE healthcare and supply requirements, helping providers source essential products with confidence.";
   const cardLinkLabel = content.cardLinkLabel?.trim() || "REVIEW CERTIFICATION";
   const cardHref = content.cardHref?.trim() || "/about";
 

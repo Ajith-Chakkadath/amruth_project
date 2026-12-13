@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import Image from "next/image";
 import type { aboutHeroDataSchema } from "@/schemas/sections";
 import { theaAboutHeroDefaults } from "@/data/thea-about-sections";
 
@@ -54,14 +55,13 @@ export default function AboutHeroSection({
           <div className="thea-about-hero__visual">
             <div className="thea-about-hero__media">
               {imageSrc ? (
-                <img
+                <Image
                   className="thea-about-hero__image"
                   src={imageSrc}
                   alt="THEA Medical Store clinical environment"
                   width={800}
                   height={600}
-                  decoding="async"
-                  fetchPriority="high"
+                  priority
                 />
               ) : (
                 <div className="thea-about-hero__image-placeholder" aria-hidden="true" />

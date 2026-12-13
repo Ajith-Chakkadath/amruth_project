@@ -5,27 +5,27 @@ import SimpleIcon from "@/components/sections/SimpleIcon";
 
 type ServicesLicensingContent = z.infer<typeof servicesLicensingDataSchema>;
 
-const DEFAULT_EYEBROW = "INSTITUTIONAL DIGITAL ASSETS";
+const DEFAULT_EYEBROW = "HEALTHCARE SUPPLY SERVICES";
 
 const DEFAULT_TITLE = ["Services &", "Licensing."];
 
 const DEFAULT_DESCRIPTION =
-  "Providing high-end architectural infrastructure for digital asset issuance within a regulated framework. Precise. Authorized. Institutional.";
+  "Providing dependable pharmaceutical and medical equipment supply within a regulated healthcare framework. Precise. Authorized. Reliable.";
 
 const DEFAULT_CARDS = [
   {
-    title: "NFT Creation",
+    title: "Pharmaceutical Supply",
     description:
-      "Architecting bespoke smart contract environments for large-scale digital asset minting. Ensuring structural integrity across multiple chain protocols.",
-    linkLabel: "PROTOCOL DETAILS →",
+      "Coordinated sourcing and delivery of essential medicines for healthcare providers and facilities.",
+    linkLabel: "SUPPLY DETAILS →",
     linkHref: "/contact",
     icon: "blocks" as const,
   },
   {
-    title: "NFT Issuance",
+    title: "Medical Equipment",
     description:
-      "Managed deployment of verified digital stamps and high-volume asset issuance. Integrated provenance tracking for institutional-grade reliability.",
-    linkLabel: "ISSUANCE FRAMEWORK →",
+      "Equipment supply support for clinical environments, with clear specifications and dependable coordination.",
+    linkLabel: "EQUIPMENT DETAILS →",
     linkHref: "/contact",
     icon: "shield-check" as const,
   },
@@ -33,35 +33,35 @@ const DEFAULT_CARDS = [
 
 const DEFAULT_LICENSES = [
   {
-    licenseNumber: "RAK-CNX-2024-001",
-    authority: "RAK Economic Zone",
-    legalType: "Commercial Digital Assets",
+    licenseNumber: "THEA-UAE-2024-001",
+    authority: "UAE Healthcare Supply",
+    legalType: "Medical Products Supply",
     location: "UAE",
     status: "LICENSED",
   },
   {
-    licenseNumber: "IF-UAE-9932-A",
-    authority: "Freezone Authority",
-    legalType: "Technology Infrastructure",
+    licenseNumber: "THEA-UAE-9932-A",
+    authority: "Healthcare Provider Network",
+    legalType: "Clinical Equipment Supply",
     location: "Dubai",
     status: "LICENSED",
   },
   {
-    licenseNumber: "GB-SEC-LP-8812",
-    authority: "Global Blockchain Council",
-    legalType: "Security Protocol Member",
+    licenseNumber: "THEA-UAE-8812",
+    authority: "Quality Assurance Program",
+    legalType: "Healthcare Distribution Support",
     location: "International",
     status: "LICENSED",
   },
 ];
 
 const DEFAULT_COMPLIANCE =
-  "CRYPTONEXIS LIMITED OPERATES UNDER STRICT COMPLIANCE MANDATES AS REQUIRED BY UAE RAK ECONOMIC ZONE REGULATIONS. ALL ASSET MINTING PROTOCOLS ARE AUDITED QUARTERLY FOR STRUCTURAL INTEGRITY.";
+  "THEA MEDICAL STORE OPERATES UNDER STRICT HEALTHCARE SUPPLY REQUIREMENTS. PRODUCT SOURCING AND DELIVERY PROCESSES ARE REVIEWED FOR QUALITY, TRACEABILITY, AND SERVICE RELIABILITY.";
 
 const DEFAULT_RELIABILITY_TITLE = "Institutional Reliability.";
 
 const DEFAULT_RELIABILITY_DESCRIPTION =
-  "Our infrastructure is built on the premise of architectural precision. We eliminate volatility through rigorous compliance and verified blockchain stamps.";
+  "Our service is built on accurate product information, rigorous coordination, and dependable support for healthcare teams.";
 
 function BlocksIcon({ className }: { className?: string }) {
   return (

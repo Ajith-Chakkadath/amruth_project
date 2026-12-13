@@ -5,7 +5,7 @@ type CtaContent = z.infer<typeof ctaDataSchema>;
 
 function getTitleLines(title: string): string[] {
   const trimmed = title.trim();
-  if (!trimmed) return ["SYSTEM", "DEPLOYMENT", "STARTS HERE"];
+  if (!trimmed) return ["HEALTHCARE", "SUPPORT", "STARTS HERE"];
   if (trimmed.includes("//")) {
     return trimmed
       .split("//")
@@ -27,7 +27,7 @@ export default function CtaSection({
   const titleLines = getTitleLines(content.title);
   const description =
     content.description?.trim() ||
-    "Secure your digital future with the UAE's premier technical architectural firm.";
+    "Connect with THEA Medical Store for dependable medical supply and equipment support across the UAE.";
 
   return (
     <section className="cta-section" id={anchorId}>

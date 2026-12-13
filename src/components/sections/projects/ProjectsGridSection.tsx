@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { projectsGridDataSchema } from "@/schemas/sections";
 
@@ -5,34 +6,34 @@ type ProjectsGridContent = z.infer<typeof projectsGridDataSchema>;
 
 const DEFAULT_ITEMS = [
   {
-    category: "Real Estate",
-    title: "RAK Waterfront Series",
-    image: "/projects/rak-waterfront.jpg",
+    category: "Hospital Supply",
+    title: "Regional Hospital Supply",
+    image: "/Clients/Modern hospital hallway with clean lines.png",
   },
   {
-    category: "Protocol",
-    title: "Ledger Identity V.2",
-    image: "/projects/ledger-identity.jpg",
+    category: "Equipment",
+    title: "Clinical Equipment Rollout",
+    image: "/services/equipment-trading.jpg",
   },
   {
-    category: "Finance",
-    title: "Sovereign Debt Tokens",
-    image: "/projects/sovereign-debt.jpg",
+    category: "Pharmaceuticals",
+    title: "Essential Medicines Support",
+    image: "/products/Pharmaceutical collection.png",
   },
   {
     category: "Logistics",
-    title: "Supply Chain Registry",
-    image: "/projects/supply-chain.jpg",
+    title: "Healthcare Supply Chain",
+    image: "/Clients/supply-chain.jpg",
   },
   {
-    category: "Governance",
-    title: "Citizen DAO Protocol",
-    image: "/projects/citizen-dao.jpg",
+    category: "Care Network",
+    title: "Clinical Provider Network",
+    image: "/home/Medical Equipment.png",
   },
   {
-    category: "Luxury",
-    title: "Heritage Asset Vault",
-    image: "/projects/heritage-vault.jpg",
+    category: "Storage",
+    title: "Medical Storage Coordination",
+    image: "/services/Pharmaceutical storage facility.png",
   },
 ];
 
@@ -46,9 +47,9 @@ export default function ProjectsGridSection({ content }: { content?: ProjectsGri
         {items.map((item) => (
           <li key={`${item.category}-${item.title}`} className="cx-projects-grid__item">
             <div className="cx-projects-grid__media">
-              <img
+              <Image
                 src={item.image}
-                alt=""
+                alt={item.title}
                 width={800}
                 height={800}
                 loading="lazy"

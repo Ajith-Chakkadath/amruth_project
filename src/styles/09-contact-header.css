@@ -1,0 +1,980 @@
+/* Contact page — THEA reference (.cx-contact-*)                               */
+/* -------------------------------------------------------------------------- */
+
+.cx-contact {
+  --cx-contact-blue: #005691;
+  --cx-contact-blue-dark: #004080;
+  --cx-contact-teal: #2eb5b2;
+  --cx-contact-muted: #9ca3af;
+  --cx-contact-body: #4b5563;
+  --cx-contact-panel: #eef0f4;
+}
+
+.cx-contact__main {
+  background: #f3f4f6;
+  padding: clamp(40px, 5vw, 56px) 0 clamp(32px, 4vw, 48px);
+}
+
+.thea-site .cx-contact__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.cx-contact__hero {
+  margin-bottom: clamp(28px, 3.5vw, 40px);
+}
+
+.cx-contact__eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b9fd4;
+}
+
+.cx-contact__title {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+.cx-contact__title-lead {
+  display: block;
+  color: #005691;
+}
+
+.cx-contact__title-accent {
+  display: block;
+  color: #1f6fb2;
+}
+
+.cx-contact__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  gap: clamp(20px, 2.8vw, 32px);
+  align-items: start;
+}
+
+.cx-contact__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cx-contact__info-card {
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.cx-contact__hq {
+  padding: clamp(22px, 2.8vw, 28px);
+  background: var(--cx-contact-panel);
+  border: 1px solid #e5e7eb;
+}
+
+.cx-contact__aside-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.cx-contact__aside-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--cx-contact-teal);
+}
+
+.cx-contact__hq-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cx-contact__hq-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.cx-contact__hq-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--cx-contact-blue);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.06);
+}
+
+.cx-contact__hq-icon-svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cx-contact__hq-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cx-contact__hq-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #414750;
+}
+
+.cx-contact__hq-value {
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cx-contact-blue-dark);
+  text-decoration: none;
+}
+
+a.cx-contact__hq-value:hover,
+a.cx-contact__hq-value:focus-visible {
+  color: var(--cx-contact-blue);
+}
+
+.cx-contact__hq-note {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--cx-contact-body);
+}
+
+.cx-contact__compliance {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: clamp(20px, 2.5vw, 24px);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid var(--cx-contact-blue-dark);
+}
+
+.cx-contact__compliance-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #047857;
+}
+
+.cx-contact__compliance-icon-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.cx-contact__compliance-body {
+  min-width: 0;
+}
+
+.cx-contact__compliance-title {
+  margin: 0 0 8px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(0.9375rem, 1.1vw, 1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #111827;
+}
+
+.cx-contact__compliance-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--cx-contact-body);
+}
+
+.cx-contact__form-panel {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 36px);
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 32px rgb(15 23 42 / 0.08);
+}
+
+.cx-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cx-contact__form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cx-contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cx-contact__label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #414750;
+}
+
+.cx-contact__input {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #111827;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cx-contact__input::placeholder {
+  color: #9ca3af;
+}
+
+.cx-contact__input:focus {
+  border-color: var(--cx-contact-blue);
+  box-shadow: 0 0 0 3px rgb(0 86 145 / 0.12);
+}
+
+.cx-contact__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.cx-contact__select-wrap {
+  position: relative;
+  display: block;
+}
+
+.cx-contact__phone-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.cx-contact__phone-country-wrap {
+  flex: 0 0 auto;
+  min-width: 118px;
+}
+
+.cx-contact__phone-country {
+  width: 100%;
+  padding-right: 28px;
+}
+
+.cx-contact__phone-number {
+  flex: 1;
+  min-width: 0;
+}
+
+.cx-contact__select {
+  appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.cx-contact__select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #6b7280;
+  border-bottom: 2px solid #6b7280;
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.cx-contact__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  align-self: flex-start;
+  min-width: min(100%, 200px);
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--cx-contact-blue-dark) 0%, var(--cx-contact-blue) 100%);
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: filter 180ms ease, box-shadow 180ms ease;
+}
+
+.cx-contact__submit-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.cx-contact__submit:hover:not(:disabled),
+.cx-contact__submit:focus-visible {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 14px rgb(0 86 145 / 0.28);
+}
+
+.cx-contact__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cx-contact__feedback {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cx-contact__feedback--ok {
+  color: #16a34a;
+}
+
+.cx-contact__feedback--err {
+  color: #dc2626;
+}
+
+.cx-contact__field-error {
+  margin: 6px 0 0;
+  color: #dc2626;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.cx-contact__input[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+.cx-contact__matrix-band {
+  background: #f3f4f6;
+  padding: 0 0 clamp(48px, 6vw, 72px);
+}
+
+.thea-site .cx-contact__matrix-shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.cx-contact__matrix-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  min-height: clamp(220px, 32vw, 360px);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.cx-contact__matrix-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.15) brightness(0.85);
+}
+
+.cx-contact__matrix-embed {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border: 0;
+  filter: grayscale(1) contrast(1.15) brightness(0.85);
+}
+
+.cx-contact__matrix-card {
+  position: absolute;
+  top: clamp(20px, 2.5vw, 32px);
+  left: clamp(20px, 2.5vw, 32px);
+  z-index: 2;
+  width: min(100%, 300px);
+  max-width: calc(100% - 40px);
+  padding: clamp(18px, 2.2vw, 24px);
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+  box-sizing: border-box;
+}
+
+.cx-contact__matrix-title {
+  margin: 0 0 10px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cx-contact-blue-dark);
+}
+
+.cx-contact__matrix-address {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cx-contact-body);
+}
+
+.cx-contact__matrix-link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cx-contact-blue-dark);
+  transition: opacity 180ms ease;
+}
+
+.cx-contact__matrix-link:hover,
+.cx-contact__matrix-link:focus-visible {
+  opacity: 0.75;
+}
+
+@media (max-width: 1024px) {
+  .cx-contact__title {
+    max-width: none;
+  }
+
+  .cx-contact__body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .thea-site .cx-contact__shell,
+  .thea-site .cx-contact__matrix-shell {
+    padding-inline: clamp(16px, 4vw, 24px);
+  }
+
+  .cx-contact__main {
+    padding: clamp(32px, 8vw, 44px) 0 clamp(24px, 5vw, 32px);
+  }
+
+  .cx-contact__hero {
+    margin-bottom: 24px;
+  }
+
+  .cx-contact__eyebrow {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+
+  .cx-contact__title {
+    font-size: clamp(1.625rem, 7vw, 2rem);
+    line-height: 1.12;
+  }
+
+  .cx-contact__form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cx-contact__form {
+    gap: 16px;
+  }
+
+  .cx-contact__form-panel {
+    padding: clamp(20px, 5vw, 24px);
+  }
+
+  .cx-contact__input,
+  .cx-contact__select,
+  .cx-contact__textarea {
+    font-size: 16px;
+  }
+
+  .cx-contact__submit {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .cx-contact__hq-item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cx-contact__hq-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cx-contact__matrix-media {
+    aspect-ratio: 16 / 10;
+    min-height: 240px;
+  }
+
+  .cx-contact__matrix-card {
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    position: relative;
+    width: calc(100% - 24px);
+    max-width: none;
+    margin: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .thea-site .cx-contact__shell,
+  .thea-site .cx-contact__matrix-shell {
+    padding-inline: 16px;
+  }
+
+  .cx-contact__compliance {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cx-contact__title {
+    font-size: 3rem;
+  }
+
+  .cx-contact__body {
+    gap: 32px;
+  }
+}
+
+/* Override legacy header rules (absolute/dark) on marketing site */
+/* -------------------------------------------------------------------------- */
+
+.thea-site .site-header.site-header--institutional,
+.thea-site .site-header--institutional {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  left: auto !important;
+  width: 100% !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.thea-site .site-header--institutional .site-header__shell {
+  width: 100% !important;
+  max-width: var(--shell-width, 1280px) !important;
+  margin-inline: auto !important;
+  padding-inline: var(--cx-shell-pad) !important;
+  box-sizing: border-box !important;
+}
+
+.thea-site .site-header--institutional:not(.site-header--thea) .site-header__inner {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  padding: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.thea-site .site-header--institutional:not(.site-header--thea) .brand__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(12px, 1.05vw, 14px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.15 !important;
+  color: #0a1628 !important;
+  text-transform: uppercase !important;
+}
+
+.thea-site .site-header--institutional .site-nav {
+  position: static !important;
+  flex: 0 0 auto !important;
+  justify-content: flex-end !important;
+  gap: clamp(28px, 3.2vw, 44px) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.thea-site .site-header--institutional .site-nav__link {
+  height: auto !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #5c6778 !important;
+}
+
+.thea-site .site-header--institutional .site-nav__link--active {
+  color: #0a1628 !important;
+  font-weight: 500 !important;
+}
+
+.thea-site .site-header--institutional .site-nav__underline {
+  height: 2px !important;
+  background: #0a1628 !important;
+}
+
+.thea-site .site-header--institutional .site-nav__link--active::after {
+  display: none !important;
+}
+
+.thea-site .cx-hero.thea-hero {
+  margin-top: 0 !important;
+  padding-top: clamp(40px, 5vw, 56px) !important;
+  padding-bottom: clamp(48px, 6vw, 72px) !important;
+  background-color: #f8f9fb !important;
+  background-image: none !important;
+  overflow: visible;
+}
+
+/* Legacy header mobile rules neutralized for the marketing site */
+.thea-site .site-header .site-nav--institutional {
+  border-radius: 0;
+}
+
+@media (max-width: 1100px) {
+  .thea-site .site-header .site-nav,
+  .thea-site .site-header .site-nav.is-open {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: inherit !important;
+  }
+
+  .thea-site .site-header .site-nav.is-open .site-nav__link {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    color: var(--cx-header-nav) !important;
+    background: transparent !important;
+  }
+
+  .thea-site .site-header .site-nav.is-open .site-nav__link:hover,
+  .thea-site .site-header .site-nav.is-open .site-nav__link:focus-visible,
+  .thea-site .site-header .site-nav.is-open .site-nav__link--active {
+    color: var(--cx-header-navy) !important;
+    background: #f7f8fa !important;
+  }
+
+  .thea-site .site-header .site-nav.is-open .site-nav__link--active::after {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1101px) {
+  .thea-site .site-header .site-nav,
+  .thea-site .site-header .site-nav--institutional {
+    position: static !important;
+    display: flex !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .thea-site .menu-toggle,
+  .thea-site .menu-toggle--institutional {
+    display: inline-flex !important;
+    margin-left: 0 !important;
+    background: #ffffff !important;
+    border-color: #e8eaed !important;
+    color: var(--cx-header-navy) !important;
+  }
+}
+
+@media (min-width: 1101px) {
+  .thea-site .site-header .site-nav {
+    position: static !important;
+    display: flex !important;
+  }
+
+  .thea-site .menu-toggle,
+  .thea-site .menu-toggle--institutional,
+  .thea-site .site-nav-backdrop--institutional {
+    display: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* THEA Medical Store — navbar                                                  */
+/* -------------------------------------------------------------------------- */
+
+.thea-site .site-header--thea {
+  --thea-primary: #005689;
+  --thea-nav: #4a5568;
+  --thea-header-offset: 80px;
+  --cx-header-navy: var(--thea-primary);
+  --cx-header-nav: var(--thea-nav);
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 100 !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08) !important;
+}
+
+.thea-site .thea-site__main [id] {
+  scroll-margin-top: calc(var(--thea-header-offset, 80px) + 12px);
+}
+
+.thea-site .site-header--thea .site-header__inner {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center !important;
+  gap: 14px !important;
+  min-height: 80px !important;
+}
+
+.thea-site .site-header--thea .brand {
+  justify-self: start;
+}
+
+.thea-site .site-header--thea .brand__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(17px, 1.5vw, 20px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+  color: var(--thea-primary) !important;
+  text-transform: none !important;
+}
+
+.thea-site .site-header--thea .site-nav--center {
+  justify-self: end;
+  justify-content: flex-end !important;
+  gap: clamp(18px, 2.2vw, 30px) !important;
+}
+
+.thea-site .site-header--thea .site-nav__link {
+  padding: 8px 0 10px !important;
+  font-size: 15px !important;
+  color: var(--thea-nav) !important;
+}
+
+.thea-site .site-header--thea .site-nav__link:hover,
+.thea-site .site-header--thea .site-nav__link:focus-visible {
+  color: var(--thea-primary) !important;
+}
+
+.thea-site .site-header--thea .site-nav__link--active {
+  color: var(--thea-primary) !important;
+  font-weight: 600 !important;
+}
+
+.thea-site .site-header--thea .site-nav__underline {
+  height: 2.5px !important;
+  background: var(--thea-primary) !important;
+}
+
+.thea-site .site-header--thea .site-header__actions {
+  justify-self: end;
+  display: flex !important;
+  align-items: center !important;
+  gap: clamp(16px, 2vw, 28px) !important;
+  flex: none !important;
+  margin-left: 0 !important;
+}
+
+.thea-site .site-header--thea .site-header__text-link {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--thea-nav);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.thea-site .site-header--thea .site-header__text-link:hover,
+.thea-site .site-header--thea .site-header__text-link:focus-visible {
+  color: var(--thea-primary);
+}
+
+.thea-site .site-header--thea .site-header__inquire-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 4px;
+  background: var(--thea-primary);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.thea-site .site-header--thea .site-header__inquire-btn:hover,
+.thea-site .site-header--thea .site-header__inquire-btn:focus-visible {
+  background: #004a73;
+}
+
+.thea-site .site-header--thea .site-header__search-field {
+  display: inline-flex;
+  align-items: center;
+}
+
+.thea-site .site-header--thea .site-header__search-field input {
+  width: clamp(160px, 18vw, 220px);
+  min-height: 36px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  color: #334155;
+  background: #f3f4f6;
+  outline: none;
+}
+
+.thea-site .site-header--thea .site-header__search-field input::placeholder {
+  color: #9ca3af;
+}
+
+.thea-site .site-header--thea .site-header__search-field input:focus {
+  border-color: #005691;
+  background: #ffffff;
+}
+
+.thea-site .site-header--thea .site-header__inquire-btn--products {
+  min-height: 36px;
+  padding: 8px 18px;
+  font-size: 12px;
+}
+
+.thea-site .site-header--thea .site-nav__mobile-actions {
+  display: none;
+}
+
+.thea-site .site-header--thea .site-header__mobile-search input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background: #f3f4f6;
+}
+
+
+.thea-app.thea-site:has(.site-header--thea) {
+  padding-top: 0 !important;
+}
+
+@media (max-width: 1100px) {
+  .thea-site .site-header--thea .site-header__inner {
+    display: flex !important;
+    justify-content: space-between !important;
+    min-height: 72px !important;
+  }
+
+  .thea-site .site-header--thea .site-nav--center {
+    justify-self: auto;
+  }
+
+  .thea-site .site-header--thea .site-header__text-link,
+  .thea-site .site-header--thea .site-header__actions > .site-header__inquire-btn,
+  .thea-site .site-header--thea .site-header__actions > .site-header__search-field {
+    display: none;
+  }
+
+  .thea-site .site-header--thea .site-nav__mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid #e8eaed;
+    margin-top: 4px;
+  }
+
+  .thea-site .site-header--thea .site-nav__mobile-link {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--thea-nav);
+    text-decoration: none;
+  }
+
+  .thea-site .site-header--thea .site-header__inquire-btn--mobile {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .thea-site .site-header--thea .site-header .site-nav--institutional.is-open {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1101px) {
+  .thea-site .site-header--thea .site-nav__mobile-actions {
+    display: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */

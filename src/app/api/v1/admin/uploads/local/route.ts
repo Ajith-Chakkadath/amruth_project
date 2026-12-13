@@ -2,6 +2,7 @@ import path from "node:path";
 import { mkdir, writeFile } from "node:fs/promises";
 import { auth } from "@/auth";
 import { jsonData, jsonError } from "@/lib/api-response";
+import { isAllowedImageContentType, MAX_IMAGE_UPLOAD_BYTES } from "@/lib/security";
 
 function sanitizeSegment(value: string) {
   return value
@@ -36,6 +37,12 @@ export async function POST(request: Request) {
   const folderValue = String(formData.get("folder") ?? "");
   if (!(file instanceof File)) {
     return jsonError("validation_error", "File is required", 422);
+  }
+  if (!isAllowedImageContentType(file.type)) {
+    return jsonError("validation_error", "Only image uploads are allowed", 422);
+  }
+  if (file.size > MAX_IMAGE_UPLOAD_BYTES) {
+    return jsonError("validation_error", "Image uploads must be 5MB or smaller", 422);
   }
 
   const folder = sanitizeSegment(folderValue || "misc");

@@ -94,9 +94,9 @@ export const homeAboutLimits = {
 };
 
 export const servicesGridLimits = {
-  cardCategory: getSeededLength("Real Estate"),
-  cardTitle: getSeededLength("RAK Waterfront Series"),
-  cardDescription: getSeededLength("Archiving the evolution of institutional-grade tokenization through secure and transparent digital frameworks."),
+  cardCategory: getSeededLength("Hospital Supply"),
+  cardTitle: getSeededLength("Regional Hospital Supply"),
+  cardDescription: getSeededLength("Supporting dependable healthcare supply through secure and transparent service frameworks."),
   featuresLines: getSeededLength(["Feature 1", "Feature 2"]),
 };
 
@@ -288,11 +288,11 @@ export const applyNowModalLimits = {
 // Note: These might need to be grouped by section type.
 
 export const introLimits = {
-  titleLines: getSeededLength(["The Foundation of", "Digital Trust"]),
-  description: getSeededLength("Cryptonexis Limited stands at the forefront of the UAE's evolving digital economy. As a regulated issuer of non-fungible tokens, we provide institutional clients with the legal and technical scaffolding required for sophisticated asset management."),
-  more: getSeededLength("Our approach is built on three core pillars: regulatory compliance, architectural integrity, and cryptographic security. We do not participate in speculative retail markets; we build utility-driven ecosystems for the modern enterprise."),
+  titleLines: getSeededLength(["The Foundation of", "Clinical Supply"]),
+  description: getSeededLength("THEA Medical Store supports healthcare providers across the UAE with dependable pharmaceutical products, medical equipment, and supply coordination."),
+  more: getSeededLength("Our approach is built on three core pillars: regulatory compliance, product quality, and responsive service for healthcare teams."),
   cardLabel: getSeededLength("LICENSING AUTHORITY"),
-  cardDescription: getSeededLength("Cryptonexis Limited is registered and regulated within the RAK Economic Zone, ensuring structural compliance across all digital asset issuance protocols."),
+  cardDescription: getSeededLength("THEA Medical Store works within UAE healthcare and supply requirements, helping providers source essential products with confidence."),
   cardLinkLabel: getSeededLength("REVIEW CERTIFICATION"),
 };
 

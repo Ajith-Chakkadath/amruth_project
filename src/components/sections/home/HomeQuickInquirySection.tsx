@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { z } from "zod";
 import type { homeQuickInquiryDataSchema } from "@/schemas/sections";
-import InquiryPhoneField from "@/components/forms/InquiryPhoneField";
 import { validateInquiryForm, getPhoneFromFormData, type InquiryFormErrors } from "@/lib/validation";
 import SimpleIcon from "../SimpleIcon";
 
@@ -55,7 +54,7 @@ export default function HomeQuickInquirySection({
     const body = {
       name: String(fd.get("name") ?? "").trim(),
       email: String(fd.get("email") ?? "").trim(),
-      phone,
+      phone: phone || undefined,
       company: String(fd.get("facility") ?? "").trim(),
       inquiryType: String(fd.get("serviceType") ?? "").trim(),
       sourcePage: "home",
@@ -64,7 +63,6 @@ export default function HomeQuickInquirySection({
     const nextErrors = validateInquiryForm({
       name: body.name,
       email: body.email,
-      phone: body.phone,
       facility: body.company,
       serviceType: body.inquiryType,
       message: body.message,
@@ -152,7 +150,7 @@ export default function HomeQuickInquirySection({
                   pattern="[A-Za-z\s]+"
                   autoComplete="name"
                   className="thea-inquiry__input"
-                  placeholder="John Smith"
+                  placeholder="Enter your name"
                   aria-invalid={errors.name ? "true" : undefined}
                   aria-describedby={errors.name ? "home-inquiry-name-error" : undefined}
                 />
@@ -172,7 +170,7 @@ export default function HomeQuickInquirySection({
                   maxLength={255}
                   autoComplete="email"
                   className="thea-inquiry__input"
-                  placeholder="john@example.com"
+                  placeholder="Enter your email"
                   aria-invalid={errors.email ? "true" : undefined}
                   aria-describedby={errors.email ? "home-inquiry-email-error" : undefined}
                 />
@@ -184,14 +182,7 @@ export default function HomeQuickInquirySection({
               </label>
             </div>
 
-            <div className="thea-inquiry__form-row">
-              <InquiryPhoneField
-                variant="home"
-                error={errors.phone}
-                errorId="home-inquiry-phone-error"
-              />
-
-              <label className="thea-inquiry__field">
+            <label className="thea-inquiry__field">
                 <span className="thea-inquiry__label">FACILITY NAME</span>
                 <input
                   suppressHydrationWarning
@@ -201,7 +192,7 @@ export default function HomeQuickInquirySection({
                   minLength={2}
                   maxLength={150}
                   className="thea-inquiry__input"
-                  placeholder="City Hospital"
+                  placeholder="Clinic or Hospital Name"
                   aria-invalid={errors.facility ? "true" : undefined}
                   aria-describedby={errors.facility ? "home-inquiry-facility-error" : undefined}
                 />
@@ -210,8 +201,7 @@ export default function HomeQuickInquirySection({
                     {errors.facility}
                   </p>
                 ) : null}
-              </label>
-            </div>
+            </label>
 
             <label className="thea-inquiry__field">
               <span className="thea-inquiry__label">SERVICE TYPE</span>
@@ -221,15 +211,12 @@ export default function HomeQuickInquirySection({
                   name="serviceType"
                   required
                   className="thea-inquiry__select"
-                  defaultValue=""
+                  defaultValue={serviceOptions[0] ?? ""}
                   aria-invalid={errors.serviceType ? "true" : undefined}
                   aria-describedby={
                     errors.serviceType ? "home-inquiry-service-error" : undefined
                   }
                 >
-                  <option value="" disabled>
-                    Select a service type
-                  </option>
                   {serviceOptions.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -254,7 +241,7 @@ export default function HomeQuickInquirySection({
                 maxLength={1000}
                 rows={4}
                 className="thea-inquiry__input thea-inquiry__textarea"
-                placeholder="We require medical equipment procurement services for our hospital."
+                placeholder="Your requirements..."
                 aria-invalid={errors.message ? "true" : undefined}
                 aria-describedby={errors.message ? "home-inquiry-message-error" : undefined}
               />

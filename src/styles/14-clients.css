@@ -1,0 +1,1403 @@
+/* THEA Clients page                                                            */
+/* -------------------------------------------------------------------------- */
+
+.thea-site .thea-clients-hero {
+  --thea-clients-navy: #004080;
+  --thea-clients-accent: #004080;
+  position: relative;
+  min-height: clamp(420px, 52vh, 520px);
+  padding: clamp(72px, 9vw, 112px) 0 clamp(64px, 8vw, 88px);
+  background-color: #e8eef4;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.thea-site .thea-clients-hero:not([style*="background-image"]) {
+  background-image: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 250, 252, 0.88) 42%,
+    rgba(232, 240, 248, 0.75) 100%
+  ),
+  radial-gradient(ellipse 80% 60% at 70% 50%, #d4e4f2 0%, #e8eef4 55%, #f3f6f9 100%);
+}
+
+.thea-site .thea-clients-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.82) 38%,
+    rgba(255, 255, 255, 0.35) 68%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+.thea-site .thea-clients-hero[style*="background-image"] .thea-clients-hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.78) 42%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+}
+
+.thea-site .thea-clients-hero__shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.thea-site .thea-clients-hero__copy {
+  max-width: 620px;
+}
+
+.thea-site .thea-clients-hero__badge {
+  margin: 0 0 20px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--thea-clients-accent);
+}
+
+.thea-site .thea-clients-hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 0 24px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(2rem, 6.5vw, 2.75rem);
+  font-weight: 800;
+  line-height: clamp(2.125rem, 6.5vw, 2.875rem);
+  letter-spacing: clamp(-0.6px, -0.12vw, -1px);
+}
+
+@media (min-width: 768px) {
+  .thea-site .thea-clients-hero__title {
+    font-size: clamp(2.5rem, 5.5vw, 3.5rem);
+    line-height: clamp(2.625rem, 5.5vw, 3.625rem);
+    letter-spacing: clamp(-0.9px, -0.14vw, -1.4px);
+  }
+}
+
+@media (min-width: 1100px) {
+  .thea-site .thea-clients-hero__title {
+    font-size: 72px;
+    font-weight: 900;
+    line-height: 72px;
+    letter-spacing: -1.8px;
+  }
+}
+
+.thea-site .thea-clients-hero__title-line {
+  color: #111827;
+}
+
+.thea-site .thea-clients-hero__title-line--accent {
+  color: var(--thea-clients-accent);
+}
+
+.thea-site .thea-clients-hero__description {
+  margin: 0 0 32px;
+  max-width: 52ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.65;
+  color: #6b7280;
+}
+
+.thea-site .thea-clients-hero__certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.thea-site .thea-clients-hero__cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.thea-site .thea-clients-hero__cert-icon {
+  flex-shrink: 0;
+  color: #22c55e;
+}
+
+.thea-site .thea-clients-sectors {
+  padding: clamp(56px, 7vw, 88px) 0 clamp(64px, 8vw, 96px);
+  background: #f7f8fa;
+}
+
+.thea-site .thea-clients-sectors__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.thea-site .thea-clients-sectors__title {
+  margin: 0 0 clamp(32px, 4vw, 48px);
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--thea-clients-navy, #004080);
+}
+
+.thea-site .thea-clients-sectors__title-accent {
+  position: relative;
+  display: inline-block;
+}
+
+.thea-site .thea-clients-sectors__title-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: #5eead4;
+}
+
+.thea-site .thea-clients-sectors__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 24px);
+}
+
+.thea-site .thea-clients-sectors__card {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.thea-site .thea-clients-sectors__card--featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.thea-site .thea-clients-sectors__card--featured .thea-clients-sectors__card-main {
+  padding: clamp(24px, 3vw, 32px);
+}
+
+.thea-site .thea-clients-sectors__card-media {
+  min-height: 200px;
+  background: linear-gradient(145deg, #d1fae5 0%, #a7f3d0 40%, #6ee7b7 100%);
+}
+
+.thea-site .thea-clients-sectors__card-image,
+.thea-site .thea-clients-sectors__card-image-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+
+.thea-site .thea-clients-sectors__card-image-placeholder {
+  background: linear-gradient(145deg, #d1fae5 0%, #99f6e4 50%, #5eead4 100%);
+}
+
+.thea-site .thea-clients-sectors__card--standard .thea-clients-sectors__card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(22px, 2.8vw, 28px);
+}
+
+.thea-site .thea-clients-sectors__card--dark {
+  background: #004080;
+  color: #fff;
+}
+
+.thea-site .thea-clients-sectors__card--dark .thea-clients-sectors__card-title,
+.thea-site .thea-clients-sectors__card--dark .thea-clients-sectors__card-text,
+.thea-site .thea-clients-sectors__card--dark .thea-clients-sectors__bullet {
+  color: #fff;
+}
+
+.thea-site .thea-clients-sectors__card--dark .thea-clients-sectors__icon-wrap {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.thea-site .thea-clients-sectors__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: #e8f4fc;
+  color: #004080;
+}
+
+.thea-site .thea-clients-sectors__card--featured .thea-clients-sectors__icon-wrap {
+  background: #004080;
+  color: #fff;
+}
+
+.thea-site .thea-clients-sectors__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.thea-site .thea-clients-sectors__card-title {
+  margin: 0 0 12px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #004080;
+}
+
+.thea-site .thea-clients-sectors__card-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.thea-site .thea-clients-sectors__card--dark .thea-clients-sectors__card-text {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.thea-site .thea-clients-sectors__bullets {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thea-site .thea-clients-sectors__bullet {
+  position: relative;
+  padding-left: 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.thea-site .thea-clients-sectors__bullet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #004080;
+}
+
+.thea-site .thea-clients-sectors__card-thumb {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.thea-site .thea-clients-sectors__card-thumb-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.thea-site .thea-clients-sectors__family-decor {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 72px;
+  height: auto;
+  color: #004080;
+  pointer-events: none;
+}
+
+.thea-site .thea-clients-compliance {
+  padding: clamp(48px, 8vw, 64px) 0;
+  background: #f3f4f6;
+}
+
+@media (min-width: 1100px) {
+  .thea-site .thea-clients-compliance {
+    padding: 80px 0;
+  }
+}
+
+.thea-site .thea-clients-compliance__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.thea-site .thea-clients-compliance__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(32px, 4vw, 48px);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 40px rgba(15, 23, 42, 0.08);
+}
+
+.thea-site .thea-clients-compliance__title {
+  margin: 0 0 16px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111827;
+}
+
+.thea-site .thea-clients-compliance__description {
+  margin: 0 0 28px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: #6b7280;
+}
+
+.thea-site .thea-clients-compliance__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.thea-site .thea-clients-compliance__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #111827;
+}
+
+.thea-site .thea-clients-compliance__badge-icon {
+  flex-shrink: 0;
+  color: #22c55e;
+}
+
+.thea-site .thea-clients-compliance__certs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.thea-site .thea-clients-compliance__cert {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 100px;
+}
+
+.thea-site .thea-clients-compliance__cert-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.thea-site .thea-clients-compliance__cert-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.thea-site .thea-clients-compliance__cert-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .thea-site .thea-clients-sectors__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .thea-site .thea-clients-sectors__card--featured {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .thea-site .thea-clients-hero {
+    min-height: auto;
+    padding: clamp(56px, 10vw, 80px) 0 clamp(48px, 8vw, 64px);
+  }
+
+  .thea-site .thea-clients-hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.88) 100%
+    );
+  }
+
+  .thea-site .thea-clients-sectors__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .thea-site .thea-clients-sectors__card--featured {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .thea-site .thea-clients-compliance__card {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .thea-site .thea-clients-compliance__certs {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .thea-site .thea-clients-hero__certs {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .thea-site .thea-clients-compliance__badges {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .thea-site .thea-clients-compliance__certs {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.thea-site .thea-clients-trusted {
+  padding: clamp(56px, 7vw, 80px) 0;
+  background: #ffffff;
+}
+
+.thea-site .thea-clients-trusted__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.thea-site .thea-clients-trusted__title {
+  margin: 0;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(0.6875rem, 2.2vw, 1.125rem);
+  font-weight: 800;
+  line-height: clamp(1rem, 2.8vw, 1.5rem);
+  letter-spacing: clamp(2.4px, 0.35vw, 3.6px);
+  text-transform: uppercase;
+  color: #111827;
+}
+
+@media (min-width: 768px) {
+  .thea-site .thea-clients-trusted__title {
+    font-size: clamp(1rem, 1.8vw, 1.375rem);
+    line-height: clamp(1.25rem, 2.2vw, 1.75rem);
+    letter-spacing: clamp(3px, 0.4vw, 4.2px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .thea-site .thea-clients-trusted__title {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 32px;
+    letter-spacing: 4.8px;
+  }
+}
+
+.thea-site .thea-clients-trusted__rule {
+  width: 48px;
+  height: 3px;
+  margin: 16px auto clamp(36px, 5vw, 52px);
+  border-radius: 2px;
+  background: #005691;
+}
+
+.thea-site .thea-clients-trusted__logos {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: clamp(20px, 3.5vw, 40px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.thea-site .thea-clients-trusted__logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.thea-site .thea-clients-trusted__logo-image,
+.thea-site .thea-clients-trusted__logo-placeholder {
+  display: block;
+  width: clamp(72px, 10vw, 88px);
+  height: clamp(72px, 10vw, 88px);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.thea-site .thea-clients-trusted__logo-placeholder {
+  background: linear-gradient(145deg, #f3f4f6 0%, #e5e7eb 100%);
+  border: 1px solid #e5e7eb;
+}
+
+.thea-site .thea-clients-cta {
+  padding: clamp(48px, 8vw, 80px) 0 clamp(72px, 9vw, 104px);
+  background: #f8f9fb;
+}
+
+.thea-site .thea-clients-cta__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.thea-site .thea-clients-cta__card {
+  padding: clamp(40px, 5vw, 56px) clamp(28px, 4vw, 48px);
+  border-radius: 18px;
+  background: #005691;
+  box-shadow: 0 12px 40px rgba(0, 86, 145, 0.28);
+  text-align: center;
+}
+
+.thea-site .thea-clients-cta__title {
+  margin: 0 0 16px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.thea-site .thea-clients-cta__description {
+  margin: 0 auto 28px;
+  max-width: 58ch;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.thea-site .thea-clients-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.thea-site .thea-clients-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.thea-site .thea-clients-cta__btn--primary {
+  background: #006041;
+  color: #ffffff;
+  
+}
+
+.thea-site .thea-clients-cta__btn--primary:hover,
+.thea-site .thea-clients-cta__btn--primary:focus-visible {
+  background: #145a3a;
+  border-color: #145a3a;
+}
+
+.thea-site .thea-clients-cta__btn--secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.thea-site .thea-clients-cta__btn--secondary:hover,
+.thea-site .thea-clients-cta__btn--secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .thea-site .thea-clients-trusted__logos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+
+  .thea-site .thea-clients-trusted__logo-item {
+    min-width: 72px;
+  }
+
+  .thea-site .thea-clients-cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .thea-site .thea-clients-cta__btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .thea-site .thea-clients-trusted__logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .thea-site .thea-clients-trusted__logo-item {
+    min-width: 0;
+  }
+
+  .thea-site .thea-clients-cta__card {
+    padding: 32px 20px;
+  }
+}
+
+.thea-site .thea-products-showcase {
+  --thea-prod-blue: #005a9c;
+  --thea-prod-teal: #3bc7c4;
+  --thea-prod-navy: #0d2b45;
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: #f8f9fb;
+}
+
+.thea-site .thea-products-showcase__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(30px, 2.9vw, 42px);
+}
+
+.thea-site .thea-products-showcase__header {
+  margin: 0;
+  max-width: 760px;
+}
+
+.thea-site .thea-products-showcase__badge {
+  display: inline-flex;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #047857;
+  background: #d1fae5;
+}
+
+.thea-site .thea-products-showcase__title {
+  margin: 0 0 14px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.thea-site .thea-products-showcase__title span {
+  color: #005691;
+}
+
+.thea-site .thea-products-showcase__description {
+  margin: 0;
+  max-width: 72ch;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+.thea-site .thea-products-showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  margin: 0;
+  min-width: 0;
+}
+
+.thea-site .thea-products-showcase__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100%;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+
+.thea-site .thea-products-showcase__card--featured {
+  grid-column: span 8;
+}
+
+.thea-site .thea-products-showcase__card--equipment {
+  grid-column: span 4;
+  background: #005691;
+  color: #fff;
+}
+
+.thea-site .thea-products-showcase__card--surgical {
+  grid-column: span 4;
+}
+
+.thea-site .thea-products-showcase__card--consumables {
+  grid-column: span 8;
+  display: grid;
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 0.55fr);
+}
+
+.thea-site .thea-products-showcase__media {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.thea-site .thea-products-showcase__card--featured .thea-products-showcase__media {
+  height: 290px;
+}
+
+.thea-site .thea-products-showcase__card--featured .thea-products-showcase__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title title"
+    "desc link";
+  align-items: end;
+  gap: 12px 20px;
+  padding: clamp(20px, 2.4vw, 28px);
+  background: #f3f7fb;
+}
+
+.thea-site .thea-products-showcase__card--featured .thea-products-showcase__body h3 {
+  grid-area: title;
+  margin: 0 0 4px;
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0f4b86;
+}
+
+.thea-site .thea-products-showcase__card--featured .thea-products-showcase__body p {
+  grid-area: desc;
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.6;
+  color: #5b6b7c;
+}
+
+.thea-site .thea-products-showcase__card--featured .thea-products-showcase__link {
+  grid-area: link;
+  align-self: end;
+  justify-self: end;
+  margin: 0;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 700;
+  color: #0f4b86;
+  white-space: nowrap;
+}
+
+.thea-site .thea-products-showcase__card--featured .thea-products-showcase__link-icon {
+  width: clamp(16px, 1.2vw, 20px);
+  height: clamp(16px, 1.2vw, 20px);
+}
+
+.thea-site .thea-products-showcase__card--equipment .thea-products-showcase__media {
+  height: 250px;
+}
+
+.thea-site .thea-products-showcase__card--surgical .thea-products-showcase__media {
+  height: 140px;
+}
+
+.thea-site .thea-products-showcase__card--consumables .thea-products-showcase__media {
+  min-height: 140px;
+}
+
+.thea-site .thea-products-showcase__card--consumables .thea-products-showcase__link {
+  margin-top: 14px;
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 700;
+  color: #0f4b86;
+}
+
+.thea-site .thea-products-showcase__card--consumables .thea-products-showcase__link-icon {
+  width: clamp(16px, 1.25vw, 20px);
+  height: clamp(16px, 1.25vw, 20px);
+}
+
+.thea-site .thea-products-showcase__image,
+.thea-site .thea-products-showcase__image-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thea-site .thea-products-showcase__image-placeholder {
+  background: linear-gradient(140deg, #88d8ec 0%, #4dc2d2 45%, #2ea6b4 100%);
+}
+
+.thea-site .thea-products-showcase__image-placeholder--teal {
+  background: linear-gradient(145deg, #64d8d4 0%, #319fa7 100%);
+}
+
+.thea-site .thea-products-showcase__image-placeholder--navy {
+  background: radial-gradient(circle at 30% 25%, #1f4b72 0%, #0d2b45 70%);
+}
+
+.thea-site .thea-products-showcase__body {
+  flex: 1;
+  padding: 16px;
+}
+
+.thea-site .thea-products-showcase__body h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+.thea-site .thea-products-showcase__body p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.thea-site .thea-products-showcase__card--equipment .thea-products-showcase__body h3,
+.thea-site .thea-products-showcase__card--equipment .thea-products-showcase__body p {
+  color: #fff;
+}
+
+.thea-site .thea-products-showcase__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--thea-prod-blue);
+  text-decoration: none;
+}
+
+.thea-site .thea-products-showcase__link:hover,
+.thea-site .thea-products-showcase__link:focus-visible {
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.thea-site .thea-products-showcase__link-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.thea-site .thea-products-showcase__card--equipment .thea-products-showcase__button-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  margin-top: 14px;
+  width: 100%;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0f4b86;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.thea-site .thea-products-showcase__banner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.32fr) minmax(0, 0.68fr);
+  min-height: clamp(280px, 33vw, 405px);
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+
+.thea-site .thea-products-showcase__banner-media {
+  min-height: 100%;
+}
+
+.thea-site .thea-products-showcase__banner-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(22px, 3.2vw, 34px);
+}
+
+.thea-site .thea-products-showcase__banner-body h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  font-weight: 700;
+  color: #111827;
+}
+
+.thea-site .thea-products-showcase__banner-body p {
+  margin: 0 0 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.thea-site .thea-products-showcase__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.thea-site .thea-products-showcase__tag {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  color: #6b7280;
+  background: #f3f4f6;
+}
+
+.thea-site .thea-products-showcase__quality {
+  margin: 0;
+  padding-top: clamp(38px, 3.5vw, 50px);
+  border-top: 1px solid #f0f1f3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.thea-site .thea-products-showcase__quality-copy h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--thea-prod-blue);
+}
+
+.thea-site .thea-products-showcase__quality-copy p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.thea-site .thea-products-showcase__quality-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.thea-site .thea-products-showcase__quality-certs span {
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0px;
+  color: #9ca3af;
+}
+
+@media (max-width: 1024px) {
+  .thea-site .thea-products-showcase__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .thea-site .thea-products-showcase__card--featured,
+  .thea-site .thea-products-showcase__card--equipment,
+  .thea-site .thea-products-showcase__card--surgical,
+  .thea-site .thea-products-showcase__card--consumables {
+    grid-column: auto;
+  }
+
+  .thea-site .thea-products-showcase__card--consumables {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .thea-site .thea-products-showcase__banner {
+    grid-template-columns: 1fr;
+    min-height: clamp(300px, 52vw, 380px);
+  }
+
+  .thea-site .thea-products-showcase__quality {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .thea-site .thea-products-showcase__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .thea-site .thea-products-showcase__card--featured,
+  .thea-site .thea-products-showcase__card--equipment,
+  .thea-site .thea-products-showcase__card--surgical,
+  .thea-site .thea-products-showcase__card--consumables {
+    grid-column: auto;
+  }
+
+  .thea-site .thea-products-showcase__card--consumables {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__media,
+  .thea-site .thea-products-showcase__card--equipment .thea-products-showcase__media,
+  .thea-site .thea-products-showcase__card--surgical .thea-products-showcase__media,
+  .thea-site .thea-products-showcase__card--consumables .thea-products-showcase__media {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "desc"
+      "link";
+    gap: 10px;
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__link {
+    justify-self: start;
+  }
+
+  .thea-site .thea-products-showcase__banner {
+    min-height: clamp(260px, 58vw, 340px);
+  }
+}
+
+/* Products showcase — mobile cards */
+@media (max-width: 640px) {
+  .thea-site .thea-products-showcase {
+    padding: clamp(40px, 10vw, 56px) 0;
+  }
+
+  .thea-site .thea-products-showcase__shell {
+    padding-inline: clamp(16px, 4vw, 24px);
+    gap: clamp(22px, 5vw, 30px);
+  }
+
+  .thea-site .thea-products-showcase__header {
+    max-width: none;
+  }
+
+  .thea-site .thea-products-showcase__badge {
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    font-size: 9px;
+  }
+
+  .thea-site .thea-products-showcase__title {
+    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 6.5vw, 1.875rem);
+    line-height: 1.12;
+  }
+
+  .thea-site .thea-products-showcase__description {
+    max-width: none;
+    font-size: clamp(0.875rem, 3.5vw, 0.95rem);
+  }
+
+  .thea-site .thea-products-showcase__grid {
+    gap: clamp(14px, 3.5vw, 18px);
+  }
+
+  .thea-site .thea-products-showcase__card {
+    border-radius: 12px;
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .thea-site .thea-products-showcase__card--equipment .thea-products-showcase__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .thea-site .thea-products-showcase__card--surgical .thea-products-showcase__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .thea-site .thea-products-showcase__card--consumables {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .thea-site .thea-products-showcase__card--consumables .thea-products-showcase__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+  }
+
+  .thea-site .thea-products-showcase__card--consumables .thea-products-showcase__body {
+    width: 100%;
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__body {
+    padding: clamp(16px, 4vw, 20px);
+    gap: 8px;
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__body h3 {
+    font-size: clamp(1.125rem, 5vw, 1.35rem);
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__body p {
+    max-width: none;
+    font-size: clamp(13px, 3.4vw, 14px);
+  }
+
+  .thea-site .thea-products-showcase__card--featured .thea-products-showcase__link {
+    white-space: normal;
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+
+  .thea-site .thea-products-showcase__body {
+    padding: clamp(14px, 3.5vw, 18px);
+  }
+
+  .thea-site .thea-products-showcase__body h3 {
+    margin-bottom: 6px;
+    font-size: clamp(1rem, 4.2vw, 1.2rem);
+  }
+
+  .thea-site .thea-products-showcase__body p {
+    font-size: clamp(12px, 3.2vw, 13px);
+    line-height: 1.6;
+  }
+
+  .thea-site .thea-products-showcase__card--equipment .thea-products-showcase__body h3 {
+    font-size: clamp(1.0625rem, 4.5vw, 1.25rem);
+  }
+
+  .thea-site .thea-products-showcase__card--equipment button {
+    margin-top: 12px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+
+  .thea-site .thea-products-showcase__card--consumables .thea-products-showcase__link {
+    margin-top: 10px;
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+
+  .thea-site .thea-products-showcase__link {
+    margin-top: 10px;
+    font-size: clamp(12px, 3.2vw, 13px);
+  }
+
+  .thea-site .thea-products-showcase__link-icon {
+    width: clamp(14px, 3.5vw, 16px);
+    height: clamp(14px, 3.5vw, 16px);
+  }
+
+  .thea-site .thea-products-showcase__banner {
+    min-height: 0;
+    border-radius: 12px;
+  }
+
+  .thea-site .thea-products-showcase__banner-media {
+    min-height: clamp(180px, 48vw, 240px);
+    aspect-ratio: 16 / 10;
+  }
+
+  .thea-site .thea-products-showcase__banner-body {
+    padding: clamp(18px, 4vw, 24px);
+  }
+
+  .thea-site .thea-products-showcase__banner-body h3 {
+    font-size: clamp(1.125rem, 5vw, 1.35rem);
+  }
+
+  .thea-site .thea-products-showcase__banner-body p {
+    font-size: clamp(12px, 3.2vw, 13px);
+  }
+
+  .thea-site .thea-products-showcase__quality {
+    padding-top: clamp(28px, 6vw, 36px);
+    gap: 16px;
+  }
+
+  .thea-site .thea-products-showcase__quality-copy h3 {
+    font-size: clamp(1.25rem, 5.5vw, 1.5rem);
+  }
+}
+
+@media (max-width: 400px) {
+  .thea-site .thea-products-showcase__shell {
+    padding-inline: 16px;
+  }
+
+  .thea-site .thea-products-showcase__grid {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .thea-site .thea-products-showcase__banner {
+    min-height: 405px;
+  }
+}
+
+.thea-site .thea-products-footer {
+  background: #f8f9fb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.thea-site .thea-products-footer__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 24px clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.thea-site .thea-products-footer__brand-wrap {
+  min-width: 0;
+}
+
+.thea-site .thea-products-footer__brand {
+  margin: 0 0 8px;
+  font-family: var(--font-montserrat), var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #005691;
+}
+
+.thea-site .thea-products-footer__copyright {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b7280;
+}
+
+.thea-site .thea-products-footer__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-end;
+}
+
+.thea-site .thea-products-footer__nav a {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.thea-site .thea-products-footer__nav a:hover,
+.thea-site .thea-products-footer__nav a:focus-visible {
+  color: #005691;
+}
+
+@media (max-width: 900px) {
+  .thea-site .thea-products-footer__shell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .thea-site .thea-products-footer__nav {
+    justify-content: flex-start;
+    gap: 14px 18px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */

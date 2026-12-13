@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState } from "react";
 import type { z } from "zod";
@@ -18,7 +19,7 @@ const DEFAULT_HQ = {
 
 const DEFAULT_CONTACT = {
   label: "DIRECT CONTACT",
-  email: "office@cryptonexis.com",
+  email: "info@theamedical.ae",
 };
 
 export default function ProjectsPartnersSection({
@@ -174,7 +175,7 @@ export default function ProjectsPartnersSection({
 
         <aside className="cx-projects-partners__aside" aria-label="Location and contact">
           <div className="cx-projects-partners__map">
-            <img src={mapImage} alt="" width={960} height={480} decoding="async" />
+            <Image src={mapImage} alt={`${hqTitle} location map`} width={960} height={480} decoding="async" />
           </div>
           <div className="cx-projects-partners__info">
             <div className="cx-projects-partners__info-block">

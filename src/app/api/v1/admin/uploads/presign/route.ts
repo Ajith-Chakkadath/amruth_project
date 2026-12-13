@@ -2,10 +2,11 @@ import { z } from "zod";
 import { auth } from "@/auth";
 import { jsonData, jsonError } from "@/lib/api-response";
 import { buildS3ObjectKey, createPresignedUpload } from "@/lib/s3";
+import { getAllowedImageContentTypes } from "@/lib/security";
 
 const bodySchema = z.object({
   fileName: z.string().min(1),
-  contentType: z.string().min(1),
+  contentType: z.enum(getAllowedImageContentTypes()),
   folder: z.string().min(1),
 });
 

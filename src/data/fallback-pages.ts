@@ -71,40 +71,40 @@ const homeHeroData = {
 
 const homeFoundationData = {
   eyebrow: "",
-  title: ["The Foundation of", "Digital Trust"],
+  title: ["The Foundation of", "Clinical Supply"],
   description:
-    "Cryptonexis Limited stands at the forefront of the UAE’s evolving digital economy. As a regulated issuer of non-fungible tokens, we provide institutional clients with the legal and technical scaffolding required for sophisticated asset management.",
+    "THEA Medical Store supports healthcare providers across the UAE with licensed medical distribution, clinical-grade products, and responsive procurement coordination.",
   highlights: [],
   image: "/home/thea-intro.png",
   href: "",
   expcount: 0,
   more:
-    "Our approach is built on three core pillars: regulatory compliance, architectural integrity, and cryptographic security. We do not participate in speculative retail markets; we build utility-driven ecosystems for the modern enterprise.",
+    "Our approach is built on three core pillars: regulatory compliance, dependable sourcing, and clinical service continuity.",
 };
 
 const homeCapabilitiesData = {
   eyebrow: "CAPABILITIES",
-  title: "Strategic Issuance",
+  title: "Healthcare Supply",
   description:
-    "Leveraging advanced smart contract engineering to deliver robust digital asset solutions for the global market.",
+    "Providing dependable medical supply, equipment, and support services for healthcare facilities.",
   pillars: [
     {
-      icon: "tokenize",
-      title: "Asset Tokenization",
+      icon: "medical",
+      title: "Medical Distribution",
       description:
-        "Converting physical and intellectual property into compliant digital representations.",
+        "Supplying licensed pharmaceuticals, consumables, and healthcare products.",
     },
     {
       icon: "compass",
-      title: "Contract Architecture",
+      title: "Equipment Support",
       description:
-        "Custom smart contract development with rigorous multi-stage security auditing.",
+        "Coordinating medical equipment sourcing, rental, and service support.",
     },
     {
       icon: "gavel",
-      title: "Regulatory Advisory",
+      title: "Regulatory Compliance",
       description:
-        "Navigating complex international digital asset laws for seamless issuance.",
+        "Supporting procurement under UAE healthcare and quality requirements.",
     },
   ],
 };
@@ -117,56 +117,56 @@ const aboutInquiryData = { ...theaAboutInquiryDefaults };
 const aboutFooterData = { ...theaAboutFooterDefaults };
 
 const servicesLicensingData = {
-  eyebrow: "INSTITUTIONAL DIGITAL ASSETS",
+  eyebrow: "LICENSED MEDICAL SERVICES",
   title: ["Services &", "Licensing."],
   description:
-    "Providing high-end architectural infrastructure for digital asset issuance within a regulated framework. Precise. Authorized. Institutional.",
+    "Providing medical distribution and equipment services within a regulated UAE healthcare framework. Reliable. Authorized. Clinical.",
   reliabilityTitle: "Institutional Reliability.",
   reliabilityDescription:
-    "Our infrastructure is built on the premise of architectural precision. We eliminate volatility through rigorous compliance and verified blockchain stamps.",
+    "Our operations are built around compliant sourcing, responsive support, and dependable delivery for healthcare providers.",
   cards: [
     {
-      title: "NFT Creation",
+      title: "Medical Supply",
       description:
-        "Architecting bespoke smart contract environments for large-scale digital asset minting. Ensuring structural integrity across multiple chain protocols.",
-      linkLabel: "PROTOCOL DETAILS →",
+        "Coordinating pharmaceutical, consumable, and surgical supply requirements for clinical facilities.",
+      linkLabel: "SUPPLY DETAILS →",
       linkHref: "/contact",
       icon: "blocks",
     },
     {
-      title: "NFT Issuance",
+      title: "Equipment Services",
       description:
-        "Managed deployment of verified digital stamps and high-volume asset issuance. Integrated provenance tracking for institutional-grade reliability.",
-      linkLabel: "ISSUANCE FRAMEWORK →",
+        "Supporting procurement, rental, and lifecycle coordination for medical equipment.",
+      linkLabel: "SERVICE FRAMEWORK →",
       linkHref: "/contact",
       icon: "shield-check",
     },
   ],
   licenses: [
     {
-      licenseNumber: "RAK-CNX-2024-001",
-      authority: "RAK Economic Zone",
-      legalType: "Commercial Digital Assets",
+      licenseNumber: "THEA-UAE-2024-001",
+      authority: "UAE Healthcare Supply",
+      legalType: "Medical Products Supply",
       location: "UAE",
       status: "LICENSED",
     },
     {
-      licenseNumber: "IF-UAE-9932-A",
-      authority: "Freezone Authority",
-      legalType: "Technology Infrastructure",
+      licenseNumber: "THEA-UAE-9932-A",
+      authority: "Healthcare Provider Network",
+      legalType: "Clinical Equipment Supply",
       location: "Dubai",
       status: "LICENSED",
     },
     {
-      licenseNumber: "GB-SEC-LP-8812",
-      authority: "Global Blockchain Council",
-      legalType: "Security Protocol Member",
+      licenseNumber: "THEA-UAE-8812",
+      authority: "Quality Assurance Program",
+      legalType: "Healthcare Distribution Support",
       location: "International",
       status: "LICENSED",
     },
   ],
   complianceNotice:
-    "CRYPTONEXIS LIMITED OPERATES UNDER STRICT COMPLIANCE MANDATES AS REQUIRED BY UAE RAK ECONOMIC ZONE REGULATIONS. ALL ASSET MINTING PROTOCOLS ARE AUDITED QUARTERLY FOR STRUCTURAL INTEGRITY.",
+    "THEA MEDICAL STORE OPERATES UNDER UAE HEALTHCARE COMPLIANCE REQUIREMENTS. SUPPLY AND EQUIPMENT SERVICES FOLLOW QUALITY AND DOCUMENTATION CONTROLS.",
 };
 
 const contactInquiryData = {
@@ -230,43 +230,43 @@ const contactInquiryData = {
 };
 
 const projectsHeroData = {
-  eyebrow: "INSTITUTIONAL PORTFOLIO",
-  titleLines: ["Strategic Digital", "Assets & NFT", "Infrastructure"],
+  eyebrow: "HEALTHCARE PORTFOLIO",
+  titleLines: ["Healthcare Supply", "Projects &", "Deployments"],
   description:
-    "Archiving the evolution of institutional-grade tokenization and distributed ledger deployments across the MENA region.",
+    "Selected healthcare supply and equipment coordination work serving providers across the UAE.",
 };
 
 const projectsGridData = {
   items: [
     {
-      category: "Real Estate",
-      title: "RAK Waterfront Series",
-      image: "/projects/rak-waterfront.jpg",
+      category: "Hospital Supply",
+      title: "Regional Hospital Supply",
+      image: "/Clients/Modern hospital hallway with clean lines.png",
     },
     {
-      category: "Protocol",
-      title: "Ledger Identity V.2",
-      image: "/projects/ledger-identity.jpg",
+      category: "Equipment",
+      title: "Clinical Equipment Rollout",
+      image: "/services/equipment-trading.jpg",
     },
     {
-      category: "Finance",
-      title: "Sovereign Debt Tokens",
-      image: "/projects/sovereign-debt.jpg",
+      category: "Pharmaceuticals",
+      title: "Essential Medicines Support",
+      image: "/products/Pharmaceutical collection.png",
     },
     {
       category: "Logistics",
-      title: "Supply Chain Registry",
-      image: "/projects/supply-chain.jpg",
+      title: "Healthcare Supply Chain",
+      image: "/Clients/supply-chain.jpg",
     },
     {
-      category: "Governance",
-      title: "Citizen DAO Protocol",
-      image: "/projects/citizen-dao.jpg",
+      category: "Care Network",
+      title: "Clinical Provider Network",
+      image: "/home/Medical Equipment.png",
     },
     {
-      category: "Luxury",
-      title: "Heritage Asset Vault",
-      image: "/projects/heritage-vault.jpg",
+      category: "Storage",
+      title: "Medical Storage Coordination",
+      image: "/services/Pharmaceutical storage facility.png",
     },
   ],
 };
@@ -274,7 +274,7 @@ const projectsGridData = {
 const projectsIntegrityData = {
   heading: "Institutional Integrity by Design",
   description:
-    "Cryptonexis operates at the intersection of regulatory compliance and technological frontier, ensuring each partnership is built on a foundation of absolute transparency.",
+    "THEA Medical Store operates at the intersection of healthcare compliance and dependable supply, ensuring each partnership is built on clarity and service discipline.",
   items: [
     {
       icon: "verified",
@@ -286,19 +286,19 @@ const projectsIntegrityData = {
       icon: "location",
       title: "Strategic UAE location",
       description:
-        "Headquartered in the RAK Economic Zone, a global hub for digital asset innovation.",
+        "Serving healthcare providers from a strategic UAE base.",
     },
     {
       icon: "compass",
       title: "Focused expertise",
       description:
-        "Deep specialization in NFT architecture and institutional blockchain deployments.",
+        "Focused experience in medical products, consumables, and equipment support.",
     },
     {
       icon: "eye",
       title: "Transparent operations",
       description:
-        "Real-time reporting and absolute clarity in all asset management protocols.",
+        "Clear procurement coordination and documentation throughout each engagement.",
     },
   ],
 };
@@ -308,16 +308,23 @@ const projectsPartnersData = {
   submitLabel: "SEND INQUIRY",
   mapImage: "/projects/rak-map.jpg",
   hqLabel: "HQ LOCATION",
-  hqTitle: "RAK Economic Zone",
-  hqAddress: "Al Hamra Industrial Zone-FZ, Ras Al Khaimah, United Arab Emirates",
+  hqTitle: "Dubai, UAE",
+  hqAddress: "Business Bay, Dubai, United Arab Emirates",
   contactLabel: "DIRECT CONTACT",
-  contactEmail: "office@cryptonexis.com",
+  contactEmail: "info@theamedical.ae",
   placeholders: {
     name: "Full Name",
-    email: "Institutional Email",
+    email: "Work Email",
     subject: "Subject of Inquiry",
-    message: "Brief Summary of Project/Inquiry",
+    message: "Brief Summary of Requirement",
   },
+};
+
+const legalNoticeData = {
+  title: "Legal Information",
+  description:
+    "This page is available as a fallback while the CMS legal content is being prepared. Contact THEA Medical Store for current privacy or service terms.",
+  action: { label: "Contact Us", href: "/contact" },
 };
 
 const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
@@ -403,21 +410,6 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     ]),
     isPreview: false,
   },
-  projects: {
-    slug: "projects",
-    title: "Projects",
-    status: "published",
-    seoTitle: "Projects | THEA Medical Store",
-    seoDescription:
-      "Explore THEA Medical Store partnerships and healthcare supply deployments serving providers across the UAE.",
-    effectiveSections: sections("projects", [
-      { type: "projectsHero", order: 0, data: projectsHeroData },
-      { type: "projectsGrid", order: 1, data: projectsGridData },
-      { type: "projectsIntegrity", order: 2, data: projectsIntegrityData },
-      { type: "projectsPartners", order: 3, data: projectsPartnersData },
-    ]),
-    isPreview: false,
-  },
   contact: {
     slug: "contact",
     title: "Contact Us",
@@ -446,9 +438,28 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     ]),
     isPreview: false,
   },
+  privacy: {
+    slug: "privacy",
+    title: "Privacy Policy",
+    status: "published",
+    seoTitle: "Privacy Policy | THEA Medical Store",
+    seoDescription:
+      "Privacy information for THEA Medical Store website inquiries and communications.",
+    effectiveSections: sections("privacy", [{ type: "cta", order: 0, data: legalNoticeData }]),
+    isPreview: false,
+  },
+  terms: {
+    slug: "terms",
+    title: "Terms of Service",
+    status: "published",
+    seoTitle: "Terms of Service | THEA Medical Store",
+    seoDescription:
+      "Service terms information for THEA Medical Store website visitors and customers.",
+    effectiveSections: sections("terms", [{ type: "cta", order: 0, data: legalNoticeData }]),
+    isPreview: false,
+  },
 };
 
 export function getFallbackPageView(slug: string): PublicPageView | null {
   return FALLBACK_BY_SLUG[slug] ?? null;
 }
-

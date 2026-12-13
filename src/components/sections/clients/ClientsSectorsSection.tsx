@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { clientsSectorsDataSchema } from "@/schemas/sections";
 import { theaClientsSectorsDefaults } from "@/data/thea-clients-sections";
@@ -95,9 +96,9 @@ export default function ClientsSectorsSection({ content }: { content: Content })
                   </div>
                   <div className="thea-clients-sectors__card-media">
                     {imageSrc ? (
-                      <img
+                      <Image
                         src={imageSrc}
-                        alt=""
+                        alt={card.title}
                         className="thea-clients-sectors__card-image"
                         width={560}
                         height={320}
@@ -120,9 +121,9 @@ export default function ClientsSectorsSection({ content }: { content: Content })
                   <SectorCardBody card={card} />
                   {imageSrc ? (
                     <div className="thea-clients-sectors__card-thumb">
-                      <img
+                      <Image
                         src={imageSrc}
-                        alt=""
+                        alt={card.title}
                         className="thea-clients-sectors__card-thumb-image"
                         width={400}
                         height={120}

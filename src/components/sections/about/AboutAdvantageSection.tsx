@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutAdvantageDataSchema } from "@/schemas/sections";
 
@@ -23,7 +24,7 @@ export default function AboutAdvantageSection({
 
         <div className="about-advantage__media">
           <div className="about-advantage__image-frame">
-            <img
+            <Image
               src={content.image}
               alt="Aerial business district with global expansion imagery"
               width={1200}

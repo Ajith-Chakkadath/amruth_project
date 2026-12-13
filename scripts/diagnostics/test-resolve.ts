@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config({ path: ".env" });
 dotenv.config({ path: ".env.local", override: true });
-import { resolvePageForRequest } from "./src/lib/content/pages";
+import { resolvePageForRequest } from "../../src/lib/content/pages";
 
 async function testResolve() {
   Object.assign(process.env, { NODE_ENV: "production" }); // Force production check

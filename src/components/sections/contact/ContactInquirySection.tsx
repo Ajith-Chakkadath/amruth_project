@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState } from "react";
 import type { z } from "zod";
@@ -484,7 +485,7 @@ export default function ContactInquirySection({
         <div className="section-shell cx-contact__matrix-shell">
           <div className="cx-contact__matrix-media">
             {useStaticMap ? (
-              <img
+              <Image
                 src={mapImage}
                 alt={mapAlt}
                 width={1600}

@@ -11,6 +11,9 @@ export async function DELETE(_request: Request, context: RouteContext) {
   if (!session?.user) {
     return jsonError("unauthorized", "Sign in required", 401);
   }
+  if (session.user.role !== "admin") {
+    return jsonError("forbidden", "Administrator access required", 403);
+  }
 
   const { id } = await context.params;
   if (!mongoose.Types.ObjectId.isValid(id)) {

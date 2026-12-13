@@ -7,7 +7,7 @@ type ProjectsIntegrityContent = z.infer<typeof projectsIntegrityDataSchema>;
 const DEFAULT_HEADING = "Institutional Integrity by Design";
 
 const DEFAULT_DESCRIPTION =
-  "Cryptonexis operates at the intersection of regulatory compliance and technological frontier, ensuring each partnership is built on a foundation of absolute transparency.";
+  "THEA Medical Store operates at the intersection of healthcare compliance and dependable supply, ensuring each partnership is built on clarity and service discipline.";
 
 const DEFAULT_ITEMS = [
   {
@@ -20,19 +20,19 @@ const DEFAULT_ITEMS = [
     icon: "location",
     title: "Strategic UAE location",
     description:
-      "Headquartered in the RAK Economic Zone, a global hub for digital asset innovation.",
+      "Serving healthcare providers across the UAE through a dependable local supply network.",
   },
   {
     icon: "compass",
     title: "Focused expertise",
     description:
-      "Deep specialization in NFT architecture and institutional blockchain deployments.",
+      "Focused expertise in pharmaceutical products, medical equipment, and provider support.",
   },
   {
     icon: "eye",
     title: "Transparent operations",
     description:
-      "Real-time reporting and absolute clarity in all asset management protocols.",
+      "Clear communication and accountable coordination throughout every supply request.",
   },
 ];
 

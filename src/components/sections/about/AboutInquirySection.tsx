@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState } from "react";
 import { Clock, Mail, MapPin, Phone, type LucideProps } from "lucide-react";
@@ -312,9 +313,9 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
             <div className="thea-about-inquiry__map-card">
               <div className="thea-about-inquiry__map-media">
                 {mapImage ? (
-                  <img
+                  <Image
                     src={mapImage}
-                    alt=""
+                    alt={`${map.title || "Office"} location map`}
                     className="thea-about-inquiry__map-image"
                     width={480}
                     height={280}

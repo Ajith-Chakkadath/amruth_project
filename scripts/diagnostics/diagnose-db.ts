@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 dotenv.config({ path: ".env" });
 dotenv.config({ path: ".env.local", override: true });
 import mongoose from "mongoose";
-import Page from "./src/models/Page.js";
+import Page from "../../src/models/Page.js";
 
 type DiagnosticSection = {
   type?: string;
