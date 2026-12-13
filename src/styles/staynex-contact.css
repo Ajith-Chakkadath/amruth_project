@@ -1,0 +1,313 @@
+/* Staynex contact reference layout */
+.staynex-site .staynex-contact {
+  --staynex-contact-navy: #0f2346;
+  --staynex-contact-bg: #f7f8fa;
+  --staynex-contact-text: #64748b;
+  background: var(--staynex-contact-bg);
+}
+
+.staynex-site .staynex-contact__hero {
+  min-height: clamp(140px, 18vw, 240px);
+  margin-bottom: 0 !important;
+}
+
+.staynex-site .staynex-contact__hero-overlay {
+  background: rgba(15, 35, 70, 0.72);
+}
+
+.staynex-site .staynex-contact__hero-content {
+  max-width: 620px;
+  padding: 24px 20px;
+}
+
+.staynex-site .staynex-contact__hero-title {
+  margin-bottom: 6px;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.staynex-site .staynex-contact__hero-description {
+  font-size: clamp(0.68rem, 0.95vw, 0.9rem);
+  line-height: 1.35;
+}
+
+.staynex-site .staynex-contact__main {
+  padding: clamp(32px, 5vw, 54px) 0 clamp(36px, 5vw, 60px);
+}
+
+.staynex-site .staynex-contact__shell {
+  max-width: 1080px;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+.staynex-site .staynex-contact__body {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.96fr);
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.staynex-site .staynex-contact__aside-title,
+.staynex-site .staynex-contact__form-title {
+  margin-bottom: 9px;
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 700;
+  color: #0f2346;
+}
+
+.staynex-site .staynex-contact__aside-title {
+  display: block;
+}
+
+.staynex-site .staynex-contact__aside-title::before {
+  display: none;
+  content: none;
+}
+
+.staynex-site .staynex-contact__aside-description {
+  max-width: 360px;
+  margin-bottom: 18px;
+  font-size: clamp(0.76rem, 0.95vw, 0.95rem);
+  line-height: 1.5;
+}
+
+.staynex-site .staynex-contact__details {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.staynex-site .staynex-contact__detail {
+  gap: 9px;
+}
+
+.staynex-site .staynex-contact__detail-icon-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  color: #0f2346;
+  background: #eef0f3;
+}
+
+.staynex-site .staynex-contact__detail-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.staynex-site .staynex-contact__detail-body {
+  gap: 2px;
+}
+
+.staynex-site .staynex-contact__detail-label,
+.staynex-site .staynex-contact__social-label {
+  font-size: clamp(0.72rem, 0.9vw, 0.85rem);
+}
+
+.staynex-site .staynex-contact__detail-value,
+.staynex-site .staynex-contact__detail-note {
+  font-size: clamp(0.66rem, 0.8vw, 0.78rem);
+  line-height: 1.35;
+}
+
+.staynex-site .staynex-contact__social {
+  gap: 8px;
+}
+
+.staynex-site .staynex-contact__social-links {
+  gap: 6px;
+}
+
+.staynex-site .staynex-contact__social-link {
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+.staynex-site .staynex-contact__map-card-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  color: #ffffff;
+  background: #0f2346;
+}
+
+.staynex-site .staynex-contact__map-media,
+.staynex-site .staynex-contact__map-media iframe,
+.staynex-site .staynex-contact__map-media img,
+.staynex-site .staynex-contact__map-frame,
+.staynex-site .staynex-contact__map-fallback {
+  height: clamp(220px, 28vw, 360px);
+}
+
+.staynex-site .staynex-contact__map-media {
+  min-height: clamp(220px, 28vw, 360px);
+}
+
+.staynex-site .staynex-contact__map-card {
+  max-width: 176px;
+  padding: 14px 16px;
+  border-radius: 5px;
+  gap: 8px;
+}
+
+.staynex-site .staynex-contact__map-card-title {
+  margin-bottom: 3px;
+  font-size: 0.72rem;
+}
+
+.staynex-site .staynex-contact__map-card-address {
+  margin-bottom: 6px;
+  font-size: 0.55rem;
+  line-height: 1.35;
+}
+
+.staynex-site .staynex-contact__map-link {
+  font-size: 0.58rem;
+}
+
+.staynex-site .staynex-contact__form-panel {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+  box-sizing: border-box;
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 2px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+}
+
+.staynex-site .staynex-contact__form-description {
+  margin-bottom: 14px;
+  font-size: clamp(0.7rem, 0.85vw, 0.82rem);
+  line-height: 1.4;
+}
+
+.staynex-site .staynex-contact__form {
+  gap: 10px;
+}
+
+.staynex-site .staynex-contact__form-row {
+  gap: 10px;
+}
+
+.staynex-site .staynex-contact__field {
+  gap: 4px;
+}
+
+.staynex-site .staynex-contact__label {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.staynex-site .staynex-contact__input {
+  padding: 8px 9px;
+  border-radius: 2px;
+  font-size: clamp(0.7rem, 0.8vw, 0.82rem);
+}
+
+.staynex-site .staynex-contact__field-hint {
+  font-size: 8px;
+}
+
+.staynex-site .staynex-contact__textarea {
+  min-height: 64px;
+}
+
+.staynex-site .staynex-contact__submit {
+  color: #ffffff;
+  background: #0f2346;
+  padding: 9px 12px;
+  border-radius: 2px;
+  font-size: clamp(0.7rem, 0.8vw, 0.82rem);
+}
+
+.staynex-site .staynex-contact__submit:hover:not(:disabled),
+.staynex-site .staynex-contact__submit:focus-visible {
+  background: #0b1c3a;
+}
+
+@media (min-width: 1200px) {
+  .staynex-site .staynex-contact__shell {
+    max-width: 1280px;
+    padding-inline: 24px;
+  }
+
+  .staynex-site .staynex-contact__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .staynex-site .staynex-contact__aside-description {
+    max-width: 520px;
+  }
+
+  .staynex-site .staynex-contact__form-panel {
+    justify-self: end;
+  }
+
+  .staynex-site .staynex-contact__hero-title {
+    font-size: 2.75rem;
+  }
+
+  .staynex-site .staynex-contact__hero-description {
+    font-size: 0.95rem;
+  }
+
+  .staynex-site .staynex-contact__aside-title,
+  .staynex-site .staynex-contact__form-title {
+    font-size: 1.35rem;
+  }
+
+  .staynex-site .staynex-contact__aside-description {
+    font-size: 1rem;
+  }
+
+  .staynex-site .staynex-contact__detail-icon-wrap {
+    width: 30px;
+    height: 30px;
+  }
+
+  .staynex-site .staynex-contact__detail-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .staynex-site .staynex-contact__detail-label,
+  .staynex-site .staynex-contact__social-label {
+    font-size: 0.9rem;
+  }
+
+  .staynex-site .staynex-contact__detail-value,
+  .staynex-site .staynex-contact__detail-note {
+    font-size: 0.8rem;
+  }
+
+  .staynex-site .staynex-contact__form-description {
+    font-size: 0.85rem;
+  }
+
+  .staynex-site .staynex-contact__label {
+    font-size: 10px;
+  }
+
+  .staynex-site .staynex-contact__input,
+  .staynex-site .staynex-contact__submit {
+    font-size: 12px;
+  }
+
+  .staynex-site .staynex-contact__field-hint {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .staynex-site .staynex-contact__body {
+    grid-template-columns: 1fr;
+  }
+
+  .staynex-site .staynex-contact__form-panel {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .staynex-site .staynex-contact__form-row {
+    grid-template-columns: 1fr;
+  }
+}

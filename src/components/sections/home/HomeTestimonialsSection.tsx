@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import type { z } from "zod";
 import type { homeTestimonialsDataSchema } from "@/schemas/sections";
-import { theaHomeTestimonialsDefaults } from "@/data/thea-home-sections";
+import { theaHomeTestimonialsDefaults } from "@/data/staynex-home-sections";
 
 type HomeTestimonialsContent = z.infer<typeof homeTestimonialsDataSchema>;
 
@@ -75,7 +77,7 @@ export default function HomeTestimonialsSection({
                 <p className="staynex-testimonials__role">{role}</p>
               </div>
               {image ? (
-                <img
+                <Image
                   className="staynex-testimonials__avatar"
                   src={image}
                   alt={`${active.name}, ${role}`}

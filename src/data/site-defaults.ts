@@ -55,41 +55,38 @@ export const defaultFooterMeta = {
   legalTitle: "Legal",
   ctaLabel: "",
   ctaHref: "/contact",
-  legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms of Service", href: "/terms" },
-  ],
+  legal: [] as Array<{ label: string; href: string }>,
 };
 
 export const defaultApplyNowModal = {
-  panelTitle: "Unlock Your Potential",
+  panelTitle: "Start Your Property Inquiry",
   panelDescription:
-    "Join a global community of innovators and business leaders in Dubai's premier business hub.",
-  panelHighlights: ["Elite Faculty", "Global Network", "Startup Incubator"],
+    "Connect with Staynex Real Estate for tailored support across buying, selling, leasing, and investment advisory.",
+  panelHighlights: ["Curated Properties", "Global Network", "Private Advisory"],
   formTitle: "Request Information",
-  formDescription: "Fill in the details below to receive a personalized program consultation.",
+  formDescription: "Fill in the details below to receive a personalized property consultation.",
   fullNameLabel: "FULL NAME",
   fullNamePlaceholder: "Enter your full name",
   phoneLabel: "PHONE NUMBER",
   phonePlaceholder: "+971      50 123 4567",
   emailLabel: "WORK EMAIL",
   emailPlaceholder: "email@company.com",
-  cityLabel: "SELECT CITY",
+  cityLabel: "PREFERRED CITY",
   cityPlaceholder: "Choose City",
   cityOptions: ["Dubai", "Abu Dhabi", "Sharjah"],
-  experienceLabel: "EXPERIENCE",
-  experiencePlaceholder: "Years of Experience",
-  experienceOptions: ["0-2 Years", "3-5 Years", "6-10 Years", "10+ Years"],
+  experienceLabel: "PROPERTY GOAL",
+  experiencePlaceholder: "Select goal",
+  experienceOptions: ["Buy", "Sell", "Lease", "Invest"],
   messageLabel: "MESSAGE (OPTIONAL)",
-  messagePlaceholder: "Tell us about your career goals...",
+  messagePlaceholder: "Tell us about your property requirements...",
   customFields: [] as Array<{
     label: string;
     placeholder: string;
     inputType: "text" | "email" | "number";
   }>,
   termsText: "I agree to the Terms of Service and Privacy Policy.",
-  marketingConsentText: "I consent to receive promotional offers and communication via email and SMS.",
-  submitLabel: "ENROLL NOW",
+  marketingConsentText: "I consent to receive property updates and communication via email and SMS.",
+  submitLabel: "SUBMIT INQUIRY",
 };
 
 /** Site-wide SEO fallbacks (admin Site Global + metadata). */
@@ -134,4 +131,3 @@ export const defaultPageSeoBySlug: Record<
       "Contact Staynex Real Estate LLC. Reach our team by phone, email, or send an inquiry — we're here to help with property listings, viewings, and investment advisory.",
   },
 };
-

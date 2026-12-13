@@ -5,27 +5,27 @@ import SimpleIcon from "@/components/sections/SimpleIcon";
 
 type ServicesLicensingContent = z.infer<typeof servicesLicensingDataSchema>;
 
-const DEFAULT_EYEBROW = "INSTITUTIONAL DIGITAL ASSETS";
+const DEFAULT_EYEBROW = "TRUSTED PROPERTY ADVISORY";
 
-const DEFAULT_TITLE = ["Services &", "Licensing."];
+const DEFAULT_TITLE = ["Services &", "Standards."];
 
 const DEFAULT_DESCRIPTION =
-  "Providing high-end architectural infrastructure for digital asset issuance within a regulated framework. Precise. Authorized. Institutional.";
+  "Providing thoughtful real estate advisory within a clear, professional framework. Precise. Trusted. Client-focused.";
 
 const DEFAULT_CARDS = [
   {
-    title: "NFT Creation",
+    title: "Property Acquisition",
     description:
-      "Architecting bespoke smart contract environments for large-scale digital asset minting. Ensuring structural integrity across multiple chain protocols.",
-    linkLabel: "PROTOCOL DETAILS →",
+      "From identifying the right opportunity to completing the transaction, we provide structured guidance at every step.",
+    linkLabel: "SERVICE DETAILS →",
     linkHref: "/contact",
     icon: "blocks" as const,
   },
   {
-    title: "NFT Issuance",
+    title: "Portfolio Advisory",
     description:
-      "Managed deployment of verified digital stamps and high-volume asset issuance. Integrated provenance tracking for institutional-grade reliability.",
-    linkLabel: "ISSUANCE FRAMEWORK →",
+      "Build and manage a resilient property portfolio with market insight, valuation support, and long-term strategy.",
+    linkLabel: "ADVISORY DETAILS →",
     linkHref: "/contact",
     icon: "shield-check" as const,
   },
@@ -33,35 +33,35 @@ const DEFAULT_CARDS = [
 
 const DEFAULT_LICENSES = [
   {
-    licenseNumber: "RAK-CNX-2024-001",
-    authority: "RAK Economic Zone",
-    legalType: "Commercial Digital Assets",
+    licenseNumber: "STX-RE-2024-001",
+    authority: "Staynex Real Estate LLC",
+    legalType: "Real Estate Advisory",
     location: "UAE",
-    status: "LICENSED",
+    status: "ACTIVE",
   },
   {
-    licenseNumber: "IF-UAE-9932-A",
-    authority: "Freezone Authority",
-    legalType: "Technology Infrastructure",
+    licenseNumber: "STX-RE-2024-002",
+    authority: "Staynex Real Estate LLC",
+    legalType: "Property Management",
     location: "Dubai",
-    status: "LICENSED",
+    status: "ACTIVE",
   },
   {
-    licenseNumber: "GB-SEC-LP-8812",
-    authority: "Global Blockchain Council",
-    legalType: "Security Protocol Member",
-    location: "International",
-    status: "LICENSED",
+    licenseNumber: "STX-RE-2024-003",
+    authority: "Staynex Real Estate LLC",
+    legalType: "Investment Advisory",
+    location: "Global",
+    status: "ACTIVE",
   },
 ];
 
 const DEFAULT_COMPLIANCE =
-  "CRYPTONEXIS LIMITED OPERATES UNDER STRICT COMPLIANCE MANDATES AS REQUIRED BY UAE RAK ECONOMIC ZONE REGULATIONS. ALL ASSET MINTING PROTOCOLS ARE AUDITED QUARTERLY FOR STRUCTURAL INTEGRITY.";
+  "STAYNEX REAL ESTATE OPERATES WITH CLEAR PROFESSIONAL STANDARDS, DETAILED DUE DILIGENCE, AND A CLIENT-FIRST APPROACH TO EVERY PROPERTY TRANSACTION.";
 
-const DEFAULT_RELIABILITY_TITLE = "Institutional Reliability.";
+const DEFAULT_RELIABILITY_TITLE = "Professional Reliability.";
 
 const DEFAULT_RELIABILITY_DESCRIPTION =
-  "Our infrastructure is built on the premise of architectural precision. We eliminate volatility through rigorous compliance and verified blockchain stamps.";
+  "Our advisory process is built on market intelligence, careful evaluation, and transparent communication from first consultation to completion.";
 
 function BlocksIcon({ className }: { className?: string }) {
   return (

@@ -1,6 +1,5 @@
 import { resolveHeaderActions } from "@/lib/header-actions";
 import {
-  defaultApplyNowModal,
   defaultFooterMeta,
   defaultHeaderActions,
   defaultNavItems,
@@ -11,9 +10,6 @@ import { resolveFooterContent } from "@/lib/resolve-site-footer";
 import ConditionalSiteFooter from "@/components/layout/ConditionalSiteFooter";
 import { type FooterColumn } from "@/components/layout/SiteFooter";
 import SiteHeader from "@/components/layout/SiteHeader";
-import ApplyNowModal from "@/components/apply/ApplyNowModal";
-
-export const dynamic = "force-dynamic";
 
 export default async function MarketingLayout({
   children,
@@ -36,22 +32,17 @@ export default async function MarketingLayout({
     global?.footerColumns as FooterColumn[] | undefined,
     global?.footerMeta as typeof defaultFooterMeta | undefined,
   );
-  const applyNowModal = {
-    ...defaultApplyNowModal,
-    ...((global?.applyNowModal as Partial<typeof defaultApplyNowModal> | undefined) ?? {}),
-  };
   const headerActions = resolveHeaderActions(
     global?.headerActions as Partial<typeof defaultHeaderActions> | undefined,
   );
   return (
-    <div className="owtc-app cx-site">
+    <div className="staynex-app staynex-site">
       <SiteHeader
         navItems={navItems}
         brandTitle={headerBrand}
         headerActions={headerActions}
       />
-      <main className="cx-site__main">{children}</main>
-      <ApplyNowModal content={applyNowModal} />
+      <main className="staynex-site__main">{children}</main>
       <ConditionalSiteFooter columns={footerColumns} meta={footerMeta} />
     </div>
   );

@@ -4,13 +4,13 @@ import { useEffect, useMemo } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
-import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
+import StaynexHomeIconPicker from "@/components/admin/StaynexHomeIconPicker";
 import HeroFeatureIcon from "@/components/sections/home/HeroFeatureIcon";
 import { adamHomeHeroDefaults } from "@/data/adam-home-page-sections";
 import {
   adamHomeHeroFeatureCardDefaults,
   THEA_HERO_FEATURE_ICON_OPTIONS,
-} from "@/data/thea-hero-feature-icon-options";
+} from "@/data/staynex-hero-feature-icon-options";
 
 type HeroFormValues = {
   badge: string;

@@ -1,11 +1,12 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutOverviewDataSchema } from "@/schemas/sections";
-import { staynexAboutOverviewDefaults } from "@/data/thea-about-sections";
+import { staynexAboutOverviewDefaults } from "@/data/staynex-about-sections";
 
 type AboutOverviewContent = z.infer<typeof aboutOverviewDataSchema>;
 
 const DEFAULT_IMAGE =
-  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80";
+  "/properties/Image (18).png";
 
 export default function AboutOverviewSection({ content }: { content: AboutOverviewContent }) {
   const eyebrow = content.eyebrow?.trim() || staynexAboutOverviewDefaults.eyebrow;
@@ -40,7 +41,7 @@ export default function AboutOverviewSection({ content }: { content: AboutOvervi
           </div>
 
           <figure className="staynex-about-legacy__figure">
-            <img
+            <Image
               className="staynex-about-legacy__image"
               src={featuredImage}
               alt={`${title} — luxury property showcase`}

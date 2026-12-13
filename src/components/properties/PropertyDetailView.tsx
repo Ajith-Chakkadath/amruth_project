@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import StaynexPropertyAmenityIcon from "@/components/icons/StaynexPropertyAmenityIcon";
@@ -126,11 +128,12 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
         {heroImage ? (
           <div className="staynex-property-detail__gallery">
             <figure className="staynex-property-detail__gallery-main">
-              <img
+              <Image
                 src={heroImage}
                 alt={`${property.name} — main property photo`}
                 width={1200}
                 height={720}
+                loading="eager"
                 decoding="async"
               />
             </figure>
@@ -144,7 +147,7 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
                       : ""
                   }`}
                 >
-                  <img
+                  <Image
                     src={image}
                     alt={`${property.name} — gallery photo ${index + 2}`}
                     width={400}
@@ -251,7 +254,7 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
               <h2 className="staynex-property-detail__section-title">Location</h2>
               <div className="staynex-property-detail__map">
                 {mapImage ? (
-                  <img
+                  <Image
                     className="staynex-property-detail__map-media"
                     src={mapImage}
                     alt={`Map showing location of ${property.name}${address ? ` at ${address}` : ""}`}
@@ -317,7 +320,7 @@ export default function PropertyDetailView({ property }: { property: PropertyLis
             <div className="staynex-property-detail__sidebar-inner">
             <article className="staynex-property-detail__agent-card">
               {agent.image ? (
-                <img
+                <Image
                   className="staynex-property-detail__agent-photo"
                   src={agent.image}
                   alt={`${agentName}, ${agentTitle}`}

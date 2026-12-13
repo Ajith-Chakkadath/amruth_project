@@ -49,6 +49,7 @@ export default function ImageUploadField({
     const payload = {
       fileName: file.name,
       contentType: file.type || "application/octet-stream",
+      fileSize: file.size,
       folder,
     };
 

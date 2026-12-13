@@ -1,6 +1,6 @@
 "use client";
 
-import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
+import StaynexHomeIconPicker from "@/components/admin/StaynexHomeIconPicker";
 import StaynexPropertyAmenityIcon from "@/components/icons/StaynexPropertyAmenityIcon";
 import {
   STAYNEX_PROPERTY_AMENITY_ICON_OPTIONS,
@@ -26,7 +26,7 @@ export default function PropertyAmenityIconPicker({
   return (
     <label>
       <span className="admin-field-label">{label}</span>
-      <TheaHomeIconPicker
+      <StaynexHomeIconPicker
         value={normalized}
         onChange={(next) =>
           onChange(normalizeStaynexPropertyAmenityIcon(next, fallbackKey))

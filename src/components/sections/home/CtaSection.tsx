@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { ctaDataSchema } from "@/schemas/sections";
-import { staynexHomeCtaDefaults } from "@/data/thea-home-sections";
+import { staynexHomeCtaDefaults } from "@/data/staynex-home-sections";
 
 type CtaContent = z.infer<typeof ctaDataSchema>;
 

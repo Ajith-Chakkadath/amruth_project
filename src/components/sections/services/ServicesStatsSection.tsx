@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { servicesStatsDataSchema } from "@/schemas/sections";
-import { theaServicesStatsDefaults } from "@/data/thea-services-sections";
+import { theaServicesStatsDefaults } from "@/data/staynex-services-sections";
 
 type Content = z.infer<typeof servicesStatsDataSchema>;
 

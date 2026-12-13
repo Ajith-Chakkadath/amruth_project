@@ -1,0 +1,111 @@
+/* -------------------------------------------------------------------------- */
+/* THEA — cross-page responsive (mobile / laptop / desktop)                     */
+/* -------------------------------------------------------------------------- */
+
+.staynex-app.staynex-site {
+  overflow-x: clip;
+}
+
+.staynex-site img,
+.staynex-site video {
+  max-width: 100%;
+  height: auto;
+}
+
+.staynex-site [class*="__shell"] {
+  box-sizing: border-box;
+}
+
+.staynex-site [class*="__inner"],
+.staynex-site [class*="__grid"],
+.staynex-site [class*="__body"],
+.staynex-site [class*="__copy"] {
+  min-width: 0;
+}
+
+/* Tablet landscape / small laptop (max 1024px) */
+@media (max-width: 1024px) {
+  .staynex-site .staynex-header--thea .site-header__inner,
+  .staynex-site .site-header--thea .site-header__inner {
+    gap: 12px !important;
+  }
+
+  .staynex-site .site-header--thea .site-nav--center {
+    gap: clamp(14px, 2vw, 22px) !important;
+  }
+
+  .staynex-site .staynex-products-showcase__header {
+    max-width: none;
+  }
+
+  .staynex-site .staynex-products-showcase__title {
+    max-width: none;
+  }
+
+  .staynex-site .staynex-products-showcase__quality {
+    gap: 16px;
+  }
+
+  .staynex-site .staynex-products-showcase__quality-certs {
+    gap: 12px 16px;
+  }
+
+  .staynex-site .staynex-clients-hero__description {
+    max-width: none;
+  }
+
+  .staynex-site .staynex-services-hero__description {
+    max-width: none;
+  }
+
+  .staynex-site .staynex-about-hero__description {
+    max-width: none;
+  }
+
+  .staynex-site .staynex-services-regulatory__table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .staynex-site .staynex-about-inquiry__map-marker {
+    max-width: min(280px, calc(100% - 24px));
+    padding: 10px 12px;
+  }
+}
+
+/* Tablet portrait (max 768px) */
+@media (max-width: 768px) {
+  .staynex-site .staynex-products-showcase__quality-certs {
+    justify-content: flex-start;
+  }
+
+  .staynex-site .staynex-products-showcase__quality-certs span {
+    font-size: clamp(12px, 3.2vw, 16px);
+  }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .staynex-site .staynex-hero__title {
+    letter-spacing: 0.02em;
+  }
+
+  .staynex-site .staynex-hero__stat {
+    left: -12px;
+    max-width: min(170px, 70%);
+  }
+
+  .staynex-site .staynex-products-showcase__badge,
+  .staynex-site .staynex-clients-hero__badge,
+  .staynex-site .staynex-services-hero__badge {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .staynex-site .staynex-products-showcase__quality-copy h3 {
+    font-size: clamp(1.1rem, 5vw, 1.35rem);
+  }
+
+  .staynex-site .staynex-clients-trusted__title {
+    letter-spacing: 0.08em;
+  }
+}

@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { servicesCapabilityCardsDataSchema } from "@/schemas/sections";
-import { theaServicesCapabilityCardsDefaults } from "@/data/thea-services-sections";
+import { theaServicesCapabilityCardsDefaults } from "@/data/staynex-services-sections";
 import ServicesCapabilityIcon from "./ServicesCapabilityIcon";
 
 type Content = z.infer<typeof servicesCapabilityCardsDataSchema>;
@@ -10,9 +11,9 @@ export default function ServicesCapabilityCardsSection({ content }: { content: C
     content.cards?.length > 0 ? content.cards : theaServicesCapabilityCardsDefaults.cards;
 
   return (
-    <section className="thea-services-cards">
-      <div className="thea-services-cards__shell">
-        <div className="thea-services-cards__grid">
+    <section className="staynex-services-cards">
+      <div className="staynex-services-cards__shell">
+        <div className="staynex-services-cards__grid">
           {cards.map((card) => {
             const defaultCard = theaServicesCapabilityCardsDefaults.cards.find(
               (item) => item.title === card.title,
@@ -20,11 +21,11 @@ export default function ServicesCapabilityCardsSection({ content }: { content: C
             const image = card.image?.trim() || defaultCard?.image || "";
 
             return (
-              <article key={card.title} className="thea-services-cards__card">
-                <div className="thea-services-cards__media">
+              <article key={card.title} className="staynex-services-cards__card">
+                <div className="staynex-services-cards__media">
                   {image ? (
-                    <img
-                      className="thea-services-cards__image"
+                    <Image
+                      className="staynex-services-cards__image"
                       src={image}
                       alt=""
                       width={400}
@@ -33,24 +34,24 @@ export default function ServicesCapabilityCardsSection({ content }: { content: C
                       decoding="async"
                     />
                   ) : (
-                    <div className="thea-services-cards__image-placeholder" aria-hidden="true" />
+                    <div className="staynex-services-cards__image-placeholder" aria-hidden="true" />
                   )}
                 </div>
-                <div className="thea-services-cards__body">
-                  <div className="thea-services-cards__heading">
-                    <span className="thea-services-cards__icon-wrap" aria-hidden="true">
+                <div className="staynex-services-cards__body">
+                  <div className="staynex-services-cards__heading">
+                    <span className="staynex-services-cards__icon-wrap" aria-hidden="true">
                       <ServicesCapabilityIcon
                         name={card.icon || "pill"}
-                        className="thea-services-cards__icon"
+                        className="staynex-services-cards__icon"
                       />
                     </span>
-                    <h2 className="thea-services-cards__title">{card.title}</h2>
+                    <h2 className="staynex-services-cards__title">{card.title}</h2>
                   </div>
-                  <p className="thea-services-cards__text">{card.description}</p>
-                  <ul className="thea-services-cards__features">
+                  <p className="staynex-services-cards__text">{card.description}</p>
+                  <ul className="staynex-services-cards__features">
                     {card.features.map((feature) => (
-                      <li key={feature} className="thea-services-cards__feature">
-                        <span className="thea-services-cards__check" aria-hidden="true" />
+                      <li key={feature} className="staynex-services-cards__feature">
+                        <span className="staynex-services-cards__check" aria-hidden="true" />
                         {feature}
                       </li>
                     ))}

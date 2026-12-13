@@ -6,7 +6,7 @@ import {
   theaAboutHeroDefaults,
   theaAboutLeadershipDefaults,
   theaAboutMissionDefaults,
-} from "@/data/thea-about-sections";
+} from "@/data/staynex-about-sections";
 
 export const STAYNEX_ABOUT_SECTION_TYPES = [
   "aboutHero",

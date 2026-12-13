@@ -54,12 +54,16 @@ export function resolveFooterContent(
   storedMeta: SiteFooterMeta | undefined,
 ): { columns: FooterColumn[]; meta: SiteFooterMeta } {
   const columns = storedColumns?.length ? storedColumns : defaultFooterColumns;
+  const storedLegal = (storedMeta?.legal ?? []).filter((item) => {
+    const href = typeof item === "string" ? "" : item.href;
+    return !/^\/(?:privacy|terms)(?:\/|$)/i.test(href);
+  });
   const meta: SiteFooterMeta = {
     ...defaultFooterMeta,
     ...(storedMeta ?? {}),
     legal:
-      storedMeta?.legal && storedMeta.legal.length > 0
-        ? storedMeta.legal
+      storedLegal.length > 0
+        ? storedLegal
         : defaultFooterMeta.legal,
   };
 

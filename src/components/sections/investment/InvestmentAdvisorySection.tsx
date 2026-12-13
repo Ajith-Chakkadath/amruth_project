@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { investmentAdvisoryDataSchema } from "@/schemas/sections";
-import { theaInvestmentAdvisoryDefaults } from "@/data/thea-investment-sections";
+import { theaInvestmentAdvisoryDefaults } from "@/data/staynex-investment-sections";
 
 type Content = z.infer<typeof investmentAdvisoryDataSchema>;
 
@@ -36,7 +37,7 @@ export default function InvestmentAdvisorySection({ content }: { content: Conten
       <div className="staynex-invest-advisory__shell">
         <div className="staynex-invest-advisory__hero">
           <figure className="staynex-invest-advisory__figure">
-            <img
+            <Image
               className="staynex-invest-advisory__image"
               src={image}
               alt={`${title} — investment advisory`}

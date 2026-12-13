@@ -1,0 +1,663 @@
+/* Staynex services page */
+.staynex-site .staynex-services-hero {
+  padding: clamp(24px, 3vw, 40px) 0 clamp(20px, 2.5vw, 32px);
+  background: #f8fafc;
+}
+
+.staynex-site .staynex-services-hero__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3.125vw, 40px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-services-hero__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  width: 100%;
+  min-height: 340px;
+}
+
+.staynex-site .staynex-services-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.staynex-site .staynex-services-hero__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.staynex-site .staynex-services-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 25, 47, 0.94) 0%,
+    rgba(10, 25, 47, 0.78) 38%,
+    rgba(10, 25, 47, 0.28) 72%,
+    rgba(10, 25, 47, 0.12) 100%
+  );
+}
+
+.staynex-site .staynex-services-hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(24px, 3vw, 36px) clamp(24px, 3.5vw, 40px);
+  max-width: 38rem;
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-services-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.staynex-site .staynex-services-hero__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.staynex-site .staynex-services-hero__description {
+  margin: 0 0 clamp(18px, 2.5vw, 24px);
+  max-width: 34rem;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  overflow-wrap: break-word;
+}
+
+.staynex-site .staynex-services-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.staynex-site .staynex-services-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.staynex-site .staynex-services-hero__btn--primary {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-services-hero__btn--primary:hover,
+.staynex-site .staynex-services-hero__btn--primary:focus-visible {
+  background: #f1f5f9;
+}
+
+.staynex-site .staynex-services-hero__btn--secondary {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-services-hero__btn--secondary:hover,
+.staynex-site .staynex-services-hero__btn--secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.staynex-site .staynex-services-grid {
+  padding: clamp(48px, 6vw, 80px) 0;
+  background: #f8fafc;
+}
+
+.staynex-site .staynex-services-grid__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3.125vw, 40px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-services-grid__header {
+  max-width: 44rem;
+  margin: 0 auto clamp(36px, 4vw, 52px);
+  text-align: center;
+}
+
+.staynex-site .staynex-services-grid__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.staynex-site .staynex-services-grid__description {
+  margin: 0;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.7;
+  color: #64748b;
+  overflow-wrap: break-word;
+}
+
+.staynex-site .staynex-services-grid__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 28px);
+}
+
+.staynex-site .staynex-services-grid__card {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 32px);
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.staynex-site .staynex-services-grid__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.staynex-site .staynex-services-grid__icon {
+  width: 22px;
+  height: 22px;
+}
+
+.staynex-site .staynex-services-grid__card-title {
+  margin: 0 0 10px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-services-grid__card-text {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #64748b;
+}
+
+.staynex-site .staynex-services-grid__features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.staynex-site .staynex-services-grid__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.staynex-site .staynex-services-grid__check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-services-cta {
+  padding: clamp(32px, 3.5vw, 40px) 0;
+  background: #0f172a;
+}
+
+.staynex-site .staynex-services-cta__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3.125vw, 40px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-services-cta__panel {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 48px);
+  text-align: left;
+}
+
+.staynex-site .staynex-services-cta__copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.staynex-site .staynex-services-cta__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.staynex-site .staynex-services-cta__description {
+  margin: 0;
+  max-width: 38rem;
+  font-size: clamp(12px, 0.9vw, 13px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  overflow-wrap: break-word;
+}
+
+.staynex-site .staynex-services-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.staynex-site .staynex-services-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 34px;
+  padding: 9px 20px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.staynex-site .staynex-services-cta__btn--primary {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-services-cta__btn--primary:hover,
+.staynex-site .staynex-services-cta__btn--primary:focus-visible {
+  background: #f1f5f9;
+}
+
+.staynex-site .staynex-services-cta__btn--secondary {
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  background: transparent;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-services-cta__btn--secondary:hover,
+.staynex-site .staynex-services-cta__btn--secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.staynex-site .staynex-services-stats {
+  padding: clamp(28px, 3.5vw, 36px) 0;
+  background: #ffffff;
+}
+
+.staynex-site .staynex-services-stats__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 3.125vw, 40px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-services-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.staynex-site .staynex-services-stats__item {
+  position: relative;
+  padding: clamp(16px, 2vw, 22px) clamp(16px, 2vw, 24px);
+  text-align: center;
+}
+
+.staynex-site .staynex-services-stats__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  right: 0;
+  width: 1px;
+  height: 64%;
+  background: #e2e8f0;
+}
+
+.staynex-site .staynex-services-stats__value {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.staynex-site .staynex-services-stats__label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #94a3b8;
+}
+
+@media (min-width: 1280px) {
+  .staynex-site .staynex-services-hero__card {
+    height: 340px;
+    min-height: 340px;
+    max-height: 340px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .staynex-site .staynex-services-hero__card {
+    min-height: clamp(360px, 42vw, 420px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .staynex-site .staynex-services-hero__overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 25, 47, 0.95) 0%,
+      rgba(10, 25, 47, 0.84) 48%,
+      rgba(10, 25, 47, 0.45) 100%
+    );
+  }
+
+  .staynex-site .staynex-services-hero__content {
+    max-width: min(38rem, 92%);
+  }
+
+  .staynex-site .staynex-services-grid {
+    padding: clamp(40px, 5vw, 64px) 0;
+  }
+
+  .staynex-site .staynex-services-grid__cards {
+    gap: 20px;
+  }
+
+  .staynex-site .staynex-services-cta__panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .staynex-site .staynex-services-cta__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .staynex-site .staynex-services-stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .staynex-site .staynex-services-stats__item:nth-child(2)::after {
+    display: none;
+  }
+
+  .staynex-site .staynex-services-stats__item:not(:nth-last-child(-n + 2)) {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .staynex-site .staynex-services-hero {
+    padding: 16px 0 20px;
+  }
+
+  .staynex-site .staynex-services-hero__shell,
+  .staynex-site .staynex-services-grid__shell,
+  .staynex-site .staynex-services-cta__shell,
+  .staynex-site .staynex-services-stats__shell {
+    padding-inline: 16px;
+  }
+
+  .staynex-site .staynex-services-hero__card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: auto;
+  }
+
+  .staynex-site .staynex-services-hero__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 168px;
+    flex-shrink: 0;
+  }
+
+  .staynex-site .staynex-services-hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 25, 47, 0.15) 0%,
+      rgba(10, 25, 47, 0.55) 100%
+    );
+  }
+
+  .staynex-site .staynex-services-hero__content {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 20px 18px 22px;
+    background: #0a192f;
+  }
+
+  .staynex-site .staynex-services-hero__title {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+    line-height: 1.15;
+  }
+
+  .staynex-site .staynex-services-hero__description {
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .staynex-site .staynex-services-hero__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .staynex-site .staynex-services-hero__btn {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .staynex-site .staynex-services-grid {
+    padding: 36px 0 40px;
+  }
+
+  .staynex-site .staynex-services-grid__header {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .staynex-site .staynex-services-grid__title {
+    font-size: clamp(1.35rem, 5.5vw, 1.65rem);
+    margin-bottom: 10px;
+  }
+
+  .staynex-site .staynex-services-grid__description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .staynex-site .staynex-services-grid__cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .staynex-site .staynex-services-grid__card {
+    padding: 18px;
+  }
+
+  .staynex-site .staynex-services-grid__icon-wrap {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+  }
+
+  .staynex-site .staynex-services-grid__card-title {
+    font-size: 1.05rem;
+  }
+
+  .staynex-site .staynex-services-grid__card-text,
+  .staynex-site .staynex-services-grid__features li {
+    font-size: 13px;
+  }
+
+  .staynex-site .staynex-services-cta {
+    padding: 36px 0;
+  }
+
+  .staynex-site .staynex-services-cta__panel {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .staynex-site .staynex-services-cta__title {
+    font-size: clamp(1.25rem, 5.2vw, 1.55rem);
+  }
+
+  .staynex-site .staynex-services-cta__description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .staynex-site .staynex-services-cta__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .staynex-site .staynex-services-cta__btn {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .staynex-site .staynex-services-stats {
+    padding: 32px 0;
+  }
+
+  .staynex-site .staynex-services-stats__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .staynex-site .staynex-services-stats__item {
+    padding: 20px 12px;
+  }
+
+  .staynex-site .staynex-services-stats__item:not(:last-child)::after {
+    display: none;
+  }
+
+  .staynex-site .staynex-services-stats__item:not(:last-child) {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 20px;
+    margin-bottom: 4px;
+  }
+
+  .staynex-site .staynex-services-stats__value {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .staynex-site .staynex-services-stats__label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-width: 480px) {
+  .staynex-site .staynex-services-hero__shell,
+  .staynex-site .staynex-services-grid__shell,
+  .staynex-site .staynex-services-cta__shell,
+  .staynex-site .staynex-services-stats__shell {
+    padding-inline: 12px;
+  }
+
+  .staynex-site .staynex-services-hero__content {
+    padding: 18px 14px 20px;
+  }
+
+  .staynex-site .staynex-services-hero__badge {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    padding: 4px 9px;
+  }
+
+  .staynex-site .staynex-services-hero__title {
+    font-size: 1.3rem;
+  }
+
+  .staynex-site .staynex-services-hero__btn {
+    font-size: 12px;
+    padding: 10px 16px;
+  }
+
+  .staynex-site .staynex-services-grid__card {
+    padding: 16px;
+  }
+}

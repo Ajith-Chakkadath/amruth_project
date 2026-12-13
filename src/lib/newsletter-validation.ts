@@ -6,5 +6,5 @@ export const newsletterSubscribeBodySchema = z.object({
     .trim()
     .min(1, "Email is required")
     .email("Enter a valid email address"),
-  source: z.string().trim().optional(),
+  source: z.string().trim().max(200).optional(),
 });

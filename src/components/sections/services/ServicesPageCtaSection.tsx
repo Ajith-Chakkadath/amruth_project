@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { servicesPageCtaDataSchema } from "@/schemas/sections";
-import { theaServicesPageCtaDefaults } from "@/data/thea-services-sections";
+import { theaServicesPageCtaDefaults } from "@/data/staynex-services-sections";
 
 type Content = z.infer<typeof servicesPageCtaDataSchema>;
 
@@ -27,17 +27,19 @@ export default function ServicesPageCtaSection({ content }: { content: Content }
   };
 
   return (
-    <section className="adam-services-cta">
-      <div className="adam-services-cta__shell">
-        <div className="adam-services-cta__panel">
-          <h2 className="adam-services-cta__title">{title}</h2>
-          <p className="adam-services-cta__description">{description}</p>
-          <div className="adam-services-cta__actions">
-            <a className="adam-services-cta__btn adam-services-cta__btn--primary" href={primaryAction.href}>
+    <section className="staynex-services-cta">
+      <div className="staynex-services-cta__shell">
+        <div className="staynex-services-cta__panel">
+          <div className="staynex-services-cta__copy">
+            <h2 className="staynex-services-cta__title">{title}</h2>
+            <p className="staynex-services-cta__description">{description}</p>
+          </div>
+          <div className="staynex-services-cta__actions">
+            <a className="staynex-services-cta__btn staynex-services-cta__btn--primary" href={primaryAction.href}>
               {primaryAction.label}
             </a>
             <a
-              className="adam-services-cta__btn adam-services-cta__btn--secondary"
+              className="staynex-services-cta__btn staynex-services-cta__btn--secondary"
               href={secondaryAction.href}
             >
               {secondaryAction.label}

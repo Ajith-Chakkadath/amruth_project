@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
+
 import { useMemo, useState } from "react";
 import { Heart, Share2 } from "lucide-react";
 import StaynexPropertySpecIcon from "@/components/icons/StaynexPropertySpecIcon";
 import type { z } from "zod";
 import type { propertiesDirectoryDataSchema } from "@/schemas/sections";
-import { theaPropertiesDirectoryDefaults } from "@/data/thea-properties-sections";
+import { theaPropertiesDirectoryDefaults } from "@/data/staynex-properties-sections";
 import {
   STAYNEX_PROPERTY_LISTINGS_ICON_DEFAULTS,
   normalizeStaynexPropertySpecIcon,
@@ -268,6 +270,7 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
   function renderPropertyCard(property: PropertyItem, index: number) {
     const fallback = defaults.properties[index % defaults.properties.length];
     const image = property.image?.trim() || fallback.image;
+    const imageAlt = [property.name?.trim(), property.location?.trim()].filter(Boolean).join(" in ") || "Staynex Real Estate property";
     const key = `${property.name}-${index}`;
     const detailHref = getPropertyDetailHref(property);
     const parking = property.parking ?? fallback.parking ?? 0;
@@ -304,10 +307,10 @@ export default function PropertiesDirectorySection({ content }: { content: Conte
                 aria-hidden="true"
               />
             </button>
-            <img
+            <Image
               className="staynex-listings__image"
               src={image}
-              alt=""
+              alt={imageAlt}
               width={640}
               height={420}
               loading="lazy"

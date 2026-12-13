@@ -5,7 +5,7 @@ import {
   theaHomeSpecialistsDefaults,
   theaHomeTestimonialsDefaults,
   theaHomeWhyChooseDefaults,
-} from "@/data/thea-home-sections";
+} from "@/data/staynex-home-sections";
 
 export const ADAM_HOME_SECTION_TYPES = [
   "hero",
@@ -33,7 +33,7 @@ export const adamHomeHeroDefaults = {
   description:
     "Experience the pinnacle of luxury living with Staynex Real Estate LLC. Curating the world's most prestigious addresses.",
   backgroundImage:
-    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cd7e?auto=format&fit=crop&w=1280&h=684&q=80",
+    "/home/home-hero.jpg",
   overlayLabel: "",
   overlayText: "",
 };
@@ -250,7 +250,7 @@ function shouldUseStaynexHomeDefaults(
   }
 }
 
-/** Keep one section per Adam Clinic home type and drop legacy blocks (intro, services, etc.). */
+/** Keep one section per Staynex home type and drop legacy blocks (intro, services, etc.). */
 export function normalizeAdamHomeSections(
   sections: PageSection[],
   createId: () => string,

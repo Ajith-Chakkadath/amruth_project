@@ -1,6 +1,8 @@
-# One World Trade Centre FZE — dynamic marketing site
+# StayNex Real Estate — dynamic marketing site
 
 Next.js (App Router) marketing site with **MongoDB + Mongoose**, **section-based pages**, **draft/publish**, **tag-based cache invalidation** (`revalidateTag`), **Auth.js credentials** admin, structured JSON APIs under `/api/v1/admin/*`, and optional **Resend** email for the contact form.
+
+The site currently supports a light theme only.
 
 ## Prerequisites
 
@@ -21,10 +23,9 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    cp .env.example .env.local
    ```
 
-   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/owtc`
+   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/staynex`
    - `AUTH_SECRET` — `openssl rand -base64 32`
    - `AUTH_URL` — e.g. `http://localhost:3000` (production: your public URL)
-   - `PREVIEW_SECRET` — random string; used for draft preview (below)
    - Optional mail: `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`
 
 2. Install and seed:
@@ -34,7 +35,7 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    pnpm seed
    ```
 
-   Default admin: **`admin@owtc-fze.com`** / **`AdminChangeMe!`** (override with `ADMIN_PASSWORD` when seeding).
+   The seed command requires `ADMIN_PASSWORD`; use a unique strong password and never commit or share it.
 
 3. Run dev server:
 
@@ -63,10 +64,7 @@ Editors work on **draft** `sections`. Use **Publish** in the admin page editor t
 
 ## Preview (draft)
 
-1. Set `PREVIEW_SECRET` in `.env.local`.
-2. Visit:
-
-   `/api/preview?secret=YOUR_SECRET&redirect=/`
+1. Start preview from the authenticated admin preview flow.
 
 Next.js **draft mode** is enabled; marketing routes then render **draft** sections. A small banner appears at the bottom.
 
@@ -102,4 +100,4 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `lint`, `typecheck`, and `build
 - Set real `MONGODB_URI`, `AUTH_SECRET`, `AUTH_URL` on the host.
 - Run `pnpm seed` once against production DB (or automate).
 - Restrict MongoDB network access (Atlas IP allowlist / VPC).
-- Change the default admin password immediately after first login.
+- Rotate `ADMIN_PASSWORD` before each production seed or administrative credential reset.

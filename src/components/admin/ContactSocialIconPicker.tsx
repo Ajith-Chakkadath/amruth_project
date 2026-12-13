@@ -1,6 +1,6 @@
 "use client";
 
-import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
+import StaynexHomeIconPicker from "@/components/admin/StaynexHomeIconPicker";
 import StaynexSocialIcon from "@/components/icons/StaynexSocialIcon";
 import {
   STAYNEX_SOCIAL_ICON_OPTIONS,
@@ -24,7 +24,7 @@ export default function ContactSocialIconPicker({
   return (
     <label>
       <span className="admin-field-label">Platform icon</span>
-      <TheaHomeIconPicker
+      <StaynexHomeIconPicker
         value={normalized}
         onChange={(next) => onChange(normalizeStaynexSocialIcon(next, fallbackKey))}
         options={STAYNEX_SOCIAL_ICON_OPTIONS}

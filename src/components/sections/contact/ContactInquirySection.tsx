@@ -1,12 +1,14 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState } from "react";
 import type { z } from "zod";
 import type { contactInquiryDataSchema } from "@/schemas/sections";
 import StaynexContactIcon from "@/components/icons/StaynexContactIcon";
 import StaynexSocialIcon from "@/components/icons/StaynexSocialIcon";
 import { normalizeStaynexContactIcon } from "@/data/staynex-contact-icon-options";
-import { theaContactInquiryDefaults } from "@/data/thea-contact-sections";
+import { theaContactInquiryDefaults } from "@/data/staynex-contact-sections";
 import {
   mapApiValidationToFieldErrors,
   type ContactFormFieldErrors,
@@ -148,7 +150,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
   return (
     <div className="staynex-contact">
       <section className="staynex-contact__hero" aria-labelledby="staynex-contact-title">
-        <img
+        <Image
           className="staynex-contact__hero-image"
           src={heroBackgroundImage}
           alt=""
@@ -417,7 +419,7 @@ export default function ContactInquirySection({ content }: { content: ContactInq
               className="staynex-contact__map-frame"
             />
           ) : mapImage ? (
-            <img src={mapImage} alt="" width={1600} height={480} loading="lazy" decoding="async" />
+            <Image src={mapImage} alt="" width={1600} height={480} loading="lazy" decoding="async" />
           ) : (
             <div className="staynex-contact__map-fallback" aria-hidden="true" />
           )}
@@ -426,11 +428,11 @@ export default function ContactInquirySection({ content }: { content: ContactInq
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
                 <path
                   d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"
-                  stroke="#FFFFFF"
+                  stroke="currentColor"
                   strokeWidth="1.75"
                   strokeLinejoin="round"
                 />
-                <circle cx="12" cy="11" r="2.25" stroke="#FFFFFF" strokeWidth="1.75" />
+                <circle cx="12" cy="11" r="2.25" stroke="currentColor" strokeWidth="1.75" />
               </svg>
             </span>
             <div className="staynex-contact__map-card-body">

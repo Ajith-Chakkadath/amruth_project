@@ -1,6 +1,6 @@
 import "server-only";
 
-import { theaPropertiesDirectoryDefaults } from "@/data/thea-properties-sections";
+import { theaPropertiesDirectoryDefaults } from "@/data/staynex-properties-sections";
 import { resolvePageForRequest } from "@/lib/content/pages";
 import {
   type PropertyListing,

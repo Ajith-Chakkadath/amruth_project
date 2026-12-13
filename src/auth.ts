@@ -3,6 +3,7 @@ import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { authConfig } from "@/auth.config";
 import { connectMongo } from "@/lib/mongoose";
+import { rateLimit } from "@/lib/rate-limit";
 import User from "@/models/User";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
@@ -20,14 +21,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         if (!email || !password || typeof email !== "string" || typeof password !== "string") {
           return null;
         }
+        const normalizedEmail = email.toLowerCase().trim();
+        const limited = rateLimit(`login:${normalizedEmail}`, {
+          limit: 5,
+          windowMs: 60 * 1000,
+        });
+        if (!limited.allowed) {
+          return null;
+        }
         await connectMongo();
-        const user = await User.findOne({ email: email.toLowerCase().trim() }).select(
-          "+passwordHash",
-        );
+        const user = await User.findOne({ email: normalizedEmail }).select("+passwordHash");
         if (!user?.passwordHash) return null;
         const ok = await bcrypt.compare(password, user.passwordHash);
         if (!ok) return null;
-        return { id: user._id.toString(), email: user.email };
+        return { id: user._id.toString(), email: user.email, role: user.role };
       },
     }),
   ],

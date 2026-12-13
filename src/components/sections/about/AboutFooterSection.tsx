@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { z } from "zod";
 import type { aboutFooterDataSchema } from "@/schemas/sections";
-import { theaAboutFooterDefaults } from "@/data/thea-about-sections";
+import { theaAboutFooterDefaults } from "@/data/staynex-about-sections";
 import { normalizeSitePath } from "@/lib/site-path";
 
 type AboutFooterContent = z.infer<typeof aboutFooterDataSchema>;
@@ -24,17 +24,17 @@ export default function AboutFooterSection({ content }: { content: AboutFooterCo
   const copyright = content.copyright?.trim() || theaAboutFooterDefaults.copyright;
 
   return (
-    <footer className="thea-about-footer" aria-label="Site footer">
-      <div className="thea-about-footer__shell">
-        <div className="thea-about-footer__grid">
-          <div className="thea-about-footer__brand-col">
-            <p className="thea-about-footer__brand">{brand}</p>
-            <p className="thea-about-footer__description">{description}</p>
+    <footer className="staynex-about-footer" aria-label="Site footer">
+      <div className="staynex-about-footer__shell">
+        <div className="staynex-about-footer__grid">
+          <div className="staynex-about-footer__brand-col">
+            <p className="staynex-about-footer__brand">{brand}</p>
+            <p className="staynex-about-footer__description">{description}</p>
           </div>
 
-          <nav className="thea-about-footer__col" aria-label={productsTitle}>
-            <p className="thea-about-footer__heading">{productsTitle}</p>
-            <ul className="thea-about-footer__list">
+          <nav className="staynex-about-footer__col" aria-label={productsTitle}>
+            <p className="staynex-about-footer__heading">{productsTitle}</p>
+            <ul className="staynex-about-footer__list">
               {productLinks.map((item) => (
                 <li key={`${item.label}-${item.href}`}>
                   <Link href={normalizeSitePath(item.href, "/")}>{item.label}</Link>
@@ -43,9 +43,9 @@ export default function AboutFooterSection({ content }: { content: AboutFooterCo
             </ul>
           </nav>
 
-          <div className="thea-about-footer__col">
-            <p className="thea-about-footer__heading">{inquiriesTitle}</p>
-            <ul className="thea-about-footer__list thea-about-footer__list--plain">
+          <div className="staynex-about-footer__col">
+            <p className="staynex-about-footer__heading">{inquiriesTitle}</p>
+            <ul className="staynex-about-footer__list staynex-about-footer__list--plain">
               <li>
                 <span>Phone: </span>
                 <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>
@@ -57,17 +57,17 @@ export default function AboutFooterSection({ content }: { content: AboutFooterCo
             </ul>
           </div>
 
-          <div className="thea-about-footer__col">
-            <p className="thea-about-footer__heading">{headquartersTitle}</p>
-            <p className="thea-about-footer__location">
+          <div className="staynex-about-footer__col">
+            <p className="staynex-about-footer__heading">{headquartersTitle}</p>
+            <p className="staynex-about-footer__location">
               <span>Location: </span>
               {location}
             </p>
           </div>
         </div>
 
-        <div className="thea-about-footer__bar">
-          <p className="thea-about-footer__copyright">{copyright}</p>
+        <div className="staynex-about-footer__bar">
+          <p className="staynex-about-footer__copyright">{copyright}</p>
         </div>
       </div>
     </footer>

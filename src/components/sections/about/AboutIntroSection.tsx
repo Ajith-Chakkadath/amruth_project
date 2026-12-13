@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutOverviewDataSchema } from "@/schemas/sections";
 
@@ -32,7 +33,7 @@ const AboutIntroSection = ({ content }: { content: AboutIntroContent }) => {
         <div className="about-intro__media">
           <div className="about-intro__image-stack">
             <div className="about-intro__image-frame about-intro__image-frame--primary">
-              <img
+              <Image
                 src={primaryImage}
                 alt=""
                 width={760}
@@ -42,7 +43,7 @@ const AboutIntroSection = ({ content }: { content: AboutIntroContent }) => {
               />
             </div>
             <div className="about-intro__image-frame about-intro__image-frame--secondary">
-              <img
+              <Image
                 src={secondaryImage}
                 alt=""
                 width={620}

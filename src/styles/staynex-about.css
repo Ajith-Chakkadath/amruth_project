@@ -1,0 +1,720 @@
+/* -------------------------------------------------------------------------- */
+/* Staynex About page                                                         */
+/* -------------------------------------------------------------------------- */
+
+.staynex-site .staynex-about-hero {
+  position: relative;
+  height: clamp(393px, calc(100svh - 72px), 720px);
+  min-height: 393px;
+  padding: 0 !important;
+  background: #0b1c3a !important;
+  overflow: hidden !important;
+}
+
+.staynex-site .staynex-about-hero__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  min-height: 100% !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  overflow: hidden;
+}
+
+.staynex-site .staynex-about-hero__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+}
+
+.staynex-site .staynex-about-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 28, 58, 0.55) 0%,
+    rgba(11, 28, 58, 0.72) 100%
+  );
+}
+
+.staynex-site .staynex-about-hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(32px, 8vw, 96px) clamp(20px, 4vw, 48px);
+}
+
+.staynex-site .staynex-about-hero__title {
+  margin: 0 0 16px;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.staynex-site .staynex-about-hero__description {
+  margin: 0 0 18px;
+  max-width: 42rem;
+  font-size: clamp(12px, 1vw, 16px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.staynex-site .staynex-about-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.staynex-site .staynex-about-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 9px 18px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.staynex-site .staynex-about-hero__btn--primary {
+  background: #ffffff;
+  color: #0b1c3a;
+}
+
+.staynex-site .staynex-about-hero__btn--primary:hover,
+.staynex-site .staynex-about-hero__btn--primary:focus-visible {
+  background: #f3f4f6;
+}
+
+.staynex-site .staynex-about-hero__btn--secondary {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-about-hero__btn--secondary:hover,
+.staynex-site .staynex-about-hero__btn--secondary:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.staynex-site .staynex-about-legacy {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: #ffffff;
+}
+
+.staynex-site .staynex-about-legacy__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-about-legacy__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.staynex-site .staynex-about-legacy__eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+
+.staynex-site .staynex-about-legacy__title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0b1c3a;
+  letter-spacing: -0.02em;
+}
+
+.staynex-site .staynex-about-legacy__description {
+  margin: 0 0 16px;
+  max-width: 38rem;
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.75;
+  color: #6b7280;
+}
+
+.staynex-site .staynex-about-legacy__description:last-of-type {
+  margin-bottom: clamp(24px, 3vw, 32px);
+}
+
+.staynex-site .staynex-about-legacy__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.staynex-site .staynex-about-legacy__stat-value {
+  margin: 0 0 6px;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 800;
+  color: #0b1c3a;
+  line-height: 1;
+}
+
+.staynex-site .staynex-about-legacy__stat-label {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.staynex-site .staynex-about-legacy__figure {
+  margin: 0;
+}
+
+.staynex-site .staynex-about-legacy__image {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  aspect-ratio: 1;
+  box-shadow: 0 20px 40px rgba(11, 28, 58, 0.12);
+}
+
+.staynex-site .staynex-about-principles {
+  --staynex-principles-bg: #f8f9fa;
+  --staynex-principles-heading: #0a1128;
+  --staynex-principles-text: #6c757d;
+  --staynex-principles-card-bg: #ffffff;
+  --staynex-principles-icon-bg: #e9ecef;
+  padding: clamp(64px, 8vw, 96px) 0;
+  background: var(--staynex-principles-bg);
+}
+
+.staynex-site .staynex-about-principles__shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-about-principles__header {
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 56px);
+}
+
+.staynex-site .staynex-about-principles__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--staynex-principles-heading);
+}
+
+.staynex-site .staynex-about-principles__description {
+  margin: 0 auto;
+  max-width: 42rem;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.05vw, 17px);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--staynex-principles-text);
+}
+
+.staynex-site .staynex-about-principles__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 32px);
+  align-items: stretch;
+}
+
+.staynex-site .staynex-about-principles__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(28px, 3.5vw, 36px);
+  border: none;
+  border-radius: 14px;
+  background: var(--staynex-principles-card-bg);
+  box-shadow: 0 10px 30px rgba(10, 17, 40, 0.06);
+}
+
+.staynex-site .staynex-about-principles__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background: var(--staynex-principles-icon-bg);
+  color: var(--staynex-principles-heading);
+}
+
+.staynex-site .staynex-about-principles__icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+.staynex-site .staynex-about-principles__card-title {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 1.2vw, 20px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--staynex-principles-heading);
+  text-align: left;
+}
+
+.staynex-site .staynex-about-principles__card-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 0.95vw, 15px);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--staynex-principles-text);
+  text-align: left;
+}
+
+.staynex-site .staynex-about-expertise {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: #ffffff;
+}
+
+.staynex-site .staynex-about-expertise__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-about-expertise__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.staynex-site .staynex-about-expertise__media {
+  width: 100%;
+  min-width: 0;
+}
+
+.staynex-site .staynex-about-expertise__image-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(14px, 2.2vw, 20px);
+  align-items: start;
+  width: 100%;
+}
+
+.staynex-site .staynex-about-expertise__image-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.staynex-site .staynex-about-expertise__image-frame--primary {
+  width: 100%;
+}
+
+.staynex-site .staynex-about-expertise__image-frame--secondary {
+  width: 100%;
+  margin-top: clamp(52px, 11vw, 96px);
+}
+
+.staynex-site .staynex-about-expertise__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.staynex-site .staynex-about-expertise__image-frame--primary .staynex-about-expertise__image {
+  aspect-ratio: 4 / 5;
+}
+
+.staynex-site .staynex-about-expertise__image-frame--secondary .staynex-about-expertise__image {
+  aspect-ratio: 4 / 5;
+}
+
+.staynex-site .staynex-about-expertise__title {
+  margin: 0 0 clamp(24px, 3vw, 32px);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: #0b1c3a;
+  letter-spacing: -0.02em;
+}
+
+.staynex-site .staynex-about-expertise__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.5vw, 28px);
+}
+
+.staynex-site .staynex-about-expertise__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.staynex-site .staynex-about-expertise__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #0b1c3a;
+  margin-top: 2px;
+}
+
+.staynex-site .staynex-about-expertise__feature-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0b1c3a;
+}
+
+.staynex-site .staynex-about-expertise__feature-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #6b7280;
+}
+
+.staynex-site .staynex-about-team {
+  --staynex-team-heading: #0a1128;
+  --staynex-team-text: #6c757d;
+  padding: clamp(64px, 8vw, 96px) 0;
+  background: #ffffff;
+}
+
+.staynex-site .staynex-about-team__shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-about-team__header {
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 56px);
+}
+
+.staynex-site .staynex-about-team__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--staynex-team-heading);
+}
+
+.staynex-site .staynex-about-team__description {
+  margin: 0 auto;
+  max-width: 38rem;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.05vw, 17px);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--staynex-team-text);
+}
+
+.staynex-site .staynex-about-team__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3.5vw, 32px);
+  align-items: start;
+}
+
+.staynex-site .staynex-about-team__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.staynex-site .staynex-about-team__media {
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #e9ecef;
+}
+
+.staynex-site .staynex-about-team__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(100%);
+}
+
+.staynex-site .staynex-about-team__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #dee2e6 0%, #ced4da 100%);
+}
+
+.staynex-site .staynex-about-team__name {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.1vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--staynex-team-heading);
+  text-align: left;
+}
+
+.staynex-site .staynex-about-team__role {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 0.9vw, 14px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--staynex-team-text);
+  text-align: left;
+}
+
+.staynex-site .staynex-about-team__footer {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.staynex-site .staynex-about-team__view-all {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b1c3a;
+  text-decoration: none;
+}
+
+.staynex-site .staynex-about-newsletter {
+  --staynex-newsletter-bg: #0a1128;
+  padding: clamp(64px, 8vw, 88px) 0;
+  background: var(--staynex-newsletter-bg);
+}
+
+.staynex-site .staynex-about-newsletter__shell {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.staynex-site .staynex-about-newsletter__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-about-newsletter__description {
+  margin: 0 auto clamp(28px, 4vw, 36px);
+  max-width: 36rem;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.05vw, 17px);
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.staynex-site .staynex-about-newsletter__form {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.staynex-site .staynex-about-newsletter__field {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.staynex-site .staynex-about-newsletter__field input {
+  width: 100%;
+  height: 100%;
+  min-height: 50px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-about-newsletter__field input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.staynex-site .staynex-about-newsletter__field input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.staynex-site .staynex-about-newsletter__submit {
+  flex-shrink: 0;
+  min-height: 50px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.staynex-site .staynex-about-newsletter__submit:hover,
+.staynex-site .staynex-about-newsletter__submit:focus-visible {
+  background: #f3f4f6;
+}
+
+.staynex-site .staynex-about-newsletter__submit:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.staynex-site .staynex-about-newsletter__feedback {
+  margin: clamp(16px, 2.5vw, 20px) auto 0;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.staynex-site .staynex-about-newsletter__feedback.is-success {
+  color: #86efac;
+}
+
+.staynex-site .staynex-about-newsletter__feedback.is-error {
+  color: #fca5a5;
+}
+
+@media (max-width: 1024px) {
+  .staynex-site .staynex-about-legacy__inner,
+  .staynex-site .staynex-about-expertise__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .staynex-site .staynex-about-expertise__inner {
+    gap: 40px;
+  }
+
+  .staynex-site .staynex-about-expertise__image-stack {
+    max-width: min(100%, 560px);
+    margin-inline: auto;
+  }
+
+  .staynex-site .staynex-about-team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .staynex-site .staynex-about-team__header {
+    margin-bottom: 36px;
+  }
+
+  .staynex-site .staynex-about-principles__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .staynex-site .staynex-about-principles__header {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .staynex-site .staynex-about-hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .staynex-site .staynex-about-hero__btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .staynex-site .staynex-about-newsletter__form {
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: stretch;
+    max-width: none;
+  }
+
+  .staynex-site .staynex-about-newsletter__field {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .staynex-site .staynex-about-newsletter__submit {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .staynex-site .staynex-about-expertise__image-stack {
+    gap: 12px;
+    max-width: min(100%, 420px);
+  }
+
+  .staynex-site .staynex-about-expertise__image-frame--secondary {
+    margin-top: clamp(28px, 9vw, 48px);
+  }
+}
+
+@media (max-width: 560px) {
+  .staynex-site .staynex-about-team__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------------------------------- */

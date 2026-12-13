@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import EmergencyAsteriskIcon from "@/components/icons/EmergencyAsteriskIcon";
 import { getHomeWhyReferenceGlyph } from "@/components/icons/home-why-reference-glyphs";
-import { THEA_INSTITUTION_ICON_OPTIONS } from "@/data/thea-home-icon-options";
-import { THEA_SERVICES_CAPABILITY_ICONS } from "@/data/thea-services-icon-options";
+import { THEA_INSTITUTION_ICON_OPTIONS } from "@/data/staynex-home-icon-options";
+import { THEA_SERVICES_CAPABILITY_ICONS } from "@/data/staynex-services-icon-options";
 import HomeInstitutionIcon from "@/components/sections/home/HomeInstitutionIcon";
 import ServicesCapabilityIcon from "@/components/sections/services/ServicesCapabilityIcon";
 

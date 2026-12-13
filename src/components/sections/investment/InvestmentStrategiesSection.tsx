@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { investmentStrategiesDataSchema } from "@/schemas/sections";
-import { theaInvestmentStrategiesDefaults } from "@/data/thea-investment-sections";
+import { theaInvestmentStrategiesDefaults } from "@/data/staynex-investment-sections";
 import InvestmentStrategyIcon from "./InvestmentStrategyIcon";
 
 type Content = z.infer<typeof investmentStrategiesDataSchema>;
@@ -40,7 +41,7 @@ export default function InvestmentStrategiesSection({ content }: { content: Cont
               {ctaAvatars && ctaAvatars.length > 0 ? (
                 <div className="staynex-invest-strategies__avatars">
                   {ctaAvatars.map((avatar, index) => (
-                    <img
+                    <Image
                       key={`${avatar}-${index}`}
                       className="staynex-invest-strategies__avatar"
                       src={avatar}

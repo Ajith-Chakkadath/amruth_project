@@ -8,6 +8,8 @@ const newsletterSubscriberSchema = new Schema(
   { timestamps: true },
 );
 
+newsletterSubscriberSchema.index({ createdAt: -1 });
+
 export type NewsletterSubscriberDoc = InferSchemaType<typeof newsletterSubscriberSchema> & {
   _id: mongoose.Types.ObjectId;
 };

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { homeProductCategoriesDataSchema } from "@/schemas/sections";
 
@@ -8,28 +9,28 @@ type CategoryItem = HomeProductCategoriesContent["categories"][number];
 const DEFAULT_CATEGORIES: CategoryItem[] = [
   {
     layout: "tall",
-    title: "Pharmaceutical Medicines",
-    description: "Comprehensive range of prescription and OTC medications.",
+    title: "Luxury Residences",
+    description: "Curated villas, penthouses, and private residences.",
     image: "",
     theme: "pharma",
   },
   {
     layout: "wide",
-    title: "Medical Equipment",
-    description: "Diagnostic, monitoring, and therapeutic devices.",
+    title: "Investment Properties",
+    description: "Yield-focused residential and commercial opportunities.",
     image: "",
     theme: "equipment",
   },
   {
     layout: "small",
-    title: "Surgical Supplies",
+    title: "Leasing Options",
     description: "",
     image: "",
     theme: "surgical",
   },
   {
     layout: "small",
-    title: "Medical Consumables",
+    title: "Property Advisory",
     description: "",
     image: "",
     theme: "consumables",
@@ -43,21 +44,21 @@ function CategoryCard({ category }: { category: CategoryItem }) {
 
   return (
     <article
-      className={`thea-products__card thea-products__card--${layout} thea-products__card--${theme}`}
+      className={`staynex-products__card staynex-products__card--${layout} staynex-products__card--${theme}`}
     >
       {category.image?.trim() ? (
-        <img
-          className="thea-products__card-image"
+        <Image
+          className="staynex-products__card-image"
           src={category.image}
           alt=""
           loading="lazy"
           decoding="async"
         />
       ) : null}
-      <div className="thea-products__card-overlay">
-        <h3 className="thea-products__card-title">{category.title}</h3>
+      <div className="staynex-products__card-overlay">
+        <h3 className="staynex-products__card-title">{category.title}</h3>
         {hasDescription ? (
-          <p className="thea-products__card-desc">{category.description}</p>
+          <p className="staynex-products__card-desc">{category.description}</p>
         ) : null}
       </div>
     </article>
@@ -84,17 +85,17 @@ export default function HomeProductCategoriesSection({
   const bottomRight = smallCards[1] ?? categories[3];
 
   return (
-    <section className="thea-products" id={anchorId ?? undefined}>
-      <div className="thea-products__shell">
-        <h2 className="thea-products__title">{title}</h2>
+    <section className="staynex-products" id={anchorId ?? undefined}>
+      <div className="staynex-products__shell">
+        <h2 className="staynex-products__title">{title}</h2>
 
-        <div className="thea-products__grid">
-          <div className="thea-products__col thea-products__col--tall">
+        <div className="staynex-products__grid">
+          <div className="staynex-products__col staynex-products__col--tall">
             <CategoryCard category={tall} />
           </div>
-          <div className="thea-products__col thea-products__col--stack">
+          <div className="staynex-products__col staynex-products__col--stack">
             <CategoryCard category={wide} />
-            <div className="thea-products__row">
+            <div className="staynex-products__row">
               <CategoryCard category={bottomLeft} />
               <CategoryCard category={bottomRight} />
             </div>

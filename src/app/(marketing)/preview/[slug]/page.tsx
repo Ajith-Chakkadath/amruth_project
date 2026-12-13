@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/auth";
+import { draftMode } from "next/headers";
 import { getSiteGlobalCached } from "@/lib/content/site-global";
 import { getPageDraftView } from "@/lib/content/pages";
 import SectionRenderer from "@/components/sections/SectionRenderer";
@@ -12,8 +13,13 @@ export default async function PreviewPage(props: PageProps) {
   const slug = params.slug;
 
   const session = await auth();
-  if (!session?.user?.id) {
+  if (session?.user?.role !== "admin") {
     redirect("/admin/login");
+  }
+
+  const { isEnabled } = await draftMode();
+  if (!isEnabled) {
+    redirect("/admin");
   }
 
   const [pageView, global] = await Promise.all([

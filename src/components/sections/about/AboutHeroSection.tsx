@@ -1,11 +1,12 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutHeroDataSchema } from "@/schemas/sections";
-import { theaAboutHeroDefaults } from "@/data/thea-about-sections";
+import { theaAboutHeroDefaults } from "@/data/staynex-about-sections";
 
 type AboutHeroContent = z.infer<typeof aboutHeroDataSchema>;
 
 const DEFAULT_BG =
-  "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80";
+  "/about/High rise city buildings.png";
 
 export default function AboutHeroSection({ content }: { content: AboutHeroContent }) {
   const title = content.title?.trim() || theaAboutHeroDefaults.title;
@@ -24,12 +25,12 @@ export default function AboutHeroSection({ content }: { content: AboutHeroConten
   return (
     <section className="staynex-about-hero">
       <div className="staynex-about-hero__media">
-        <img
+        <Image
           className="staynex-about-hero__image"
           src={backgroundImage || DEFAULT_BG}
           alt={`${title} — luxury real estate hero`}
-          width={1800}
-          height={720}
+          fill
+          sizes="100vw"
           decoding="async"
           fetchPriority="high"
         />

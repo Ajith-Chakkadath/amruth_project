@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { investmentMarketInsightsDataSchema } from "@/schemas/sections";
-import { theaInvestmentMarketInsightsDefaults } from "@/data/thea-investment-sections";
+import { theaInvestmentMarketInsightsDefaults } from "@/data/staynex-investment-sections";
 import {
   ChartLabels,
   InvestmentBarChart,

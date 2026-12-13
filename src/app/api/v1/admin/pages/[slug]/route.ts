@@ -23,15 +23,33 @@ import {
 } from "@/data/staynex-about-page-sections";
 import { defaultPageSeoBySlug } from "@/data/site-defaults";
 import { isLegacyPageSeo } from "@/lib/legacy-page-seo";
-import { theaPropertiesDirectoryDefaults } from "@/data/thea-properties-sections";
+import { theaPropertiesDirectoryDefaults } from "@/data/staynex-properties-sections";
 import {
   theaInvestmentAdvisoryDefaults,
   theaInvestmentMarketInsightsDefaults,
   theaInvestmentRoiOpportunitiesDefaults,
   theaInvestmentStrategiesDefaults,
-} from "@/data/thea-investment-sections";
+} from "@/data/staynex-investment-sections";
 
-function buildAdamClinicHomeSections(): PageSection[] {
+const UNSUPPORTED_LEGACY_SECTION_TYPES = new Set([
+  "homeIncubationHighlight",
+  "incubation",
+  "doctorsDirectory",
+  "appointmentBooking",
+  "clientsPageHero",
+  "clientsSectors",
+  "clientsCompliance",
+  "clientsTrustedBy",
+  "clientsPartnerCta",
+  "productsCatalogShowcase",
+  "productsFooter",
+  "projectsHero",
+  "projectsGrid",
+  "projectsIntegrity",
+  "projectsPartners",
+]);
+
+function buildStaynexHomeSections(): PageSection[] {
   return ADAM_HOME_SECTION_TYPES.map((type) => ({
     id: nanoid(),
     type,
@@ -208,7 +226,7 @@ export async function GET(_request: Request, context: RouteContext) {
       slug: "home",
       title: "Home",
       status: "draft",
-      sections: buildAdamClinicHomeSections(),
+      sections: buildStaynexHomeSections(),
       publishedSections: [],
       seoTitle: "Staynex Real Estate LLC | Find Your Dream Property",
       seoDescription:
@@ -277,6 +295,9 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (!parsed.success) {
     return jsonError("validation_error", "Invalid payload", 422, parsed.error.flatten());
   }
+  if (parsed.data.status === "published") {
+    return jsonError("validation_error", "Use the publish endpoint to publish pages", 422);
+  }
 
   let normalizedSections: PageSection[] | undefined;
   const normalizedSlug =
@@ -289,6 +310,10 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (parsed.data.sections) {
     normalizedSections = [];
     for (const s of parsed.data.sections) {
+      if (UNSUPPORTED_LEGACY_SECTION_TYPES.has(s.type)) {
+        return jsonError("validation_error", `Section ${s.id}: unsupported legacy section type`, 422);
+      }
+
       try {
         const data = parseSectionData(s.type, s.data);
         normalizedSections.push({

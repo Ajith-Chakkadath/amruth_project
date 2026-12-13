@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { servicesRegulatoryDataSchema } from "@/schemas/sections";
-import { theaServicesRegulatoryDefaults } from "@/data/thea-services-sections";
+import { theaServicesRegulatoryDefaults } from "@/data/staynex-services-sections";
 
 type Content = z.infer<typeof servicesRegulatoryDataSchema>;
 
@@ -37,29 +37,29 @@ export default function ServicesRegulatorySection({ content }: { content: Conten
       : theaServicesRegulatoryDefaults.standards;
 
   return (
-    <section className="thea-services-regulatory">
-      <div className="thea-services-regulatory__shell">
-        <div className="thea-services-regulatory__inner">
-          <div className="thea-services-regulatory__left">
-            <h2 className="thea-services-regulatory__title">{title}</h2>
-            <p className="thea-services-regulatory__description">{description}</p>
-            <ul className="thea-services-regulatory__certs">
+    <section className="staynex-services-regulatory">
+      <div className="staynex-services-regulatory__shell">
+        <div className="staynex-services-regulatory__inner">
+          <div className="staynex-services-regulatory__left">
+            <h2 className="staynex-services-regulatory__title">{title}</h2>
+            <p className="staynex-services-regulatory__description">{description}</p>
+            <ul className="staynex-services-regulatory__certs">
               {certifications.map((cert) => (
-                <li key={cert.title} className="thea-services-regulatory__cert">
-                  <CertIcon className="thea-services-regulatory__cert-icon" />
-                  <div className="thea-services-regulatory__cert-body">
-                    <h3 className="thea-services-regulatory__cert-title">{cert.title}</h3>
-                    <p className="thea-services-regulatory__cert-sub">{cert.subtitle}</p>
+                <li key={cert.title} className="staynex-services-regulatory__cert">
+                  <CertIcon className="staynex-services-regulatory__cert-icon" />
+                  <div className="staynex-services-regulatory__cert-body">
+                    <h3 className="staynex-services-regulatory__cert-title">{cert.title}</h3>
+                    <p className="staynex-services-regulatory__cert-sub">{cert.subtitle}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="thea-services-regulatory__table-card">
-            <h3 className="thea-services-regulatory__table-title">{tableTitle}</h3>
-            <div className="thea-services-regulatory__table-wrap">
-              <table className="thea-services-regulatory__table">
+          <div className="staynex-services-regulatory__table-card">
+            <h3 className="staynex-services-regulatory__table-title">{tableTitle}</h3>
+            <div className="staynex-services-regulatory__table-wrap">
+              <table className="staynex-services-regulatory__table">
                 <thead>
                   <tr>
                     <th scope="col">Device category</th>
@@ -73,7 +73,7 @@ export default function ServicesRegulatorySection({ content }: { content: Conten
                       <td>{row.deviceCategory}</td>
                       <td>{row.standard}</td>
                       <td>
-                        <span className="thea-services-regulatory__badge">{row.status}</span>
+                        <span className="staynex-services-regulatory__badge">{row.status}</span>
                       </td>
                     </tr>
                   ))}

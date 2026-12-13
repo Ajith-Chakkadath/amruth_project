@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutLeadershipDataSchema } from "@/schemas/sections";
-import { theaAboutLeadershipDefaults } from "@/data/thea-about-sections";
+import { theaAboutLeadershipDefaults } from "@/data/staynex-about-sections";
 
 type AboutLeadershipContent = z.infer<typeof aboutLeadershipDataSchema>;
 
@@ -30,7 +31,7 @@ export default function AboutLeadershipSection({ content }: { content: AboutLead
             <article key={member.name} className="staynex-about-team__card">
               <div className="staynex-about-team__media">
                 {member.image?.trim() ? (
-                  <img
+                  <Image
                     className="staynex-about-team__image"
                     src={member.image}
                     alt={`${member.name}, ${member.role}`}

@@ -1,15 +1,29 @@
 import { z } from "zod";
 import { SECTION_TYPES, type SectionType } from "@/types/section";
 
+const safeHrefSchema = z.string().refine((value) => {
+  const href = value.trim();
+  if (!href) return true;
+  if (href.startsWith("/") && !href.startsWith("//")) return true;
+  if (href.startsWith("#")) return true;
+
+  try {
+    const url = new URL(href);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}, "Href must be an HTTP(S), relative, or hash URL");
+
 const navItemSchema = z.object({
   label: z.string(),
-  href: z.string(),
+  href: safeHrefSchema,
   active: z.boolean().optional(),
 });
 
 const footerLinkColumnSchema = z.object({
   title: z.string(),
-  links: z.array(z.object({ label: z.string(), href: z.string() })),
+  links: z.array(z.object({ label: z.string(), href: safeHrefSchema })),
 });
 
 const footerContactColumnSchema = z.object({
@@ -32,8 +46,8 @@ export const heroDataSchema = z.object({
   title: z.array(z.string()),
   lede: z.string().optional(),
   description: z.string(),
-  primaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
-  secondaryAction: z.object({ label: z.string(), href: z.string() }).optional(),
+  primaryAction: z.object({ label: z.string(), href: safeHrefSchema }).optional(),
+  secondaryAction: z.object({ label: z.string(), href: safeHrefSchema }).optional(),
   backgroundImage: z.string().optional(),
   overlayLabel: z.string().optional(),
   overlayText: z.string().optional(),
@@ -45,7 +59,7 @@ export const heroDataSchema = z.object({
         title: z.string(),
         description: z.string(),
         linkLabel: z.string(),
-        href: z.string(),
+        href: safeHrefSchema,
       }),
     )
     .optional(),
@@ -503,7 +517,7 @@ export const servicesSpecializedDataSchema = z.object({
 });
 
 const servicesCatalogFilterSchema = z.object({
-  id: z.string(),
+  id: z.string().regex(/^[a-z0-9_-]+$/),
   label: z.string(),
 });
 
@@ -512,7 +526,7 @@ const servicesCatalogProductSchema = z.object({
   title: z.string(),
   description: z.string().optional(),
   category: z.string().optional(),
-  filterId: z.string(),
+  filterId: z.string().regex(/^[a-z0-9_-]+$/),
   image: z.string().optional(),
   href: z.string().optional(),
   buttonLabel: z.string().optional(),

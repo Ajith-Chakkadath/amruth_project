@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { investmentRoiOpportunitiesDataSchema } from "@/schemas/sections";
-import { theaInvestmentRoiOpportunitiesDefaults } from "@/data/thea-investment-sections";
+import { theaInvestmentRoiOpportunitiesDefaults } from "@/data/staynex-investment-sections";
 
 type Content = z.infer<typeof investmentRoiOpportunitiesDataSchema>;
 
@@ -28,7 +29,7 @@ export default function InvestmentRoiOpportunitiesSection({ content }: { content
               <article key={`${item.title}-${index}`} className="staynex-invest-roi__card">
                 <a className="staynex-invest-roi__card-link" href={href}>
                   <div className="staynex-invest-roi__media">
-                    <img
+                    <Image
                       className="staynex-invest-roi__image"
                       src={image}
                       alt={`${item.title} — ${item.category} investment opportunity`}

@@ -1,6 +1,6 @@
 "use client";
 
-import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
+import StaynexHomeIconPicker from "@/components/admin/StaynexHomeIconPicker";
 import StaynexPropertySpecIcon from "@/components/icons/StaynexPropertySpecIcon";
 import {
   STAYNEX_PROPERTY_SPEC_ICON_OPTIONS,
@@ -26,7 +26,7 @@ export default function PropertySpecIconPicker({
   return (
     <label>
       <span className="admin-field-label">{label}</span>
-      <TheaHomeIconPicker
+      <StaynexHomeIconPicker
         value={normalized}
         onChange={(next) =>
           onChange(normalizeStaynexPropertySpecIcon(next, fallbackKey))

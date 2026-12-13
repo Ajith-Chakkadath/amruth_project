@@ -2,8 +2,19 @@ import { jsonData, jsonError } from "@/lib/api-response";
 import { newsletterSubscribeBodySchema } from "@/lib/newsletter-validation";
 import { connectMongo } from "@/lib/mongoose";
 import NewsletterSubscriber from "@/models/NewsletterSubscriber";
+import { rateLimit, rateLimitKey } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limited = rateLimit(rateLimitKey(request, "newsletter"), {
+    limit: 5,
+    windowMs: 60 * 1000,
+  });
+  if (!limited.allowed) {
+    return jsonError("rate_limited", "Too many requests", 429, {
+      retryAfterSeconds: limited.retryAfterSeconds,
+    });
+  }
+
   let body: unknown;
   try {
     body = await request.json();

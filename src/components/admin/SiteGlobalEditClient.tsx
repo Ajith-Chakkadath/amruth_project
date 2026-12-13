@@ -918,7 +918,7 @@ export default function SiteGlobalEditClient() {
               <p className="admin-muted" style={{ margin: "0 0 12px" }}>
                 Preview uses the same layout and styles as the live site footer.
               </p>
-              <div className="admin-footer-preview__frame cx-site">
+              <div className="admin-footer-preview__frame staynex-site">
                 <SiteFooter
                   columns={[
                     {

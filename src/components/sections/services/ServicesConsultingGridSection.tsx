@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { servicesConsultingGridDataSchema } from "@/schemas/sections";
-import { theaServicesConsultingGridDefaults } from "@/data/thea-services-sections";
+import { theaServicesConsultingGridDefaults } from "@/data/staynex-services-sections";
 import ServicesConsultingIcon, {
   type ServicesConsultingIconName,
 } from "@/components/sections/services/ServicesConsultingIcon";

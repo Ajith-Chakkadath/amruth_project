@@ -218,7 +218,7 @@ function CustomIntegritySvg({ name, className }: { name: string; className: stri
 }
 
 export default function ProjectsIntegrityIcon({ name, className, size = 22 }: Props) {
-  const svgClass = className ?? "cx-projects-integrity__icon-svg";
+  const svgClass = className ?? "staynex-projects-integrity__icon-svg";
   const custom = CustomIntegritySvg({ name, className: svgClass });
   if (custom) return custom;
 

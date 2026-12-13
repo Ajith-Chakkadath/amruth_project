@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { servicesSpecializedDataSchema } from "@/schemas/sections";
-import { theaServicesSpecializedDefaults } from "@/data/thea-services-sections";
+import { theaServicesSpecializedDefaults } from "@/data/staynex-services-sections";
 import ServicesCapabilityIcon from "./ServicesCapabilityIcon";
 
 type Content = z.infer<typeof servicesSpecializedDataSchema>;
@@ -16,13 +17,13 @@ function resolveTile(tiles: Tile[], variant: Tile["variant"]): Tile {
 function StatTile({ tile }: { tile: Tile }) {
   if (tile.variant !== "stat") return null;
   return (
-    <article className="thea-services-specialized__tile thea-services-specialized__tile--stat">
+    <article className="staynex-services-specialized__tile staynex-services-specialized__tile--stat">
       <ServicesCapabilityIcon
         name={tile.icon || "microscope"}
-        className="thea-services-specialized__tile-icon thea-services-specialized__tile-icon--green"
+        className="staynex-services-specialized__tile-icon staynex-services-specialized__tile-icon--green"
       />
-      <p className="thea-services-specialized__stat-value">{tile.value}</p>
-      <p className="thea-services-specialized__stat-label">{tile.label}</p>
+      <p className="staynex-services-specialized__stat-value">{tile.value}</p>
+      <p className="staynex-services-specialized__stat-label">{tile.label}</p>
     </article>
   );
 }
@@ -33,10 +34,10 @@ function ImageTile({ tile }: { tile: Tile }) {
     tile.image?.trim() ||
     (theaServicesSpecializedDefaults.tiles.find((t) => t.variant === "image")?.image ?? "");
   return (
-    <article className="thea-services-specialized__tile thea-services-specialized__tile--image">
+    <article className="staynex-services-specialized__tile staynex-services-specialized__tile--image">
       {image ? (
-        <img
-          className="thea-services-specialized__tile-photo"
+        <Image
+          className="staynex-services-specialized__tile-photo"
           src={image}
           alt=""
           width={400}
@@ -45,7 +46,7 @@ function ImageTile({ tile }: { tile: Tile }) {
           decoding="async"
         />
       ) : (
-        <div className="thea-services-specialized__tile-photo-placeholder" aria-hidden="true" />
+        <div className="staynex-services-specialized__tile-photo-placeholder" aria-hidden="true" />
       )}
     </article>
   );
@@ -57,10 +58,10 @@ function BrandTile({ tile }: { tile: Tile }) {
     tile.image?.trim() ||
     (theaServicesSpecializedDefaults.tiles.find((t) => t.variant === "brand")?.image ?? "");
   return (
-    <article className="thea-services-specialized__tile thea-services-specialized__tile--brand">
+    <article className="staynex-services-specialized__tile staynex-services-specialized__tile--brand">
       {image ? (
-        <img
-          className="thea-services-specialized__brand-logo"
+        <Image
+          className="staynex-services-specialized__brand-logo"
           src={image}
           alt=""
           width={80}
@@ -69,13 +70,13 @@ function BrandTile({ tile }: { tile: Tile }) {
           decoding="async"
         />
       ) : (
-        <span className="thea-services-specialized__brand-mark" aria-hidden="true" />
+        <span className="staynex-services-specialized__brand-mark" aria-hidden="true" />
       )}
       {tile.brandLine ? (
-        <p className="thea-services-specialized__brand-line">{tile.brandLine}</p>
+        <p className="staynex-services-specialized__brand-line">{tile.brandLine}</p>
       ) : null}
       {tile.brandSub ? (
-        <p className="thea-services-specialized__brand-sub">{tile.brandSub}</p>
+        <p className="staynex-services-specialized__brand-sub">{tile.brandSub}</p>
       ) : null}
     </article>
   );
@@ -84,13 +85,13 @@ function BrandTile({ tile }: { tile: Tile }) {
 function ProductTile({ tile }: { tile: Tile }) {
   if (tile.variant !== "product") return null;
   return (
-    <article className="thea-services-specialized__tile thea-services-specialized__tile--product">
+    <article className="staynex-services-specialized__tile staynex-services-specialized__tile--product">
       <ServicesCapabilityIcon
         name={tile.icon || "robotArm"}
-        className="thea-services-specialized__tile-icon thea-services-specialized__tile-icon--white"
+        className="staynex-services-specialized__tile-icon staynex-services-specialized__tile-icon--white"
       />
-      <p className="thea-services-specialized__product-title">{tile.title}</p>
-      <p className="thea-services-specialized__product-label">{tile.label}</p>
+      <p className="staynex-services-specialized__product-title">{tile.title}</p>
+      <p className="staynex-services-specialized__product-label">{tile.label}</p>
     </article>
   );
 }
@@ -108,30 +109,30 @@ export default function ServicesSpecializedSection({ content }: { content: Conte
   const productTile = resolveTile(tiles, "product");
 
   return (
-    <section className="thea-services-specialized">
-      <div className="thea-services-specialized__shell">
-        <div className="thea-services-specialized__inner">
-          <div className="thea-services-specialized__copy">
-            <h2 className="thea-services-specialized__title">{title}</h2>
-            <div className="thea-services-specialized__list">
+    <section className="staynex-services-specialized">
+      <div className="staynex-services-specialized__shell">
+        <div className="staynex-services-specialized__inner">
+          <div className="staynex-services-specialized__copy">
+            <h2 className="staynex-services-specialized__title">{title}</h2>
+            <div className="staynex-services-specialized__list">
               {items.map((item) => (
                 <div
                   key={item.title}
-                  className={`thea-services-specialized__item thea-services-specialized__item--${item.accent}`}
+                  className={`staynex-services-specialized__item staynex-services-specialized__item--${item.accent}`}
                 >
-                  <h3 className="thea-services-specialized__item-title">{item.title}</h3>
-                  <p className="thea-services-specialized__item-text">{item.description}</p>
+                  <h3 className="staynex-services-specialized__item-title">{item.title}</h3>
+                  <p className="staynex-services-specialized__item-text">{item.description}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="thea-services-specialized__grid">
-            <div className="thea-services-specialized__col thea-services-specialized__col--short-tall">
+          <div className="staynex-services-specialized__grid">
+            <div className="staynex-services-specialized__col staynex-services-specialized__col--short-tall">
               <StatTile tile={statTile} />
               <ImageTile tile={imageTile} />
             </div>
-            <div className="thea-services-specialized__col thea-services-specialized__col--tall-short">
+            <div className="staynex-services-specialized__col staynex-services-specialized__col--tall-short">
               <BrandTile tile={brandTile} />
               <ProductTile tile={productTile} />
             </div>

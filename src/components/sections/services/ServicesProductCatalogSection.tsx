@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { servicesProductCatalogDataSchema } from "@/schemas/sections";
-import { theaServicesProductCatalogDefaults } from "@/data/thea-services-sections";
+import { theaServicesProductCatalogDefaults } from "@/data/staynex-services-sections";
 import ServicesCapabilityIcon from "@/components/sections/services/ServicesCapabilityIcon";
 
 type Content = z.infer<typeof servicesProductCatalogDataSchema>;
@@ -24,7 +25,7 @@ function CalendarIcon({ className }: { className?: string }) {
 function resolveProduct(product: Product, index: number) {
   const fallback = theaServicesProductCatalogDefaults.products[index];
   const buttonLabel =
-    product.buttonLabel?.trim() || fallback?.buttonLabel || "Book Appointment";
+    product.buttonLabel?.trim() || fallback?.buttonLabel || "Inquire Now";
   const buttonHref =
     product.buttonHref?.trim() ||
     product.href?.trim() ||
@@ -65,24 +66,24 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
     .filter((f) => f.id !== "all")
     .map(
       (f) =>
-        `.cx-site .thea-services-catalog:has(#thea-catalog-filter-${f.id}:checked) .thea-services-catalog__card:not([data-filter-id="${f.id}"]) { display: none; }`,
+        `.staynex-site .staynex-services-catalog:has(#staynex-catalog-filter-${f.id}:checked) .staynex-services-catalog__card:not([data-filter-id="${f.id}"]) { display: none; }`,
     )
     .join("\n");
 
   function renderFilter(filter: (typeof filters)[number]) {
     return (
-      <span key={filter.id} className="thea-services-catalog__filter-wrap">
+      <span key={filter.id} className="staynex-services-catalog__filter-wrap">
         <input
           type="radio"
-          name="thea-catalog-filter"
-          id={`thea-catalog-filter-${filter.id}`}
-          className="thea-services-catalog__filter-input"
+          name="staynex-catalog-filter"
+          id={`staynex-catalog-filter-${filter.id}`}
+          className="staynex-services-catalog__filter-input"
           defaultChecked={filter.id === defaultFilterId}
           suppressHydrationWarning
         />
         <label
-          htmlFor={`thea-catalog-filter-${filter.id}`}
-          className="thea-services-catalog__filter"
+          htmlFor={`staynex-catalog-filter-${filter.id}`}
+          className="staynex-services-catalog__filter"
           role="tab"
           suppressHydrationWarning
         >
@@ -93,27 +94,27 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
   }
 
   return (
-    <section className="thea-services-catalog thea-services-catalog--medical">
+    <section className="staynex-services-catalog staynex-services-catalog--property">
       {filterCss ? <style dangerouslySetInnerHTML={{ __html: filterCss }} /> : null}
-      <div className="thea-services-catalog__filter-bar">
-        <div className="thea-services-catalog__filter-bar-inner">
-          <div className="thea-services-catalog__filters" role="tablist" aria-label="Service categories">
+      <div className="staynex-services-catalog__filter-bar">
+        <div className="staynex-services-catalog__filter-bar-inner">
+          <div className="staynex-services-catalog__filters" role="tablist" aria-label="Service categories">
             {filters.map((filter) => renderFilter(filter))}
           </div>
         </div>
       </div>
 
-      <div className="thea-services-catalog__shell">
+      <div className="staynex-services-catalog__shell">
         {title || description ? (
-          <header className="thea-services-catalog__header">
-            {title ? <h2 className="thea-services-catalog__title">{title}</h2> : null}
+          <header className="staynex-services-catalog__header">
+            {title ? <h2 className="staynex-services-catalog__title">{title}</h2> : null}
             {description ? (
-              <p className="thea-services-catalog__description">{description}</p>
+              <p className="staynex-services-catalog__description">{description}</p>
             ) : null}
           </header>
         ) : null}
 
-        <div className="thea-services-catalog__grid">
+        <div className="staynex-services-catalog__grid">
           {products.map((product, index) => {
             const resolved = resolveProduct(product, index);
             const filterId = resolved.filterId === "all" ? "all" : resolved.filterId;
@@ -121,13 +122,13 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
             return (
               <article
                 key={`${resolved.title}-${index}`}
-                className="thea-services-catalog__card"
+                className="staynex-services-catalog__card"
                 data-filter-id={filterId}
               >
-                <div className="thea-services-catalog__media">
+                <div className="staynex-services-catalog__media">
                   {resolved.image ? (
-                    <img
-                      className="thea-services-catalog__image"
+                    <Image
+                      className="staynex-services-catalog__image"
                       src={resolved.image}
                       alt=""
                       width={400}
@@ -136,21 +137,21 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
                       decoding="async"
                     />
                   ) : (
-                    <div className="thea-services-catalog__image-placeholder" aria-hidden="true" />
+                    <div className="staynex-services-catalog__image-placeholder" aria-hidden="true" />
                   )}
                 </div>
-                <div className="thea-services-catalog__body">
-                  <span className="thea-services-catalog__icon-wrap" aria-hidden="true">
+                <div className="staynex-services-catalog__body">
+                  <span className="staynex-services-catalog__icon-wrap" aria-hidden="true">
                     <ServicesCapabilityIcon
                       name={resolved.icon}
-                      className="thea-services-catalog__icon"
+                      className="staynex-services-catalog__icon"
                     />
                   </span>
-                  <h3 className="thea-services-catalog__product-title">{resolved.title}</h3>
-                  <p className="thea-services-catalog__product-text">{resolved.description}</p>
-                  <a className="thea-services-catalog__book" href={resolved.buttonHref}>
+                  <h3 className="staynex-services-catalog__product-title">{resolved.title}</h3>
+                  <p className="staynex-services-catalog__product-text">{resolved.description}</p>
+                  <a className="staynex-services-catalog__book" href={resolved.buttonHref}>
                     {resolved.buttonLabel}
-                    <CalendarIcon className="thea-services-catalog__book-icon" />
+                    <CalendarIcon className="staynex-services-catalog__book-icon" />
                   </a>
                 </div>
               </article>

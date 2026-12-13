@@ -1,11 +1,12 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { servicesConsultingHeroDataSchema } from "@/schemas/sections";
-import { theaServicesConsultingHeroDefaults } from "@/data/thea-services-sections";
+import { theaServicesConsultingHeroDefaults } from "@/data/staynex-services-sections";
 
 type Content = z.infer<typeof servicesConsultingHeroDataSchema>;
 
 const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80";
+  "/about/High rise city buildings.png";
 
 export default function ServicesConsultingHeroSection({ content }: { content: Content }) {
   const badge = content.badge?.trim() || theaServicesConsultingHeroDefaults.badge;
@@ -28,7 +29,7 @@ export default function ServicesConsultingHeroSection({ content }: { content: Co
       <div className="staynex-services-hero__shell">
         <div className="staynex-services-hero__card">
           <div className="staynex-services-hero__media">
-            <img
+            <Image
               className="staynex-services-hero__image"
               src={backgroundImage || FALLBACK_IMAGE}
               alt={`${title} — professional real estate services`}

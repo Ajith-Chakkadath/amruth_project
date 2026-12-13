@@ -5,14 +5,15 @@ import { buildS3ObjectKey, createPresignedUpload } from "@/lib/s3";
 
 const bodySchema = z.object({
   fileName: z.string().min(1),
-  contentType: z.string().min(1),
+  contentType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+  fileSize: z.number().int().positive().max(5 * 1024 * 1024),
   folder: z.string().min(1),
 });
 
 export async function POST(request: Request) {
   const session = await auth();
-  if (!session?.user?.id) {
-    return jsonError("unauthorized", "Sign in required", 401);
+  if (session?.user?.role !== "admin") {
+    return jsonError("forbidden", "Admin access required", 403);
   }
 
   let body: unknown;
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
     const upload = await createPresignedUpload({
       key,
       contentType: parsed.data.contentType,
+      contentLength: parsed.data.fileSize,
     });
 
     return jsonData({

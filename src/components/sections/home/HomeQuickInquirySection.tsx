@@ -9,17 +9,17 @@ type HomeQuickInquiryContent = z.infer<typeof homeQuickInquiryDataSchema>;
 
 const DEFAULT_CONTACTS = [
   { icon: "phone" as const, value: "+971 XXX XXXX" },
-  { icon: "mail" as const, value: "info@theamedical.ae" },
+  { icon: "mail" as const, value: "info@staynex.com" },
   { icon: "location" as const, value: "Dubai, United Arab Emirates" },
 ];
 
 const DEFAULT_SERVICE_OPTIONS = [
-  "Equipment Trading",
-  "Drug Store",
-  "Medical Equipment Rental",
-  "Para Pharmaceutical Products",
-  "Surgical Articles Trading",
-  "Equipment Management",
+  "Buying",
+  "Selling",
+  "Leasing",
+  "Investment Advisory",
+  "Property Management",
+  "Market Consultation",
 ];
 
 export default function HomeQuickInquirySection({
@@ -35,7 +35,7 @@ export default function HomeQuickInquirySection({
   const title = content.title?.trim() || "Quick Inquiry";
   const description =
     content.description?.trim() ||
-    "Ready to streamline your medical supply chain? Send us your requirements and our procurement specialists will contact you within 24 hours.";
+    "Ready to discuss a property requirement? Send us your details and our advisory team will contact you within 24 hours.";
   const contacts =
     content.contacts && content.contacts.length > 0 ? content.contacts : DEFAULT_CONTACTS;
   const serviceOptions =
@@ -87,83 +87,83 @@ export default function HomeQuickInquirySection({
   }
 
   return (
-    <section className="thea-inquiry" id={anchorId ?? undefined}>
-      <div className="thea-inquiry__shell">
-        <div className="thea-inquiry__card">
-          <div className="thea-inquiry__info">
-            <h2 className="thea-inquiry__title">{title}</h2>
-            <p className="thea-inquiry__description">{description}</p>
-            <ul className="thea-inquiry__contacts">
+    <section className="staynex-inquiry" id={anchorId ?? undefined}>
+      <div className="staynex-inquiry__shell">
+        <div className="staynex-inquiry__card">
+          <div className="staynex-inquiry__info">
+            <h2 className="staynex-inquiry__title">{title}</h2>
+            <p className="staynex-inquiry__description">{description}</p>
+            <ul className="staynex-inquiry__contacts">
               {contacts.map((item, index) => (
-                <li key={`${item.icon}-${index}`} className="thea-inquiry__contact">
-                  <span className="thea-inquiry__contact-icon" aria-hidden="true">
-                    <SimpleIcon name={item.icon} className="thea-inquiry__contact-icon-svg" />
+                <li key={`${item.icon}-${index}`} className="staynex-inquiry__contact">
+                  <span className="staynex-inquiry__contact-icon" aria-hidden="true">
+                    <SimpleIcon name={item.icon} className="staynex-inquiry__contact-icon-svg" />
                   </span>
                   {item.icon === "mail" ? (
-                    <a className="thea-inquiry__contact-value" href={`mailto:${item.value}`}>
+                    <a className="staynex-inquiry__contact-value" href={`mailto:${item.value}`}>
                       {item.value}
                     </a>
                   ) : item.icon === "phone" ? (
                     <a
-                      className="thea-inquiry__contact-value"
+                      className="staynex-inquiry__contact-value"
                       href={`tel:${item.value.replace(/\s/g, "")}`}
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <span className="thea-inquiry__contact-value">{item.value}</span>
+                    <span className="staynex-inquiry__contact-value">{item.value}</span>
                   )}
                 </li>
               ))}
             </ul>
           </div>
 
-          <form className="thea-inquiry__form" onSubmit={onSubmit} noValidate suppressHydrationWarning>
-            <div className="thea-inquiry__form-row">
-              <label className="thea-inquiry__field">
-                <span className="thea-inquiry__label">NAME</span>
+          <form className="staynex-inquiry__form" onSubmit={onSubmit} noValidate suppressHydrationWarning>
+            <div className="staynex-inquiry__form-row">
+              <label className="staynex-inquiry__field">
+                <span className="staynex-inquiry__label">NAME</span>
                 <input
                   suppressHydrationWarning
                   name="name"
                   type="text"
                   required
                   autoComplete="name"
-                  className="thea-inquiry__input"
+                  className="staynex-inquiry__input"
                   placeholder="Enter your name"
                 />
               </label>
-              <label className="thea-inquiry__field">
-                <span className="thea-inquiry__label">EMAIL</span>
+              <label className="staynex-inquiry__field">
+                <span className="staynex-inquiry__label">EMAIL</span>
                 <input
                   suppressHydrationWarning
                   name="email"
                   type="email"
                   required
                   autoComplete="email"
-                  className="thea-inquiry__input"
+                  className="staynex-inquiry__input"
                   placeholder="Enter your email"
                 />
               </label>
             </div>
 
-            <label className="thea-inquiry__field">
-              <span className="thea-inquiry__label">FACILITY NAME</span>
+            <label className="staynex-inquiry__field">
+              <span className="staynex-inquiry__label">PROPERTY OR COMPANY NAME</span>
               <input
                 suppressHydrationWarning
                 name="facility"
                 type="text"
-                className="thea-inquiry__input"
-                placeholder="Clinic or Hospital Name"
+                className="staynex-inquiry__input"
+                placeholder="Property or company name"
               />
             </label>
 
-            <label className="thea-inquiry__field">
-              <span className="thea-inquiry__label">SERVICE TYPE</span>
-              <span className="thea-inquiry__select-wrap">
+            <label className="staynex-inquiry__field">
+              <span className="staynex-inquiry__label">SERVICE TYPE</span>
+              <span className="staynex-inquiry__select-wrap">
                 <select
                   suppressHydrationWarning
                   name="serviceType"
-                  className="thea-inquiry__select"
+                  className="staynex-inquiry__select"
                   defaultValue={serviceOptions[0]}
                 >
                   {serviceOptions.map((option) => (
@@ -175,14 +175,14 @@ export default function HomeQuickInquirySection({
               </span>
             </label>
 
-            <label className="thea-inquiry__field thea-inquiry__field--area">
-              <span className="thea-inquiry__label">MESSAGE</span>
+            <label className="staynex-inquiry__field staynex-inquiry__field--area">
+              <span className="staynex-inquiry__label">MESSAGE</span>
               <textarea
                 suppressHydrationWarning
                 name="message"
                 required
                 rows={4}
-                className="thea-inquiry__input thea-inquiry__textarea"
+                className="staynex-inquiry__input staynex-inquiry__textarea"
                 placeholder="Your requirements..."
               />
             </label>
@@ -190,7 +190,7 @@ export default function HomeQuickInquirySection({
             <button
               suppressHydrationWarning
               type="submit"
-              className="thea-inquiry__submit"
+              className="staynex-inquiry__submit"
               disabled={status === "loading"}
             >
               {status === "loading" ? "Sending..." : submitLabel}
@@ -200,8 +200,8 @@ export default function HomeQuickInquirySection({
               <p
                 className={
                   status === "ok"
-                    ? "thea-inquiry__feedback thea-inquiry__feedback--ok"
-                    : "thea-inquiry__feedback thea-inquiry__feedback--err"
+                    ? "staynex-inquiry__feedback staynex-inquiry__feedback--ok"
+                    : "staynex-inquiry__feedback staynex-inquiry__feedback--err"
                 }
                 role="status"
               >

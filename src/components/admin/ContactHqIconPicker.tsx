@@ -1,6 +1,6 @@
 "use client";
 
-import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
+import StaynexHomeIconPicker from "@/components/admin/StaynexHomeIconPicker";
 import StaynexContactIcon from "@/components/icons/StaynexContactIcon";
 import {
   STAYNEX_CONTACT_ICON_OPTIONS,
@@ -18,7 +18,7 @@ export default function ContactHqIconPicker({ value, onChange }: Props) {
   return (
     <label>
       <span className="admin-field-label">Icon</span>
-      <TheaHomeIconPicker
+      <StaynexHomeIconPicker
         value={normalized}
         onChange={(next) => onChange(normalizeStaynexContactIcon(next))}
         options={STAYNEX_CONTACT_ICON_OPTIONS}

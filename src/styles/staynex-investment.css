@@ -1,0 +1,539 @@
+/* -------------------------------------------------------------------------- */
+/* Staynex — Investment page                                                  */
+/* -------------------------------------------------------------------------- */
+
+.staynex-site .staynex-invest-advisory {
+  padding: clamp(40px, 6vw, 72px) 0 clamp(24px, 4vw, 40px);
+  background: #f8f9fa;
+}
+
+.staynex-site .staynex-invest-advisory__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-invest-advisory__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.staynex-site .staynex-invest-advisory__figure {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 10px 32px rgba(15, 23, 42, 0.1);
+}
+
+.staynex-site .staynex-invest-advisory__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.staynex-site .staynex-invest-advisory__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(8px, 1.5vw, 20px) 0;
+}
+
+.staynex-site .staynex-invest-advisory__eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-invest-advisory__title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-invest-advisory__description {
+  margin: 0 0 28px;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.7;
+  color: #64748b;
+  max-width: 34rem;
+}
+
+.staynex-site .staynex-invest-advisory__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.staynex-site .staynex-invest-advisory__cta:hover {
+  background: #1e293b;
+}
+
+.staynex-site .staynex-invest-advisory__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.staynex-site .staynex-invest-advisory__stat {
+  padding: clamp(18px, 2.5vw, 24px);
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+}
+
+.staynex-site .staynex-invest-advisory__stat-label {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.staynex-site .staynex-invest-advisory__stat-value {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-invest-advisory__stat-trend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #10b981;
+}
+
+.staynex-site .staynex-invest-advisory__stat-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.staynex-site .staynex-invest-insights {
+  padding: clamp(32px, 5vw, 56px) 0;
+  background: #f8f9fa;
+}
+
+.staynex-site .staynex-invest-insights__shell {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-invest-insights__header {
+  margin-bottom: clamp(20px, 3vw, 28px);
+}
+
+.staynex-site .staynex-invest-insights__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-invest-insights__description {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.staynex-site .staynex-invest-insights__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+.staynex-site .staynex-invest-insights__card {
+  padding: clamp(20px, 2.5vw, 24px);
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.staynex-site .staynex-invest-insights__card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.staynex-site .staynex-invest-insights__card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-invest-insights__badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.staynex-site .staynex-invest-insights__badge--positive {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.staynex-site .staynex-invest-insights__badge--neutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.staynex-site .staynex-invest-insights__value {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-invest-insights__chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.staynex-site .staynex-invest-insights__chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.staynex-site .staynex-invest-insights__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.staynex-site .staynex-invest-insights__labels span {
+  flex: 1;
+  text-align: center;
+}
+
+.staynex-site .staynex-invest-roi {
+  padding: clamp(40px, 6vw, 64px) 0;
+  background: #f8f9fa;
+}
+
+.staynex-site .staynex-invest-roi__shell {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-invest-roi__header {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 36px);
+}
+
+.staynex-site .staynex-invest-roi__title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.staynex-site .staynex-invest-roi__description {
+  margin: 0 auto;
+  max-width: 520px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.staynex-site .staynex-invest-roi__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.staynex-site .staynex-invest-roi__card {
+  min-width: 0;
+}
+
+.staynex-site .staynex-invest-roi__card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.staynex-site .staynex-invest-roi__media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+}
+
+.staynex-site .staynex-invest-roi__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.staynex-site .staynex-invest-roi__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 30%, rgba(15, 23, 42, 0.72) 100%);
+}
+
+.staynex-site .staynex-invest-roi__category {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.85);
+}
+
+.staynex-site .staynex-invest-roi__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-invest-roi__yield {
+  margin: 10px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.staynex-site .staynex-invest-strategies {
+  padding: clamp(24px, 4vw, 48px) 0 clamp(48px, 6vw, 72px);
+  background: #f8f9fa;
+}
+
+.staynex-site .staynex-invest-strategies__shell {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+  box-sizing: border-box;
+}
+
+.staynex-site .staynex-invest-strategies__panel {
+  padding: clamp(28px, 4vw, 40px);
+  border-radius: 16px;
+  background: #0b1629;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-invest-strategies__title {
+  margin: 0 0 clamp(24px, 3vw, 32px);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-invest-strategies__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.staynex-site .staynex-invest-strategies__item {
+  min-width: 0;
+}
+
+.staynex-site .staynex-invest-strategies__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: #94a3b8;
+}
+
+.staynex-site .staynex-invest-strategies__icon {
+  width: 22px;
+  height: 22px;
+}
+
+.staynex-site .staynex-invest-strategies__item-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.staynex-site .staynex-invest-strategies__item-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.staynex-site .staynex-invest-strategies__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: clamp(28px, 4vw, 36px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.staynex-site .staynex-invest-strategies__cta-copy {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.staynex-site .staynex-invest-strategies__avatars {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.staynex-site .staynex-invest-strategies__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0b1629;
+  margin-left: -10px;
+}
+
+.staynex-site .staynex-invest-strategies__avatar:first-child {
+  margin-left: 0;
+}
+
+.staynex-site .staynex-invest-strategies__cta-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.staynex-site .staynex-invest-strategies__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.staynex-site .staynex-invest-strategies__cta-btn:hover {
+  background: #f1f5f9;
+}
+
+@media (max-width: 1024px) {
+  .staynex-site .staynex-invest-roi__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .staynex-site .staynex-invest-advisory__hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staynex-site .staynex-invest-advisory__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staynex-site .staynex-invest-insights__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staynex-site .staynex-invest-strategies__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staynex-site .staynex-invest-strategies__cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .staynex-site .staynex-invest-strategies__cta-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .staynex-site .staynex-invest-roi__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .staynex-site .staynex-invest-advisory__cta {
+    width: 100%;
+  }
+}

@@ -7,7 +7,6 @@ export const env = createEnv({
     AUTH_SECRET: z.string().min(1),
     AUTH_URL: z.string().url().optional(),
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-    PREVIEW_SECRET: z.string().min(1).optional(),
     RESEND_API_KEY: z.string().optional(),
     CONTACT_TO_EMAIL: z.string().email().optional(),
     AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
@@ -22,7 +21,6 @@ export const env = createEnv({
     AUTH_SECRET: process.env.AUTH_SECRET,
     AUTH_URL: process.env.AUTH_URL,
     NODE_ENV: process.env.NODE_ENV,
-    PREVIEW_SECRET: process.env.PREVIEW_SECRET,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL,
     AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
@@ -31,6 +29,6 @@ export const env = createEnv({
     AWS_BUCKET_NAME: process.env.AWS_BUCKET_NAME,
     AWS_FOLDER: process.env.AWS_FOLDER,
   },
-  skipValidation: !!process.env.SKIP_ENV_VALIDATION,
+  skipValidation: process.env.NODE_ENV !== "production" && !!process.env.SKIP_ENV_VALIDATION,
   emptyStringAsUndefined: true,
 });

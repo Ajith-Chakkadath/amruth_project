@@ -4,5 +4,5 @@ import { auth } from "@/auth";
 export default auth;
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/api/v1/admin/:path*"],
 };

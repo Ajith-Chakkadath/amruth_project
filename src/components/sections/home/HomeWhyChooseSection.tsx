@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { homeWhyChooseDataSchema } from "@/schemas/sections";
-import { theaHomeWhyChooseDefaults } from "@/data/thea-home-sections";
+import { theaHomeWhyChooseDefaults } from "@/data/staynex-home-sections";
 import HomeWhyChooseIcon from "./HomeWhyChooseIcon";
 
 type HomeWhyChooseContent = z.infer<typeof homeWhyChooseDataSchema>;
@@ -33,7 +34,7 @@ export default function HomeWhyChooseSection({
         <div className="staynex-why__inner">
           <div className="staynex-why__media">
             <figure className="staynex-why__figure">
-              <img
+              <Image
                 className="staynex-why__image"
                 src={image}
                 alt="Professional real estate advisors in discussion"

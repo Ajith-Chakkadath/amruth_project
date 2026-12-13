@@ -27,6 +27,36 @@ function toPlainSections(sections: unknown): PageSection[] {
   return sections as PageSection[];
 }
 
+const LEGACY_CONTENT_PATTERN =
+  /adam clinic|adam technology|cryptonexis|thea medical|theamedical|mohap|medical distribution|medical store|pharmaceutical|drug store|find a doctor|book appointment/i;
+
+const UNSUPPORTED_LEGACY_SECTION_TYPES = new Set<PageSection["type"]>([
+  "homeIncubationHighlight",
+  "incubation",
+  "doctorsDirectory",
+  "appointmentBooking",
+  "clientsPageHero",
+  "clientsSectors",
+  "clientsCompliance",
+  "clientsTrustedBy",
+  "clientsPartnerCta",
+  "productsCatalogShowcase",
+  "productsFooter",
+  "projectsHero",
+  "projectsGrid",
+  "projectsIntegrity",
+  "projectsPartners",
+]);
+
+function containsLegacyContent(value: unknown): boolean {
+  if (typeof value === "string") return LEGACY_CONTENT_PATTERN.test(value);
+  if (Array.isArray(value)) return value.some(containsLegacyContent);
+  if (value && typeof value === "object") {
+    return Object.values(value).some(containsLegacyContent);
+  }
+  return false;
+}
+
 function pageToPublicView(
   page: {
     slug: string;
@@ -46,63 +76,21 @@ function pageToPublicView(
       ? page.publishedSections
       : page.sections;
 
-  let effectiveSections = toPlainSections(source);
-  const slugOrder =
-    page.slug === "home"
-      ? {
-          hero: 0,
-          homeServicesGrid: 1,
-          homeSpecialists: 2,
-          homeWhyChoose: 3,
-          homeTestimonials: 4,
-          cta: 5,
-        }
-      : page.slug === "about"
-        ? {
-            aboutHero: 0,
-            aboutOverview: 1,
-            aboutMission: 2,
-            aboutAdvantage: 3,
-            aboutLeadership: 4,
-            aboutCTA: 5,
-          }
-        : page.slug === "services"
-          ? {
-              servicesConsultingHero: 0,
-              servicesConsultingGrid: 1,
-              servicesConsultingCta: 2,
-              servicesStats: 3,
-            }
-          : page.slug === "properties"
-            ? {
-                propertiesDirectory: 0,
-              }
-          : page.slug === "investment"
-            ? {
-                investmentAdvisory: 0,
-                investmentMarketInsights: 1,
-                investmentRoiOpportunities: 2,
-                investmentStrategies: 3,
-              }
-            : null;
-
-  if (slugOrder) {
-    const orderMap = slugOrder as unknown as Record<string, number>;
-    effectiveSections = effectiveSections
-      .filter((s) => orderMap[String(s.type)] !== undefined)
-      .map((s) => {
-        const t = String(s.type);
-        if (s.order === orderMap[t]) return s;
-        return { ...s, order: orderMap[t] };
-      })
-      .sort((a, b) => a.order - b.order);
-  }
+  let effectiveSections = toPlainSections(source)
+    .filter((section) => !UNSUPPORTED_LEGACY_SECTION_TYPES.has(section.type))
+    .sort((a, b) => a.order - b.order);
 
   if (page.slug === "home") {
     effectiveSections = normalizeAdamHomeSections(effectiveSections, nanoid);
   }
   if (page.slug === "about") {
     effectiveSections = normalizeStaynexAboutSections(effectiveSections, nanoid);
+  }
+
+  // Keep stale legacy records from appearing publicly while preserving their database data.
+  if (containsLegacyContent(effectiveSections)) {
+    const fallback = getFallbackPageView(page.slug);
+    if (fallback) effectiveSections = fallback.effectiveSections;
   }
 
   const { seoTitle, seoDescription } = resolveLegacyPageSeo(

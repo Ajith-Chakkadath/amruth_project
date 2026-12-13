@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { heroDataSchema } from "@/schemas/sections";
 
@@ -7,13 +8,12 @@ const LEGACY_HERO_IMAGES = new Set([
   "/home/hero-bg.jpg",
   "/home/hero-bg.svg",
   "/home/hero-building.jpg",
-  "/home/thea-hero-products.png",
+  "/home/staynex-hero-products.png",
   "/home/hero-doctor.svg",
   "",
 ]);
 
-const DEFAULT_HERO_IMAGE =
-  "https://images.unsplash.com/photo-1600047509807-ba8f99d2cd7e?auto=format&fit=crop&w=1280&h=684&q=80";
+const DEFAULT_HERO_IMAGE = "/home/home-hero.jpg";
 
 function resolveHeroImage(src?: string) {
   const trimmed = src?.trim() ?? "";
@@ -44,10 +44,10 @@ export default function HeroSection({
       : "Experience the pinnacle of luxury living with Staynex Real Estate LLC, curating the world's most prestigious addresses.";
 
   return (
-    <section className="cx-hero thea-hero staynex-hero" id={anchorId ?? undefined}>
+    <section className="staynex-hero staynex-hero staynex-hero" id={anchorId ?? undefined}>
       <div className="staynex-hero__shell">
         <div className="staynex-hero__media">
-          <img
+          <Image
             className="staynex-hero__image"
             src={heroImage}
             alt="Luxury villa with swimming pool"

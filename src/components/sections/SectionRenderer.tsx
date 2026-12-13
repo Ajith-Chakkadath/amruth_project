@@ -17,6 +17,7 @@ import HomeSpecialistsSection from "./home/HomeSpecialistsSection";
 import HomeTestimonialsSection from "./home/HomeTestimonialsSection";
 import GlobalStandardsSection from "./home/Globalstandardsection";
 import ContactBlockSection from "./contact/ContactBlockSection";
+import ContactHeroSection from "./contact/ContactHeroSection";
 import AboutHeroSection from "./about/AboutHeroSection";
 import AboutMissionSection from "./about/AboutMissionSection";
 import AboutLeadershipSection from "./about/AboutLeadershipSection";
@@ -29,6 +30,7 @@ import ContactInquirySection from "./contact/ContactInquirySection";
 import AboutOverviewSection from "./about/AboutOverviewSection";
 import AboutFrameworkSection from "./about/AboutFrameworkSection";
 import AboutCta from "./about/AboutCta";
+import AboutFooterSection from "./about/AboutFooterSection";
 import ServicesSectionCta from "./services/ServicesSectionCta";
 import ServicesHeroSection from "./services/ServicesHeroSection";
 import ServicesLicensingSection from "./services/ServicesLicensingSection";
@@ -47,6 +49,7 @@ import InvestmentMarketInsightsSection from "./investment/InvestmentMarketInsigh
 import InvestmentRoiOpportunitiesSection from "./investment/InvestmentRoiOpportunitiesSection";
 import InvestmentStrategiesSection from "./investment/InvestmentStrategiesSection";
 import ServicesRegulatorySection from "./services/ServicesRegulatorySection";
+import ServicesFooterSection from "./services/ServicesFooterSection";
 export default function SectionRenderer({
   pageSlug,
   section,
@@ -177,7 +180,7 @@ export default function SectionRenderer({
     case "contact":
       return <ContactBlockSection content={section.data as never} />;
     case "contactHero":
-      return null;
+      return <ContactHeroSection content={section.data as never} />;
     case "contactInquiry":
       return <ContactInquirySection content={section.data as never} />;
     case "servicesHero":
@@ -212,6 +215,8 @@ export default function SectionRenderer({
       return null;
     case "propertiesDirectory":
       return <PropertiesDirectorySection content={section.data as never} />;
+    case "investment":
+      return <InvestmentAdvisorySection content={section.data as never} />;
     case "investmentAdvisory":
       return <InvestmentAdvisorySection content={section.data as never} />;
     case "investmentMarketInsights":
@@ -225,7 +230,7 @@ export default function SectionRenderer({
     case "servicesRegulatory":
       return <ServicesRegulatorySection content={section.data as never} />;
     case "servicesFooter":
-      return null;
+      return <ServicesFooterSection content={section.data as never} />;
     case "clientsPageHero":
     case "clientsSectors":
     case "clientsCompliance":
@@ -245,19 +250,19 @@ export default function SectionRenderer({
     case "aboutInquiry":
       return <AboutInquirySection content={section.data as never} />;
     case "aboutFooter":
-      return null;
+      return <AboutFooterSection content={section.data as never} />;
     case "aboutOverview":
       return <AboutOverviewSection content={section.data as never} />;
     case "aboutIntro":
       return <AboutOverviewSection content={section.data as never} />;
     case "aboutVisionMission":
-      return <AboutMissionSection content={section.data as never} />;
+      return <AboutVisionMissionSection content={section.data as never} />;
     case "aboutFramework":
       return <AboutFrameworkSection content={section.data as never} />;
     case "aboutAdvantage":
       return <AboutAdvantageSection content={section.data as never} />;
     case "aboutValues":
-      return <AboutRegulatorySection content={section.data as never} />;
+      return <AboutValuesSection content={section.data as never} />;
     case "aboutCTA":
       return <AboutCta content={section.data as never} />;
     case "projectsHero":

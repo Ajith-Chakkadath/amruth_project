@@ -1,7 +1,8 @@
+import Image from "next/image";
 import type { z } from "zod";
 import StaynexPropertySpecIcon from "@/components/icons/StaynexPropertySpecIcon";
 import type { homeSpecialistsDataSchema } from "@/schemas/sections";
-import { theaHomeSpecialistsDefaults } from "@/data/thea-home-sections";
+import { theaHomeSpecialistsDefaults } from "@/data/staynex-home-sections";
 import {
   STAYNEX_PROPERTY_SPEC_ICON_DEFAULTS,
   normalizeStaynexPropertySpecIcon,
@@ -92,9 +93,9 @@ export default function HomeSpecialistsSection({
                   >
                     {item.badge}
                   </span>
-                  <img
+                  <Image
                     className="staynex-properties__image"
-                    src={item.image}
+                    src={item.image ?? "/home/headquarters.png"}
                     alt=""
                     width={400}
                     height={260}

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { aboutCtaDataSchema } from "@/schemas/sections";
 import type { z } from "zod";
-import { theaAboutCtaDefaults } from "@/data/thea-about-sections";
+import { theaAboutCtaDefaults } from "@/data/staynex-about-sections";
 
 type AboutCtaContent = z.infer<typeof aboutCtaDataSchema>;
 

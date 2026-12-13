@@ -1,6 +1,7 @@
+import Image from "next/image";
 import type { z } from "zod";
 import type { aboutAdvantageDataSchema } from "@/schemas/sections";
-import { staynexAboutAdvantageDefaults } from "@/data/thea-about-sections";
+import { staynexAboutAdvantageDefaults } from "@/data/staynex-about-sections";
 
 type AboutAdvantageContent = z.infer<typeof aboutAdvantageDataSchema>;
 
@@ -58,7 +59,7 @@ export default function AboutAdvantageSection({ content }: { content: AboutAdvan
           <div className="staynex-about-expertise__media">
             <div className="staynex-about-expertise__image-stack">
               <div className="staynex-about-expertise__image-frame staynex-about-expertise__image-frame--primary">
-                <img
+                <Image
                   className="staynex-about-expertise__image"
                   src={primaryImage}
                   alt={`${title} — primary market expertise image`}
@@ -70,7 +71,7 @@ export default function AboutAdvantageSection({ content }: { content: AboutAdvan
               </div>
               {secondaryImage ? (
                 <div className="staynex-about-expertise__image-frame staynex-about-expertise__image-frame--secondary">
-                  <img
+                  <Image
                     className="staynex-about-expertise__image"
                     src={secondaryImage}
                     alt={`${title} — supporting market insight image`}

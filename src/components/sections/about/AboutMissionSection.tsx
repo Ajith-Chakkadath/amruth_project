@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { aboutMissionDataSchema } from "@/schemas/sections";
-import { theaAboutMissionDefaults } from "@/data/thea-about-sections";
+import { theaAboutMissionDefaults } from "@/data/staynex-about-sections";
 import AboutMissionIcon from "./AboutMissionIcon";
 
 type AboutMissionContent = z.infer<typeof aboutMissionDataSchema>;

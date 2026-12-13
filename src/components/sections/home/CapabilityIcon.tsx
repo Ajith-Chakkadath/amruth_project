@@ -1,3 +1,4 @@
+import Image from "next/image";
 import SimpleIcon from "../SimpleIcon";
 
 const CAPABILITY_ICON_SRC: Record<string, string> = {
@@ -27,10 +28,10 @@ export default function CapabilityIcon({
 
   if (src) {
     return (
-      <img
+      <Image
         src={src}
         alt=""
-        className={`cx-capability-card__icon-img${className ? ` ${className}` : ""}`}
+        className={`staynex-capability-card__icon-img${className ? ` ${className}` : ""}`}
         width={26}
         height={26}
         decoding="async"

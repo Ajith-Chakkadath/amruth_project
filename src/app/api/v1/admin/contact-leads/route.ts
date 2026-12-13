@@ -3,6 +3,10 @@ import { jsonData, jsonError } from "@/lib/api-response";
 import { connectMongo } from "@/lib/mongoose";
 import ContactLead from "@/models/ContactLead";
 
+function escapeRegex(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export async function GET(request: Request) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -21,11 +25,11 @@ export async function GET(request: Request) {
     q.length > 0
       ? {
           $or: [
-            { name: { $regex: q, $options: "i" } },
-            { email: { $regex: q, $options: "i" } },
-            { phone: { $regex: q, $options: "i" } },
-            { inquiryType: { $regex: q, $options: "i" } },
-            { message: { $regex: q, $options: "i" } },
+            { name: { $regex: escapeRegex(q), $options: "i" } },
+            { email: { $regex: escapeRegex(q), $options: "i" } },
+            { phone: { $regex: escapeRegex(q), $options: "i" } },
+            { inquiryType: { $regex: escapeRegex(q), $options: "i" } },
+            { message: { $regex: escapeRegex(q), $options: "i" } },
           ],
         }
       : {};

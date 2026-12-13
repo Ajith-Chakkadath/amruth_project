@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Reference glyphs for home “Why Adam Clinic” (site + admin picker preview). */
+/** Reference glyphs for the StayNex “Why” section (site + admin picker preview). */
 export const HOME_WHY_REFERENCE_GLYPHS: Record<string, ReactNode> = {
   expertVerification: (
     <>
