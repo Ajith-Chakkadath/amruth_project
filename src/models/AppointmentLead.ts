@@ -17,6 +17,9 @@ const appointmentLeadSchema = new Schema(
   { timestamps: true },
 );
 
+appointmentLeadSchema.index({ createdAt: -1 });
+appointmentLeadSchema.index({ email: 1 });
+
 export type AppointmentLeadDoc = InferSchemaType<typeof appointmentLeadSchema> & {
   _id: mongoose.Types.ObjectId;
 };

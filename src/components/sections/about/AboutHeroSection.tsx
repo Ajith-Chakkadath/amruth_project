@@ -1,6 +1,7 @@
+import MarketingImage from "@/components/sections/MarketingImage";
 import type { z } from "zod";
 import type { aboutHeroDataSchema } from "@/schemas/sections";
-import { theaAboutHeroDefaults } from "@/data/thea-about-sections";
+import { adamClinicAboutHeroDefaults } from "@/data/adam-clinic-about-sections";
 
 type AboutHeroContent = z.infer<typeof aboutHeroDataSchema>;
 
@@ -25,18 +26,18 @@ function CheckIcon() {
 }
 
 export default function AboutHeroSection({ content }: { content: AboutHeroContent }) {
-  const eyebrow = content.eyebrow?.trim() || theaAboutHeroDefaults.eyebrow;
+  const eyebrow = content.eyebrow?.trim() || adamClinicAboutHeroDefaults.eyebrow;
   const title =
     content.title?.trim() ||
     [content.titleLead, content.titleHighlight, content.titleAfter].filter(Boolean).join("") ||
-    theaAboutHeroDefaults.title;
-  const description = content.description?.trim() || theaAboutHeroDefaults.description;
+    adamClinicAboutHeroDefaults.title;
+  const description = content.description?.trim() || adamClinicAboutHeroDefaults.description;
   const stats =
     content.stats && content.stats.length > 0
       ? content.stats
-      : theaAboutHeroDefaults.stats;
+      : adamClinicAboutHeroDefaults.stats;
   const imageSrc =
-    content.image?.trim() || content.backgroundImage?.trim() || theaAboutHeroDefaults.image;
+    content.image?.trim() || content.backgroundImage?.trim() || adamClinicAboutHeroDefaults.image;
 
   return (
     <section className="adam-about-hero">
@@ -62,7 +63,7 @@ export default function AboutHeroSection({ content }: { content: AboutHeroConten
 
           <div className="adam-about-hero__visual">
             <figure className="adam-about-hero__figure">
-              <img
+              <MarketingImage
                 className="adam-about-hero__image"
                 src={imageSrc}
                 alt="Modern clinic reception area"
@@ -78,3 +79,6 @@ export default function AboutHeroSection({ content }: { content: AboutHeroConten
     </section>
   );
 }
+
+
+

@@ -5,29 +5,29 @@
 import type { PublicPageView } from "@/lib/content/pages";
 import type { PageSection } from "@/types/section";
 import {
-  theaAboutHeroDefaults,
-  theaAboutLeadershipDefaults,
-  theaAboutMissionDefaults,
-  theaAboutFooterDefaults,
-  theaAboutInquiryDefaults,
-  theaAboutRegulatoryDefaults,
-  theaAboutCtaDefaults,
-} from "@/data/thea-about-sections";
+  adamClinicAboutHeroDefaults,
+  adamClinicAboutLeadershipDefaults,
+  adamClinicAboutMissionDefaults,
+  adamClinicAboutFooterDefaults,
+  adamClinicAboutInquiryDefaults,
+  adamClinicAboutRegulatoryDefaults,
+  adamClinicAboutCtaDefaults,
+} from "@/data/adam-clinic-about-sections";
 import {
-  theaHomeServicesDefaults,
-  theaHomeSpecialistsDefaults,
-  theaHomeTestimonialsDefaults,
-  theaHomeWhyChooseDefaults,
-} from "@/data/thea-home-sections";
+  adamClinicHomeServicesDefaults,
+  adamClinicHomeSpecialistsDefaults,
+  adamClinicHomeTestimonialsDefaults,
+  adamClinicHomeWhyChooseDefaults,
+} from "@/data/adam-clinic-home-sections";
 import {
-  theaServicesPageHeroDefaults,
-  theaServicesProductCatalogDefaults,
-  theaServicesPageCtaDefaults,
-} from "@/data/thea-services-sections";
-import { theaDoctorsDirectoryDefaults } from "@/data/thea-doctors-sections";
-import { theaAppointmentBookingDefaults } from "@/data/thea-appointments-sections";
+  adamClinicServicesPageHeroDefaults,
+  adamClinicServicesProductCatalogDefaults,
+  adamClinicServicesPageCtaDefaults,
+} from "@/data/adam-clinic-services-sections";
+import { adamClinicDoctorsDirectoryDefaults } from "@/data/adam-clinic-doctors-sections";
+import { adamClinicAppointmentBookingDefaults } from "@/data/adam-clinic-appointments-sections";
 import { adamHomeHeroDefaults } from "@/data/adam-home-page-sections";
-import { theaContactInquiryDefaults } from "@/data/thea-contact-sections";
+import { adamClinicContactInquiryDefaults } from "@/data/adam-clinic-contact-sections";
 
 function sid(slug: string, type: string, order: number): string {
   return `fb-${slug}-${type}-${order}`;
@@ -51,103 +51,103 @@ const homeFoundationData = {
   eyebrow: "",
   title: ["The Foundation of", "Digital Trust"],
   description:
-    "Cryptonexis Limited stands at the forefront of the UAE’s evolving digital economy. As a regulated issuer of non-fungible tokens, we provide institutional clients with the legal and technical scaffolding required for sophisticated asset management.",
+    "Adam Clinic delivers trusted medical care with modern facilities, experienced clinicians, and a patient-first approach.",
   highlights: [],
   image: "",
   href: "",
   expcount: 0,
   more:
-    "Our approach is built on three core pillars: regulatory compliance, architectural integrity, and cryptographic security. We do not participate in speculative retail markets; we build utility-driven ecosystems for the modern enterprise.",
+    "Our approach is built on clinical quality, compassionate service, and clear communication. We support patients with reliable care and practical guidance at every stage.",
 };
 
 const homeCapabilitiesData = {
-  eyebrow: "CAPABILITIES",
-  title: "Strategic Issuance",
+  eyebrow: "OUR SERVICES",
+  title: "Care Designed Around You",
   description:
-    "Leveraging advanced smart contract engineering to deliver robust digital asset solutions for the global market.",
+    "Experienced clinicians and modern facilities support accessible, patient-centered healthcare.",
   pillars: [
     {
-      icon: "tokenize",
-      title: "Asset Tokenization",
+      icon: "stethoscope",
+      title: "Primary Care",
       description:
-        "Converting physical and intellectual property into compliant digital representations.",
+        "Comprehensive care for routine health needs, prevention, and ongoing wellness.",
     },
     {
-      icon: "compass",
-      title: "Contract Architecture",
+      icon: "microscope",
+      title: "Specialist Consultations",
       description:
-        "Custom smart contract development with rigorous multi-stage security auditing.",
+        "Connect with experienced specialists for focused assessment and treatment planning.",
     },
     {
-      icon: "gavel",
-      title: "Regulatory Advisory",
+      icon: "shield-check",
+      title: "Diagnostics",
       description:
-        "Navigating complex international digital asset laws for seamless issuance.",
+        "Clear, coordinated diagnostic support to help guide informed care decisions.",
     },
   ],
 };
 
-const aboutHeroData = { ...theaAboutHeroDefaults };
-const aboutMissionData = { cards: theaAboutMissionDefaults.cards };
-const aboutLeadershipData = { ...theaAboutLeadershipDefaults };
-const aboutRegulatoryData = { ...theaAboutRegulatoryDefaults };
-const aboutInquiryData = { ...theaAboutInquiryDefaults };
-const aboutFooterData = { ...theaAboutFooterDefaults };
+const aboutHeroData = { ...adamClinicAboutHeroDefaults };
+const aboutMissionData = { cards: adamClinicAboutMissionDefaults.cards };
+const aboutLeadershipData = { ...adamClinicAboutLeadershipDefaults };
+const aboutRegulatoryData = { ...adamClinicAboutRegulatoryDefaults };
+const aboutInquiryData = { ...adamClinicAboutInquiryDefaults };
+const aboutFooterData = { ...adamClinicAboutFooterDefaults };
 
 const servicesLicensingData = {
-  eyebrow: "INSTITUTIONAL DIGITAL ASSETS",
-  title: ["Services &", "Licensing."],
+  eyebrow: "HEALTHCARE SERVICES",
+  title: ["Services &", "Specialties."],
   description:
-    "Providing high-end architectural infrastructure for digital asset issuance within a regulated framework. Precise. Authorized. Institutional.",
-  reliabilityTitle: "Institutional Reliability.",
+    "Comprehensive healthcare delivered with clinical expertise, modern facilities, and a patient-first approach.",
+  reliabilityTitle: "Trusted Care.",
   reliabilityDescription:
-    "Our infrastructure is built on the premise of architectural precision. We eliminate volatility through rigorous compliance and verified blockchain stamps.",
+    "Our team combines clinical precision with compassionate support so patients can make confident decisions about their health.",
   cards: [
     {
-      title: "NFT Creation",
+      title: "Specialist consultations",
       description:
-        "Architecting bespoke smart contract environments for large-scale digital asset minting. Ensuring structural integrity across multiple chain protocols.",
-      linkLabel: "PROTOCOL DETAILS →",
+        "Personalized consultations for prevention, diagnosis, treatment, and ongoing wellness.",
+      linkLabel: "LEARN MORE →",
       linkHref: "/contact",
       icon: "blocks",
     },
     {
-      title: "NFT Issuance",
+      title: "Diagnostic services",
       description:
-        "Managed deployment of verified digital stamps and high-volume asset issuance. Integrated provenance tracking for institutional-grade reliability.",
-      linkLabel: "ISSUANCE FRAMEWORK →",
+        "Coordinated diagnostic services with clear results and practical next steps.",
+      linkLabel: "LEARN MORE →",
       linkHref: "/contact",
       icon: "shield-check",
     },
   ],
   licenses: [
     {
-      licenseNumber: "RAK-CNX-2024-001",
-      authority: "RAK Economic Zone",
-      legalType: "Commercial Digital Assets",
-      location: "UAE",
+      licenseNumber: "ADAM-CLINIC-001",
+      authority: "Adam Clinic",
+      legalType: "Healthcare Provider",
+      location: "Clinic",
       status: "LICENSED",
     },
     {
-      licenseNumber: "IF-UAE-9932-A",
-      authority: "Freezone Authority",
-      legalType: "Technology Infrastructure",
-      location: "Dubai",
+      licenseNumber: "ADAM-CLINIC-002",
+      authority: "Adam Clinic",
+      legalType: "Patient Care",
+      location: "Clinic",
       status: "LICENSED",
     },
     {
-      licenseNumber: "GB-SEC-LP-8812",
-      authority: "Global Blockchain Council",
-      legalType: "Security Protocol Member",
-      location: "International",
+      licenseNumber: "ADAM-CLINIC-003",
+      authority: "Adam Clinic",
+      legalType: "Clinical Standards",
+      location: "Clinic",
       status: "LICENSED",
     },
   ],
   complianceNotice:
-    "CRYPTONEXIS LIMITED OPERATES UNDER STRICT COMPLIANCE MANDATES AS REQUIRED BY UAE RAK ECONOMIC ZONE REGULATIONS. ALL ASSET MINTING PROTOCOLS ARE AUDITED QUARTERLY FOR STRUCTURAL INTEGRITY.",
+    "ADAM CLINIC FOLLOWS STRICT HEALTHCARE STANDARDS. OUR CARE PROCESSES ARE REVIEWED REGULARLY FOR PATIENT SAFETY AND QUALITY.",
 };
 
-const contactInquiryData = { ...theaContactInquiryDefaults };
+const contactInquiryData = { ...adamClinicContactInquiryDefaults };
 
 const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
   home: {
@@ -159,10 +159,10 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
       "Experience world-class healthcare with a personal touch at Adam Clinic LLC — advanced technology and compassionate care for your well-being.",
     effectiveSections: sections("home", [
       { type: "hero", order: 0, data: homeHeroData },
-      { type: "homeServicesGrid", order: 1, data: theaHomeServicesDefaults },
-      { type: "homeWhyChoose", order: 2, data: theaHomeWhyChooseDefaults },
-      { type: "homeSpecialists", order: 3, data: theaHomeSpecialistsDefaults },
-      { type: "homeTestimonials", order: 4, data: theaHomeTestimonialsDefaults },
+      { type: "homeServicesGrid", order: 1, data: adamClinicHomeServicesDefaults },
+      { type: "homeWhyChoose", order: 2, data: adamClinicHomeWhyChooseDefaults },
+      { type: "homeSpecialists", order: 3, data: adamClinicHomeSpecialistsDefaults },
+      { type: "homeTestimonials", order: 4, data: adamClinicHomeTestimonialsDefaults },
     ]),
     isPreview: false,
   },
@@ -178,7 +178,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
       { type: "aboutMission", order: 1, data: aboutMissionData },
       { type: "aboutRegulatory", order: 2, data: aboutRegulatoryData },
       { type: "aboutLeadership", order: 3, data: aboutLeadershipData },
-      { type: "aboutCTA", order: 4, data: theaAboutCtaDefaults },
+      { type: "aboutCTA", order: 4, data: adamClinicAboutCtaDefaults },
     ]),
     isPreview: false,
   },
@@ -190,9 +190,9 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     seoDescription:
       "Explore medical services at Adam Clinic LLC — primary care, pediatrics, cardiology, diagnostics, and more. Book an appointment today.",
     effectiveSections: sections("services", [
-      { type: "servicesPageHero", order: 0, data: theaServicesPageHeroDefaults },
-      { type: "servicesProductCatalog", order: 1, data: theaServicesProductCatalogDefaults },
-      { type: "servicesPageCta", order: 2, data: theaServicesPageCtaDefaults },
+      { type: "servicesPageHero", order: 0, data: adamClinicServicesPageHeroDefaults },
+      { type: "servicesProductCatalog", order: 1, data: adamClinicServicesProductCatalogDefaults },
+      { type: "servicesPageCta", order: 2, data: adamClinicServicesPageCtaDefaults },
     ]),
     isPreview: false,
   },
@@ -204,7 +204,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     seoDescription:
       "Find and connect with Adam Clinic LLC specialists. Search by name or specialty and view doctor profiles.",
     effectiveSections: sections("doctors", [
-      { type: "doctorsDirectory", order: 0, data: theaDoctorsDirectoryDefaults },
+      { type: "doctorsDirectory", order: 0, data: adamClinicDoctorsDirectoryDefaults },
     ]),
     isPreview: false,
   },
@@ -216,7 +216,7 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
     seoDescription:
       "Book your appointment at Adam Clinic LLC. Select a service, choose a date and time, and confirm your consultation.",
     effectiveSections: sections("appointments", [
-      { type: "appointmentBooking", order: 0, data: theaAppointmentBookingDefaults },
+      { type: "appointmentBooking", order: 0, data: adamClinicAppointmentBookingDefaults },
     ]),
     isPreview: false,
   },
@@ -237,4 +237,3 @@ const FALLBACK_BY_SLUG: Record<string, PublicPageView> = {
 export function getFallbackPageView(slug: string): PublicPageView | null {
   return FALLBACK_BY_SLUG[slug] ?? null;
 }
-

@@ -4,31 +4,31 @@ import SiteNavLink from "@/components/layout/SiteNavLink";
 import { useState, type FormEvent } from "react";
 import type { z } from "zod";
 import type { servicesFooterDataSchema } from "@/schemas/sections";
-import { theaServicesFooterDefaults } from "@/data/thea-services-sections";
+import { adamClinicServicesFooterDefaults } from "@/data/adam-clinic-services-sections";
 import { normalizeSiteNavHref } from "@/lib/site-path";
 
 type Content = z.infer<typeof servicesFooterDataSchema>;
 
 export default function ServicesFooterSection({ content }: { content: Content }) {
-  const brand = content.brand?.trim() || theaServicesFooterDefaults.brand;
-  const description = content.description?.trim() || theaServicesFooterDefaults.description;
+  const brand = content.brand?.trim() || adamClinicServicesFooterDefaults.brand;
+  const description = content.description?.trim() || adamClinicServicesFooterDefaults.description;
   const solutionsTitle =
-    content.solutionsTitle?.trim() || theaServicesFooterDefaults.solutionsTitle;
+    content.solutionsTitle?.trim() || adamClinicServicesFooterDefaults.solutionsTitle;
   const solutionLinks =
     content.solutionLinks?.length > 0
       ? content.solutionLinks
-      : theaServicesFooterDefaults.solutionLinks;
-  const contactTitle = content.contactTitle?.trim() || theaServicesFooterDefaults.contactTitle;
-  const phone = content.phone?.trim() || theaServicesFooterDefaults.phone;
-  const email = content.email?.trim() || theaServicesFooterDefaults.email;
-  const location = content.location?.trim() || theaServicesFooterDefaults.location;
+      : adamClinicServicesFooterDefaults.solutionLinks;
+  const contactTitle = content.contactTitle?.trim() || adamClinicServicesFooterDefaults.contactTitle;
+  const phone = content.phone?.trim() || adamClinicServicesFooterDefaults.phone;
+  const email = content.email?.trim() || adamClinicServicesFooterDefaults.email;
+  const location = content.location?.trim() || adamClinicServicesFooterDefaults.location;
   const newsletterTitle =
-    content.newsletterTitle?.trim() || theaServicesFooterDefaults.newsletterTitle;
+    content.newsletterTitle?.trim() || adamClinicServicesFooterDefaults.newsletterTitle;
   const emailPlaceholder =
-    content.emailPlaceholder?.trim() || theaServicesFooterDefaults.emailPlaceholder;
+    content.emailPlaceholder?.trim() || adamClinicServicesFooterDefaults.emailPlaceholder;
   const subscribeLabel =
-    content.subscribeLabel?.trim() || theaServicesFooterDefaults.subscribeLabel;
-  const copyright = content.copyright?.trim() || theaServicesFooterDefaults.copyright;
+    content.subscribeLabel?.trim() || adamClinicServicesFooterDefaults.subscribeLabel;
+  const copyright = content.copyright?.trim() || adamClinicServicesFooterDefaults.copyright;
 
   const [submitted, setSubmitted] = useState(false);
 
@@ -42,17 +42,17 @@ export default function ServicesFooterSection({ content }: { content: Content })
   }
 
   return (
-    <footer className="thea-services-footer" aria-label="Site footer">
-      <div className="thea-services-footer__shell">
-        <div className="thea-services-footer__grid">
-          <div className="thea-services-footer__brand-col">
-            <p className="thea-services-footer__brand">{brand}</p>
-            <p className="thea-services-footer__description">{description}</p>
+    <footer className="adam-clinic-services-footer" aria-label="Site footer">
+      <div className="adam-clinic-services-footer__shell">
+        <div className="adam-clinic-services-footer__grid">
+          <div className="adam-clinic-services-footer__brand-col">
+            <p className="adam-clinic-services-footer__brand">{brand}</p>
+            <p className="adam-clinic-services-footer__description">{description}</p>
           </div>
 
-          <nav className="thea-services-footer__col" aria-label={solutionsTitle}>
-            <p className="thea-services-footer__heading">{solutionsTitle}</p>
-            <ul className="thea-services-footer__list">
+          <nav className="adam-clinic-services-footer__col" aria-label={solutionsTitle}>
+            <p className="adam-clinic-services-footer__heading">{solutionsTitle}</p>
+            <ul className="adam-clinic-services-footer__list">
               {solutionLinks.map((item) => (
                 <li key={`${item.label}-${item.href}`}>
                   <SiteNavLink href={normalizeSiteNavHref(item.href, "/")}>{item.label}</SiteNavLink>
@@ -61,9 +61,9 @@ export default function ServicesFooterSection({ content }: { content: Content })
             </ul>
           </nav>
 
-          <div className="thea-services-footer__col">
-            <p className="thea-services-footer__heading">{contactTitle}</p>
-            <ul className="thea-services-footer__list thea-services-footer__list--plain">
+          <div className="adam-clinic-services-footer__col">
+            <p className="adam-clinic-services-footer__heading">{contactTitle}</p>
+            <ul className="adam-clinic-services-footer__list adam-clinic-services-footer__list--plain">
               <li>
                 <span>Phone: </span>
                 <a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a>
@@ -79,13 +79,13 @@ export default function ServicesFooterSection({ content }: { content: Content })
             </ul>
           </div>
 
-          <div className="thea-services-footer__col thea-services-footer__col--newsletter">
-            <p className="thea-services-footer__heading">{newsletterTitle}</p>
-            <form className="thea-services-footer__newsletter" onSubmit={handleSubscribe}>
-              <label className="thea-services-footer__newsletter-label" htmlFor="thea-services-newsletter-email">
+          <div className="adam-clinic-services-footer__col adam-clinic-services-footer__col--newsletter">
+            <p className="adam-clinic-services-footer__heading">{newsletterTitle}</p>
+            <form className="adam-clinic-services-footer__newsletter" onSubmit={handleSubscribe}>
+              <label className="adam-clinic-services-footer__newsletter-label" htmlFor="adam-clinic-services-newsletter-email">
                 <span className="visually-hidden">Email address</span>
                 <input
-                  id="thea-services-newsletter-email"
+                  id="adam-clinic-services-newsletter-email"
                   type="email"
                   name="newsletter-email"
                   placeholder={emailPlaceholder}
@@ -96,7 +96,7 @@ export default function ServicesFooterSection({ content }: { content: Content })
               </label>
               <button
                 type="submit"
-                className="thea-services-footer__subscribe"
+                className="adam-clinic-services-footer__subscribe"
                 suppressHydrationWarning
               >
                 {submitted ? "Subscribed" : subscribeLabel}
@@ -105,10 +105,16 @@ export default function ServicesFooterSection({ content }: { content: Content })
           </div>
         </div>
 
-        <div className="thea-services-footer__bar">
-          <p className="thea-services-footer__copyright">{copyright}</p>
+        <div className="adam-clinic-services-footer__bar">
+          <p className="adam-clinic-services-footer__copyright">{copyright}</p>
         </div>
       </div>
     </footer>
   );
 }
+
+
+
+
+
+

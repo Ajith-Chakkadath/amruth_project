@@ -6,7 +6,7 @@ const config = [
   {
     files: ["src/components/sections/**/*.{tsx,jsx}", "src/components/layout/SiteHeader.tsx"],
     rules: {
-      "@next/next/no-img-element": "off",
+      "@next/next/no-img-element": "warn",
     },
   },
 ];

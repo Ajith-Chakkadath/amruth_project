@@ -4,13 +4,13 @@ import { useMemo } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import SectionSaveFooter from "@/components/admin/SectionSaveFooter";
-import TheaHomeIconPicker from "@/components/admin/TheaHomeIconPicker";
+import AdamClinicHomeIconPicker from "@/components/admin/AdamClinicHomeIconPicker";
 import HeroFeatureIcon from "@/components/sections/home/HeroFeatureIcon";
 import { adamHomeHeroDefaults } from "@/data/adam-home-page-sections";
 import {
   adamHomeHeroFeatureCardDefaults,
-  THEA_HERO_FEATURE_ICON_OPTIONS,
-} from "@/data/thea-hero-feature-icon-options";
+  ADAM_CLINIC_HERO_FEATURE_ICON_OPTIONS,
+} from "@/data/adam-clinic-hero-feature-icon-options";
 
 type FeatureCardForm = {
   icon: string;
@@ -241,12 +241,12 @@ export default function HeroSectionForm({
           <input type="hidden" {...register(`featureCards.${index}.icon` as const)} />
           <label>
             <span className="admin-field-label">Icon</span>
-            <TheaHomeIconPicker
+            <AdamClinicHomeIconPicker
               value={featureCards?.[index]?.icon}
               onChange={(icon) =>
                 setValue(`featureCards.${index}.icon`, icon, { shouldDirty: true })
               }
-              options={THEA_HERO_FEATURE_ICON_OPTIONS}
+              options={ADAM_CLINIC_HERO_FEATURE_ICON_OPTIONS}
               fallbackKey="calendar"
               renderIcon={(name, className) => (
                 <HeroFeatureIcon name={name} className={className} />
@@ -313,3 +313,5 @@ export default function HeroSectionForm({
     </form>
   );
 }
+
+

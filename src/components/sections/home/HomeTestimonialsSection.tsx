@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { homeTestimonialsDataSchema } from "@/schemas/sections";
-import { theaHomeTestimonialsDefaults } from "@/data/thea-home-sections";
+import { adamClinicHomeTestimonialsDefaults } from "@/data/adam-clinic-home-sections";
 
 type HomeTestimonialsContent = z.infer<typeof homeTestimonialsDataSchema>;
 
@@ -45,12 +45,12 @@ export default function HomeTestimonialsSection({
   content: HomeTestimonialsContent;
   anchorId?: string;
 }) {
-  const eyebrow = content.eyebrow?.trim() || theaHomeTestimonialsDefaults.eyebrow;
-  const title = content.title?.trim() || theaHomeTestimonialsDefaults.title;
+  const eyebrow = content.eyebrow?.trim() || adamClinicHomeTestimonialsDefaults.eyebrow;
+  const title = content.title?.trim() || adamClinicHomeTestimonialsDefaults.title;
   const items =
     content.items && content.items.length > 0
       ? content.items
-      : theaHomeTestimonialsDefaults.items;
+      : adamClinicHomeTestimonialsDefaults.items;
 
   return (
     <section className="adam-testimonials" id={anchorId ?? undefined}>
@@ -86,3 +86,7 @@ export default function HomeTestimonialsSection({
     </section>
   );
 }
+
+
+
+

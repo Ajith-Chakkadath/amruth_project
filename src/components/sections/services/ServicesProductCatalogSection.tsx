@@ -1,11 +1,22 @@
+"use client";
+
+import MarketingImage from "@/components/sections/MarketingImage";
 import type { z } from "zod";
+import { useState } from "react";
 import type { servicesProductCatalogDataSchema } from "@/schemas/sections";
-import { theaServicesProductCatalogDefaults } from "@/data/thea-services-sections";
+import { adamClinicServicesProductCatalogDefaults } from "@/data/adam-clinic-services-sections";
 import ServicesCapabilityIcon from "@/components/sections/services/ServicesCapabilityIcon";
 import { serviceIllustrationAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof servicesProductCatalogDataSchema>;
 type Product = Content["products"][number];
+
+const SAFE_FILTER_ID = /^[a-z0-9_-]+$/;
+
+function normalizeFilterId(id: string) {
+  const normalized = id.trim().toLowerCase();
+  return SAFE_FILTER_ID.test(normalized) ? normalized : "all";
+}
 
 function CalendarIcon({ className }: { className?: string }) {
   return (
@@ -23,7 +34,7 @@ function CalendarIcon({ className }: { className?: string }) {
 }
 
 function resolveProduct(product: Product, index: number) {
-  const fallback = theaServicesProductCatalogDefaults.products[index];
+  const fallback = adamClinicServicesProductCatalogDefaults.products[index];
   const buttonLabel =
     product.buttonLabel?.trim() || fallback?.buttonLabel || "Book Appointment";
   const buttonHref =
@@ -53,82 +64,93 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
   const filters =
     content.filters?.length > 0
       ? content.filters
-      : theaServicesProductCatalogDefaults.filters;
+      : adamClinicServicesProductCatalogDefaults.filters;
   const products =
     content.products?.length > 0
       ? content.products
-      : theaServicesProductCatalogDefaults.products;
+      : adamClinicServicesProductCatalogDefaults.products;
 
   const defaultFilterId =
-    filters.find((f) => f.id === "all")?.id ?? filters[0]?.id ?? "all";
+    normalizeFilterId(filters.find((f) => normalizeFilterId(f.id) === "all")?.id ?? filters[0]?.id ?? "all");
+  const [activeFilterId, setActiveFilterId] = useState(defaultFilterId);
 
-  const filterCss = filters
-    .filter((f) => f.id !== "all")
-    .map(
-      (f) =>
-        `.cx-site .thea-services-catalog:has(#thea-catalog-filter-${f.id}:checked) .thea-services-catalog__card:not([data-filter-id="${f.id}"]) { display: none; }`,
-    )
-    .join("\n");
-
-  function renderFilter(filter: (typeof filters)[number]) {
+  function renderFilter(filter: (typeof filters)[number], index: number) {
+    const filterId = normalizeFilterId(filter.id);
+    const selected = activeFilterId === filterId;
     return (
-      <span key={filter.id} className="thea-services-catalog__filter-wrap">
-        <input
-          type="radio"
-          name="thea-catalog-filter"
-          id={`thea-catalog-filter-${filter.id}`}
-          className="thea-services-catalog__filter-input"
-          defaultChecked={filter.id === defaultFilterId}
-          suppressHydrationWarning
-        />
-        <label
-          htmlFor={`thea-catalog-filter-${filter.id}`}
-          className="thea-services-catalog__filter"
+        <button
+          key={filterId}
+          type="button"
           role="tab"
-          suppressHydrationWarning
+          id={`adam-clinic-catalog-filter-${filterId}`}
+          aria-selected={selected}
+          aria-controls="adam-clinic-services-catalog-grid"
+          tabIndex={selected ? 0 : -1}
+          className="adam-clinic-services-catalog__filter-wrap adam-clinic-services-catalog__filter"
+          onClick={() => setActiveFilterId(filterId)}
+          onKeyDown={(event) => {
+            if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) {
+              return;
+            }
+            event.preventDefault();
+            const nextIndex =
+              event.key === "Home"
+                ? 0
+                : event.key === "End"
+                  ? filters.length - 1
+                  : (index + (event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1) + filters.length) %
+                    filters.length;
+            const nextId = normalizeFilterId(filters[nextIndex].id);
+            setActiveFilterId(nextId);
+            document.getElementById(`adam-clinic-catalog-filter-${nextId}`)?.focus();
+          }}
         >
           {filter.label}
-        </label>
-      </span>
+        </button>
     );
   }
 
   return (
-    <section className="thea-services-catalog thea-services-catalog--medical">
-      {filterCss ? <style dangerouslySetInnerHTML={{ __html: filterCss }} /> : null}
-      <div className="thea-services-catalog__filter-bar">
-        <div className="thea-services-catalog__filter-bar-inner">
-          <div className="thea-services-catalog__filters" role="tablist" aria-label="Service categories">
-            {filters.map((filter) => renderFilter(filter))}
+    <section className="adam-clinic-services-catalog adam-clinic-services-catalog--medical">
+      <div className="adam-clinic-services-catalog__filter-bar">
+        <div className="adam-clinic-services-catalog__filter-bar-inner">
+          <div className="adam-clinic-services-catalog__filters" role="tablist" aria-label="Service categories">
+            {filters.map((filter, index) => renderFilter(filter, index))}
           </div>
         </div>
       </div>
 
-      <div className="thea-services-catalog__shell">
+      <div className="adam-clinic-services-catalog__shell">
         {title || description ? (
-          <header className="thea-services-catalog__header">
-            {title ? <h2 className="thea-services-catalog__title">{title}</h2> : null}
+          <header className="adam-clinic-services-catalog__header">
+            {title ? <h2 className="adam-clinic-services-catalog__title">{title}</h2> : null}
             {description ? (
-              <p className="thea-services-catalog__description">{description}</p>
+              <p className="adam-clinic-services-catalog__description">{description}</p>
             ) : null}
           </header>
         ) : null}
 
-        <div className="thea-services-catalog__grid">
+        <div
+          id="adam-clinic-services-catalog-grid"
+          className="adam-clinic-services-catalog__grid"
+          role="tabpanel"
+          aria-labelledby={`adam-clinic-catalog-filter-${activeFilterId}`}
+        >
           {products.map((product, index) => {
             const resolved = resolveProduct(product, index);
-            const filterId = resolved.filterId === "all" ? "all" : resolved.filterId;
+            const filterId = normalizeFilterId(resolved.filterId);
 
             return (
               <article
                 key={`${resolved.title}-${index}`}
-                className="thea-services-catalog__card"
+                className="adam-clinic-services-catalog__card"
                 data-filter-id={filterId}
+                hidden={activeFilterId !== "all" && filterId !== activeFilterId}
               >
-                <div className="thea-services-catalog__media">
+                <div className="adam-clinic-services-catalog__media">
                   {resolved.image ? (
-                    <img
-                      className="thea-services-catalog__image"
+                    <MarketingImage
+                      className="adam-clinic-services-catalog__image"
                       src={resolved.image}
                       alt={serviceIllustrationAlt(resolved.title)}
                       width={400}
@@ -137,21 +159,21 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
                       decoding="async"
                     />
                   ) : (
-                    <div className="thea-services-catalog__image-placeholder" aria-hidden="true" />
+                    <div className="adam-clinic-services-catalog__image-placeholder" aria-hidden="true" />
                   )}
                 </div>
-                <div className="thea-services-catalog__body">
-                  <span className="thea-services-catalog__icon-wrap" aria-hidden="true">
+                <div className="adam-clinic-services-catalog__body">
+                  <span className="adam-clinic-services-catalog__icon-wrap" aria-hidden="true">
                     <ServicesCapabilityIcon
                       name={resolved.icon}
-                      className="thea-services-catalog__icon"
+                      className="adam-clinic-services-catalog__icon"
                     />
                   </span>
-                  <h3 className="thea-services-catalog__product-title">{resolved.title}</h3>
-                  <p className="thea-services-catalog__product-text">{resolved.description}</p>
-                  <a className="thea-services-catalog__book" href={resolved.buttonHref}>
+                  <h3 className="adam-clinic-services-catalog__product-title">{resolved.title}</h3>
+                  <p className="adam-clinic-services-catalog__product-text">{resolved.description}</p>
+                  <a className="adam-clinic-services-catalog__book" href={resolved.buttonHref}>
                     {resolved.buttonLabel}
-                    <CalendarIcon className="thea-services-catalog__book-icon" />
+                    <CalendarIcon className="adam-clinic-services-catalog__book-icon" />
                   </a>
                 </div>
               </article>
@@ -162,3 +184,4 @@ export default function ServicesProductCatalogSection({ content }: { content: Co
     </section>
   );
 }
+

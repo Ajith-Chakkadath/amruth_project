@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { servicesRegulatoryDataSchema } from "@/schemas/sections";
-import { theaServicesRegulatoryDefaults } from "@/data/thea-services-sections";
+import { adamClinicServicesRegulatoryDefaults } from "@/data/adam-clinic-services-sections";
 
 type Content = z.infer<typeof servicesRegulatoryDataSchema>;
 
@@ -22,44 +22,44 @@ function CertIcon({ className }: { className?: string }) {
 }
 
 export default function ServicesRegulatorySection({ content }: { content: Content }) {
-  const title = content.title?.trim() || theaServicesRegulatoryDefaults.title;
+  const title = content.title?.trim() || adamClinicServicesRegulatoryDefaults.title;
   const description =
-    content.description?.trim() || theaServicesRegulatoryDefaults.description;
+    content.description?.trim() || adamClinicServicesRegulatoryDefaults.description;
   const certifications =
     content.certifications?.length > 0
       ? content.certifications
-      : theaServicesRegulatoryDefaults.certifications;
+      : adamClinicServicesRegulatoryDefaults.certifications;
   const tableTitle =
-    content.tableTitle?.trim() || theaServicesRegulatoryDefaults.tableTitle;
+    content.tableTitle?.trim() || adamClinicServicesRegulatoryDefaults.tableTitle;
   const standards =
     content.standards?.length > 0
       ? content.standards
-      : theaServicesRegulatoryDefaults.standards;
+      : adamClinicServicesRegulatoryDefaults.standards;
 
   return (
-    <section className="thea-services-regulatory">
-      <div className="thea-services-regulatory__shell">
-        <div className="thea-services-regulatory__inner">
-          <div className="thea-services-regulatory__left">
-            <h2 className="thea-services-regulatory__title">{title}</h2>
-            <p className="thea-services-regulatory__description">{description}</p>
-            <ul className="thea-services-regulatory__certs">
+    <section className="adam-clinic-services-regulatory">
+      <div className="adam-clinic-services-regulatory__shell">
+        <div className="adam-clinic-services-regulatory__inner">
+          <div className="adam-clinic-services-regulatory__left">
+            <h2 className="adam-clinic-services-regulatory__title">{title}</h2>
+            <p className="adam-clinic-services-regulatory__description">{description}</p>
+            <ul className="adam-clinic-services-regulatory__certs">
               {certifications.map((cert) => (
-                <li key={cert.title} className="thea-services-regulatory__cert">
-                  <CertIcon className="thea-services-regulatory__cert-icon" />
-                  <div className="thea-services-regulatory__cert-body">
-                    <h3 className="thea-services-regulatory__cert-title">{cert.title}</h3>
-                    <p className="thea-services-regulatory__cert-sub">{cert.subtitle}</p>
+                <li key={cert.title} className="adam-clinic-services-regulatory__cert">
+                  <CertIcon className="adam-clinic-services-regulatory__cert-icon" />
+                  <div className="adam-clinic-services-regulatory__cert-body">
+                    <h3 className="adam-clinic-services-regulatory__cert-title">{cert.title}</h3>
+                    <p className="adam-clinic-services-regulatory__cert-sub">{cert.subtitle}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="thea-services-regulatory__table-card">
-            <h3 className="thea-services-regulatory__table-title">{tableTitle}</h3>
-            <div className="thea-services-regulatory__table-wrap">
-              <table className="thea-services-regulatory__table">
+          <div className="adam-clinic-services-regulatory__table-card">
+            <h3 className="adam-clinic-services-regulatory__table-title">{tableTitle}</h3>
+            <div className="adam-clinic-services-regulatory__table-wrap">
+              <table className="adam-clinic-services-regulatory__table">
                 <thead>
                   <tr>
                     <th scope="col">Device category</th>
@@ -73,7 +73,7 @@ export default function ServicesRegulatorySection({ content }: { content: Conten
                       <td>{row.deviceCategory}</td>
                       <td>{row.standard}</td>
                       <td>
-                        <span className="thea-services-regulatory__badge">{row.status}</span>
+                        <span className="adam-clinic-services-regulatory__badge">{row.status}</span>
                       </td>
                     </tr>
                   ))}
@@ -86,3 +86,9 @@ export default function ServicesRegulatorySection({ content }: { content: Conten
     </section>
   );
 }
+
+
+
+
+
+

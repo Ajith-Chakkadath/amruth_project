@@ -33,15 +33,17 @@ export default async function AdminDashboardPage() {
         <div className="admin-dashboard__nav-links">
           <Link href="/">View site</Link>
           <Link href="/admin/site-global">Site global settings</Link>
+          <Link href="/admin/appointment-leads">Appointment leads</Link>
+          <Link href="/admin/contact-leads">Contact leads</Link>
           <LogoutButton />
         </div>
       </nav>
       <div className="admin-card admin-dashboard__card">
         <header className="admin-dashboard__header">
-          <p className="admin-dashboard__eyebrow">PROTOCOL CONTROL</p>
+          <p className="admin-dashboard__eyebrow">CLINIC ADMIN</p>
           <h1 className="admin-dashboard__title">
-            <span>ADMIN</span>
-            <span>SECURELY</span>
+            <span>ADAM CLINIC</span>
+            <span>CONTENT ADMIN</span>
           </h1>
           <p className="admin-muted admin-dashboard__subtitle">
             Signed in as <strong>{session.user.email}</strong>. Configure content, then publish.

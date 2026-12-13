@@ -1,6 +1,6 @@
 import type { aboutCtaDataSchema } from "@/schemas/sections";
 import type { z } from "zod";
-import { theaAboutCtaDefaults } from "@/data/thea-about-sections";
+import { adamClinicAboutCtaDefaults } from "@/data/adam-clinic-about-sections";
 
 type AboutCtaContent = z.infer<typeof aboutCtaDataSchema>;
 
@@ -11,18 +11,18 @@ function resolveTitle(content: AboutCtaContent) {
   if (Array.isArray(content.title) && content.title.length > 0) {
     return content.title.join(" ");
   }
-  return theaAboutCtaDefaults.title;
+  return adamClinicAboutCtaDefaults.title;
 }
 
 export default function AboutCta({ content }: { content: AboutCtaContent }) {
   const title = resolveTitle(content);
-  const description = content.description?.trim() || theaAboutCtaDefaults.description;
+  const description = content.description?.trim() || adamClinicAboutCtaDefaults.description;
   const primaryAction = {
-    ...theaAboutCtaDefaults.primaryAction,
+    ...adamClinicAboutCtaDefaults.primaryAction,
     ...content.primaryAction,
   };
   const secondaryAction = {
-    ...theaAboutCtaDefaults.secondaryAction,
+    ...adamClinicAboutCtaDefaults.secondaryAction,
     ...content.secondaryAction,
   };
 
@@ -48,3 +48,7 @@ export default function AboutCta({ content }: { content: AboutCtaContent }) {
     </section>
   );
 }
+
+
+
+

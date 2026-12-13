@@ -1,4 +1,4 @@
-# One World Trade Centre FZE — dynamic marketing site
+# Adam Clinic — dynamic healthcare site
 
 Next.js (App Router) marketing site with **MongoDB + Mongoose**, **section-based pages**, **draft/publish**, **tag-based cache invalidation** (`revalidateTag`), **Auth.js credentials** admin, structured JSON APIs under `/api/v1/admin/*`, and optional **Resend** email for the contact form.
 
@@ -21,7 +21,7 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    cp .env.example .env.local
    ```
 
-   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/owtc`
+   - `MONGODB_URI` — e.g. `mongodb://127.0.0.1:27017/adamclinic`
    - `AUTH_SECRET` — `openssl rand -base64 32`
    - `AUTH_URL` — e.g. `http://localhost:3000` (production: your public URL)
    - `PREVIEW_SECRET` — random string; used for draft preview (below)
@@ -34,7 +34,7 @@ docker run -d -p 27017:27017 --name mongo mongo:7
    pnpm seed
    ```
 
-   Default admin: **`admin@owtc-fze.com`** / **`AdminChangeMe!`** (override with `ADMIN_PASSWORD` when seeding).
+   The seed script creates **`admin@adamclinic.com`**. Set `ADMIN_PASSWORD` before seeding.
 
 3. Run dev server:
 
@@ -46,6 +46,10 @@ docker run -d -p 27017:27017 --name mongo mongo:7
 - Admin: `/admin` (sign in at `/admin/login`)
 
 **Auth / `ClientFetchError: Failed to fetch`:** Use the same host as `AUTH_URL` (e.g. if `.env.local` has `AUTH_URL=http://localhost:3000`, open the app at `http://localhost:3000`, not `http://127.0.0.1:3000`). Disable ad blockers for localhost — some block `/api/auth/*`. After changing `AUTH_URL`, restart `next dev` so `next.config.mjs` can inline `NEXTAUTH_URL`.
+
+## Authentication architecture
+
+Auth.js is configured in [`src/auth.ts`](src/auth.ts). Next.js 16 request protection is handled by [`src/proxy.ts`](src/proxy.ts), which exports the Auth.js handler directly and matches `/admin/*` and `/api/v1/admin/*`. Those routes require an authenticated session; public marketing routes are not matched by the proxy.
 
 ## First visit / empty database
 
@@ -95,7 +99,7 @@ Admin routes require a session cookie (sign in via `/admin/login`).
 
 ## CI
 
-GitHub Actions (`.github/workflows/ci.yml`) runs `lint`, `typecheck`, and `build` with dummy `MONGODB_URI` / `SKIP_ENV_VALIDATION=1`.
+GitHub Actions (`.github/workflows/ci.yml`) runs `lint`, `typecheck`, and `build` with dummy `MONGODB_URI`, `AUTH_SECRET`, and `AUTH_URL` values so environment validation remains enabled.
 
 ## Production notes
 

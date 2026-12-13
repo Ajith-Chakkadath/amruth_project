@@ -1,3 +1,4 @@
+import MarketingImage from "@/components/sections/MarketingImage";
 import type { z } from "zod";
 import type { aboutValuesDataSchema } from "@/schemas/sections";
 import * as Icons from "lucide-react";
@@ -49,9 +50,9 @@ export default function AboutValuesSection({ content }: { content: AboutValuesCo
 
         <article className="about-values__reach">
           <div className="about-values__reach-image-wrap">
-            <img
+            <MarketingImage
               src={reach.image}
-              alt=""
+              alt={reach.title}
               width={420}
               height={320}
               className="about-values__reach-image"

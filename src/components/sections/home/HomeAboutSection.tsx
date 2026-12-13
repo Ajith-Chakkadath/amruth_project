@@ -1,3 +1,4 @@
+import MarketingImage from "@/components/sections/MarketingImage";
 import type { z } from "zod";
 import type { homeAboutDataSchema } from "@/schemas/sections";
 
@@ -10,10 +11,10 @@ export default function HomeAboutSection({
   content: HomeAboutContent;
   anchorId?: string;
 }) {
-  const title = content.title?.trim() || "About THEA Medical Store";
+  const title = content.title?.trim() || "About Adam Clinic";
   const description =
     content.description?.trim() ||
-    "At THEA Medical Store L.L.C., we stand as a cornerstone of healthcare reliability in the United Arab Emirates. Our commitment goes beyond simple supply; we provide a curated ecosystem of pharmaceutical grade products and clinical equipment.";
+    "At Adam Clinic, we provide trusted healthcare with experienced clinicians, modern facilities, and compassionate support for every patient.";
   const description2 =
     content.description2?.trim() ||
     "With a focus on precision and regulatory compliance, we serve as the bridge between global medical innovations and local healthcare excellence, ensuring every clinic, hospital, and laboratory has the tools they need to save lives.";
@@ -28,14 +29,14 @@ export default function HomeAboutSection({
     "To be the most trusted name in clinical procurement in the MENA region.";
 
   return (
-    <section className="thea-about" id={anchorId ?? undefined}>
-      <div className="thea-about__shell">
-        <div className="thea-about__inner">
-          <div className="thea-about__media">
-            <div className="thea-about__frame">
+    <section className="adam-clinic-about" id={anchorId ?? undefined}>
+      <div className="adam-clinic-about__shell">
+        <div className="adam-clinic-about__inner">
+          <div className="adam-clinic-about__media">
+            <div className="adam-clinic-about__frame">
               {image ? (
-                <img
-                  className="thea-about__image"
+                <MarketingImage
+                  className="adam-clinic-about__image"
                   src={image}
                   alt="Clinical laboratory glassware representing pharmaceutical excellence"
                   width={480}
@@ -44,30 +45,30 @@ export default function HomeAboutSection({
                   decoding="async"
                 />
               ) : (
-                <div className="thea-about__placeholder" aria-hidden="true">
-                  <div className="thea-about__flask thea-about__flask--1" />
-                  <div className="thea-about__flask thea-about__flask--2" />
-                  <div className="thea-about__flask thea-about__flask--3" />
-                  <div className="thea-about__flask thea-about__flask--4" />
+                <div className="adam-clinic-about__placeholder" aria-hidden="true">
+                  <div className="adam-clinic-about__flask adam-clinic-about__flask--1" />
+                  <div className="adam-clinic-about__flask adam-clinic-about__flask--2" />
+                  <div className="adam-clinic-about__flask adam-clinic-about__flask--3" />
+                  <div className="adam-clinic-about__flask adam-clinic-about__flask--4" />
                 </div>
               )}
             </div>
           </div>
 
-          <div className="thea-about__copy">
-            <span className="thea-about__accent" aria-hidden="true" />
-            <h2 className="thea-about__title">{title}</h2>
-            <p className="thea-about__text">{description}</p>
-            <p className="thea-about__text">{description2}</p>
+          <div className="adam-clinic-about__copy">
+            <span className="adam-clinic-about__accent" aria-hidden="true" />
+            <h2 className="adam-clinic-about__title">{title}</h2>
+            <p className="adam-clinic-about__text">{description}</p>
+            <p className="adam-clinic-about__text">{description2}</p>
 
-            <div className="thea-about__cards">
-              <article className="thea-about__card">
-                <h3 className="thea-about__card-title">{missionTitle}</h3>
-                <p className="thea-about__card-text">{missionText}</p>
+            <div className="adam-clinic-about__cards">
+              <article className="adam-clinic-about__card">
+                <h3 className="adam-clinic-about__card-title">{missionTitle}</h3>
+                <p className="adam-clinic-about__card-text">{missionText}</p>
               </article>
-              <article className="thea-about__card">
-                <h3 className="thea-about__card-title">{visionTitle}</h3>
-                <p className="thea-about__card-text">{visionText}</p>
+              <article className="adam-clinic-about__card">
+                <h3 className="adam-clinic-about__card-title">{visionTitle}</h3>
+                <p className="adam-clinic-about__card-text">{visionText}</p>
               </article>
             </div>
           </div>
@@ -76,3 +77,4 @@ export default function HomeAboutSection({
     </section>
   );
 }
+

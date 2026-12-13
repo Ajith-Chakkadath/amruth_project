@@ -5,27 +5,27 @@ import SimpleIcon from "@/components/sections/SimpleIcon";
 
 type ServicesLicensingContent = z.infer<typeof servicesLicensingDataSchema>;
 
-const DEFAULT_EYEBROW = "INSTITUTIONAL DIGITAL ASSETS";
+const DEFAULT_EYEBROW = "HEALTHCARE SERVICES";
 
-const DEFAULT_TITLE = ["Services &", "Licensing."];
+const DEFAULT_TITLE = ["Services &", "Specialties."];
 
 const DEFAULT_DESCRIPTION =
-  "Providing high-end architectural infrastructure for digital asset issuance within a regulated framework. Precise. Authorized. Institutional.";
+  "Comprehensive healthcare delivered with clinical expertise, modern facilities, and a patient-first approach.";
 
 const DEFAULT_CARDS = [
   {
-    title: "NFT Creation",
+    title: "Specialist consultations",
     description:
-      "Architecting bespoke smart contract environments for large-scale digital asset minting. Ensuring structural integrity across multiple chain protocols.",
-    linkLabel: "PROTOCOL DETAILS →",
+      "Personalized consultations for prevention, diagnosis, treatment, and ongoing wellness.",
+    linkLabel: "LEARN MORE →",
     linkHref: "/contact",
     icon: "blocks" as const,
   },
   {
-    title: "NFT Issuance",
+    title: "Diagnostic services",
     description:
-      "Managed deployment of verified digital stamps and high-volume asset issuance. Integrated provenance tracking for institutional-grade reliability.",
-    linkLabel: "ISSUANCE FRAMEWORK →",
+      "Coordinated diagnostic services with clear results and practical next steps.",
+    linkLabel: "LEARN MORE →",
     linkHref: "/contact",
     icon: "shield-check" as const,
   },
@@ -33,35 +33,35 @@ const DEFAULT_CARDS = [
 
 const DEFAULT_LICENSES = [
   {
-    licenseNumber: "RAK-CNX-2024-001",
-    authority: "RAK Economic Zone",
-    legalType: "Commercial Digital Assets",
-    location: "UAE",
+    licenseNumber: "ADAM-CLINIC-001",
+    authority: "Adam Clinic",
+    legalType: "Healthcare Provider",
+    location: "Clinic",
     status: "LICENSED",
   },
   {
-    licenseNumber: "IF-UAE-9932-A",
-    authority: "Freezone Authority",
-    legalType: "Technology Infrastructure",
-    location: "Dubai",
+    licenseNumber: "ADAM-CLINIC-002",
+    authority: "Adam Clinic",
+    legalType: "Patient Care",
+    location: "Clinic",
     status: "LICENSED",
   },
   {
-    licenseNumber: "GB-SEC-LP-8812",
-    authority: "Global Blockchain Council",
-    legalType: "Security Protocol Member",
-    location: "International",
+    licenseNumber: "ADAM-CLINIC-003",
+    authority: "Adam Clinic",
+    legalType: "Clinical Standards",
+    location: "Clinic",
     status: "LICENSED",
   },
 ];
 
 const DEFAULT_COMPLIANCE =
-  "CRYPTONEXIS LIMITED OPERATES UNDER STRICT COMPLIANCE MANDATES AS REQUIRED BY UAE RAK ECONOMIC ZONE REGULATIONS. ALL ASSET MINTING PROTOCOLS ARE AUDITED QUARTERLY FOR STRUCTURAL INTEGRITY.";
+  "ADAM CLINIC OPERATES UNDER STRICT HEALTHCARE STANDARDS. OUR CLINICAL PROTOCOLS ARE REVIEWED REGULARLY FOR PATIENT SAFETY AND QUALITY.";
 
-const DEFAULT_RELIABILITY_TITLE = "Institutional Reliability.";
+const DEFAULT_RELIABILITY_TITLE = "Trusted Care.";
 
 const DEFAULT_RELIABILITY_DESCRIPTION =
-  "Our infrastructure is built on the premise of architectural precision. We eliminate volatility through rigorous compliance and verified blockchain stamps.";
+  "Our team combines clinical precision with compassionate support so patients can make confident decisions about their health.";
 
 function BlocksIcon({ className }: { className?: string }) {
   return (

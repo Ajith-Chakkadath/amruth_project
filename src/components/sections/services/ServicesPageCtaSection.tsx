@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { servicesPageCtaDataSchema } from "@/schemas/sections";
-import { theaServicesPageCtaDefaults } from "@/data/thea-services-sections";
+import { adamClinicServicesPageCtaDefaults } from "@/data/adam-clinic-services-sections";
 
 type Content = z.infer<typeof servicesPageCtaDataSchema>;
 
@@ -11,18 +11,18 @@ function resolveTitle(content: Content) {
   if (Array.isArray(content.title) && content.title.length > 0) {
     return content.title.join(" ");
   }
-  return theaServicesPageCtaDefaults.title;
+  return adamClinicServicesPageCtaDefaults.title;
 }
 
 export default function ServicesPageCtaSection({ content }: { content: Content }) {
   const title = resolveTitle(content);
-  const description = content.description?.trim() || theaServicesPageCtaDefaults.description;
+  const description = content.description?.trim() || adamClinicServicesPageCtaDefaults.description;
   const primaryAction = {
-    ...theaServicesPageCtaDefaults.primaryAction,
+    ...adamClinicServicesPageCtaDefaults.primaryAction,
     ...content.primaryAction,
   };
   const secondaryAction = {
-    ...theaServicesPageCtaDefaults.secondaryAction,
+    ...adamClinicServicesPageCtaDefaults.secondaryAction,
     ...content.secondaryAction,
   };
 
@@ -48,3 +48,7 @@ export default function ServicesPageCtaSection({ content }: { content: Content }
     </section>
   );
 }
+
+
+
+

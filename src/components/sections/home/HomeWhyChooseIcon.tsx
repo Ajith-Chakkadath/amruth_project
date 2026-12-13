@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import EmergencyAsteriskIcon from "@/components/icons/EmergencyAsteriskIcon";
 import { getHomeWhyReferenceGlyph } from "@/components/icons/home-why-reference-glyphs";
-import { THEA_INSTITUTION_ICON_OPTIONS } from "@/data/thea-home-icon-options";
-import { THEA_SERVICES_CAPABILITY_ICONS } from "@/data/thea-services-icon-options";
+import { ADAM_CLINIC_INSTITUTION_ICON_OPTIONS } from "@/data/adam-clinic-home-icon-options";
+import { ADAM_CLINIC_SERVICES_CAPABILITY_ICONS } from "@/data/adam-clinic-services-icon-options";
 import HomeInstitutionIcon from "@/components/sections/home/HomeInstitutionIcon";
 import ServicesCapabilityIcon from "@/components/sections/services/ServicesCapabilityIcon";
 
-const SERVICE_ICON_KEYS = new Set(THEA_SERVICES_CAPABILITY_ICONS.map((o) => o.key));
-const INSTITUTION_ICON_KEYS = new Set(THEA_INSTITUTION_ICON_OPTIONS.map((o) => o.key));
+const SERVICE_ICON_KEYS = new Set(ADAM_CLINIC_SERVICES_CAPABILITY_ICONS.map((o) => o.key));
+const INSTITUTION_ICON_KEYS = new Set(ADAM_CLINIC_INSTITUTION_ICON_OPTIONS.map((o) => o.key));
 
 const HERO_GLYPHS: Record<string, ReactNode> = {
   calendar: (
@@ -230,11 +230,11 @@ export default function HomeWhyChooseIcon({
     );
   }
 
-  if (SERVICE_ICON_KEYS.has(name as (typeof THEA_SERVICES_CAPABILITY_ICONS)[number]["key"])) {
+  if (SERVICE_ICON_KEYS.has(name as (typeof ADAM_CLINIC_SERVICES_CAPABILITY_ICONS)[number]["key"])) {
     return <ServicesCapabilityIcon name={name} className={className} />;
   }
 
-  if (INSTITUTION_ICON_KEYS.has(name as (typeof THEA_INSTITUTION_ICON_OPTIONS)[number]["key"])) {
+  if (INSTITUTION_ICON_KEYS.has(name as (typeof ADAM_CLINIC_INSTITUTION_ICON_OPTIONS)[number]["key"])) {
     return <HomeInstitutionIcon name={name} className={className} />;
   }
 
@@ -253,3 +253,7 @@ export default function HomeWhyChooseIcon({
     </svg>
   );
 }
+
+
+
+

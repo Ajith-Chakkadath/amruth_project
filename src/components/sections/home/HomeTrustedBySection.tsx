@@ -24,16 +24,16 @@ export default function HomeTrustedBySection({
         ];
 
   return (
-    <section className="thea-trusted" id={anchorId ?? undefined}>
-      <div className="thea-trusted__shell">
-        <h2 className="thea-trusted__title">{title}</h2>
-        <ul className="thea-trusted__grid">
+    <section className="adam-clinic-trusted" id={anchorId ?? undefined}>
+      <div className="adam-clinic-trusted__shell">
+        <h2 className="adam-clinic-trusted__title">{title}</h2>
+        <ul className="adam-clinic-trusted__grid">
           {items.map((item) => (
-            <li key={`${item.icon}-${item.label}`} className="thea-trusted__item">
-              <span className="thea-trusted__icon-wrap" aria-hidden="true">
-                <HomeInstitutionIcon name={item.icon} className="thea-trusted__icon" />
+            <li key={`${item.icon}-${item.label}`} className="adam-clinic-trusted__item">
+              <span className="adam-clinic-trusted__icon-wrap" aria-hidden="true">
+                <HomeInstitutionIcon name={item.icon} className="adam-clinic-trusted__icon" />
               </span>
-              <span className="thea-trusted__label">{item.label}</span>
+              <span className="adam-clinic-trusted__label">{item.label}</span>
             </li>
           ))}
         </ul>
@@ -41,3 +41,5 @@ export default function HomeTrustedBySection({
     </section>
   );
 }
+
+

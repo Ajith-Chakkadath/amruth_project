@@ -1,16 +1,16 @@
 import type { z } from "zod";
 import type { aboutRegulatoryDataSchema } from "@/schemas/sections";
-import { theaAboutRegulatoryDefaults } from "@/data/thea-about-sections";
+import { adamClinicAboutRegulatoryDefaults } from "@/data/adam-clinic-about-sections";
 import AboutAccreditationIcon from "./AboutAccreditationIcon";
 
 type AboutRegulatoryContent = z.infer<typeof aboutRegulatoryDataSchema>;
 
 export default function AboutRegulatorySection({ content }: { content: AboutRegulatoryContent }) {
-  const title = content.title?.trim() || theaAboutRegulatoryDefaults.title;
+  const title = content.title?.trim() || adamClinicAboutRegulatoryDefaults.title;
   const accreditations =
     content.accreditations && content.accreditations.length > 0
       ? content.accreditations
-      : theaAboutRegulatoryDefaults.accreditations;
+      : adamClinicAboutRegulatoryDefaults.accreditations;
 
   return (
     <section className="adam-about-accreditations" aria-labelledby="adam-about-accreditations-title">
@@ -37,3 +37,7 @@ export default function AboutRegulatorySection({ content }: { content: AboutRegu
     </section>
   );
 }
+
+
+
+

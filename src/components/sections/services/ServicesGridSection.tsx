@@ -59,15 +59,14 @@ const ServicesGridSection = ({ content: _content }: { content: ServicesGridConte
               <span className="services-grid-card__icon-wrap" aria-hidden="true">
                 <ServicesGridIcon kind="shield" />
               </span>
-              <h3 className="services-grid-card__title">CYBERSECURITY</h3>
+              <h3 className="services-grid-card__title">PRIMARY CARE</h3>
               <p className="services-grid-card__description">
-                Proactive threat neutralization and sovereign data protection. We deploy advanced
-                cryptographic standards and real-time mesh monitoring to secure enterprise perimeters.
+                Comprehensive care for routine health needs, prevention, and ongoing wellness.
               </p>
-              <div className="services-grid-card__tags" aria-label="Cybersecurity capabilities">
-                <span>THREAT INTEL</span>
-                <span>ZERO TRUST</span>
-                <span>SOC+</span>
+              <div className="services-grid-card__tags" aria-label="Primary care services">
+                <span>PREVENTION</span>
+                <span>WELLNESS</span>
+                <span>FOLLOW-UP</span>
               </div>
               <div className="services-grid-card__watermark services-grid-card__watermark--shield" aria-hidden="true" />
             </article>
@@ -76,14 +75,13 @@ const ServicesGridSection = ({ content: _content }: { content: ServicesGridConte
               <span className="services-grid-card__icon-wrap" aria-hidden="true">
                 <ServicesGridIcon kind="nodes" />
               </span>
-              <h3 className="services-grid-card__title">DATA &amp; CLOUD</h3>
+              <h3 className="services-grid-card__title">DIAGNOSTICS</h3>
               <p className="services-grid-card__description">
-                High-availability cloud orchestration. Scalable neural architectures designed for
-                99.99% uptime and hyper-efficient data throughput.
+                Clear, coordinated diagnostic support to help guide informed care decisions.
               </p>
               <ul className="services-grid-card__features">
-                <li>HYBRID MULTI-CLOUD</li>
-                <li>EDGE COMPUTING</li>
+                <li>IMAGING SUPPORT</li>
+                <li>LAB COORDINATION</li>
               </ul>
               <div className="services-grid-card__watermark services-grid-card__watermark--nodes" aria-hidden="true" />
             </article>
@@ -95,13 +93,12 @@ const ServicesGridSection = ({ content: _content }: { content: ServicesGridConte
                 <ServicesGridIcon kind="terminal" />
               </span>
               <h3 className="services-grid-card__title">
-                SOFTWARE &amp;
+                SPECIALIST
                 <br />
-                DEVELOPMENT
+                CONSULTATIONS
               </h3>
               <p className="services-grid-card__description">
-                Mission-critical application development. Precision-engineered codebase built for
-                speed, modularity, and future-proof scaling.
+                Focused assessment and treatment planning from experienced clinical specialists.
               </p>
             </article>
 
@@ -111,13 +108,12 @@ const ServicesGridSection = ({ content: _content }: { content: ServicesGridConte
                   <ServicesGridIcon kind="sync" />
                 </span>
                 <h3 className="services-grid-card__title">
-                  CONSULTING &amp;
+                  PATIENT
                   <br />
-                  TRAINING
+                  SUPPORT
                 </h3>
                 <p className="services-grid-card__description">
-                  Empowering executive leadership through deep-tech audits and specialized personnel
-                  upskilling in emerging tech paradigms.
+                Clear guidance and compassionate support throughout your care journey.
                 </p>
               </div>
               <div className="services-grid-card__visual" aria-hidden="true">

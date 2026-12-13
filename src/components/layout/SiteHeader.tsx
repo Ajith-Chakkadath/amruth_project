@@ -83,7 +83,7 @@ export default function SiteHeader({
   );
 
   return (
-    <header className="site-header site-header--institutional site-header--thea site-header--adam">
+    <header className="site-header site-header--institutional site-header--adam-clinic site-header--adam">
       <div className="site-header__shell section-shell">
         <div className="site-header__inner">
           <SiteNavLink className="brand" href="/" aria-label={`${brand} home`}>
@@ -153,3 +153,5 @@ export default function SiteHeader({
     </header>
   );
 }
+
+

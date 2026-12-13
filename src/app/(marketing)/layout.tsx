@@ -14,8 +14,6 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import SiteScrollManager from "@/components/layout/SiteScrollManager";
 import ApplyNowModal from "@/components/apply/ApplyNowModal";
 
-export const dynamic = "force-dynamic";
-
 export default async function MarketingLayout({
   children,
 }: {
@@ -42,7 +40,7 @@ export default async function MarketingLayout({
     ...((global?.headerActions as Partial<typeof defaultHeaderActions> | undefined) ?? {}),
   };
   return (
-    <div className="owtc-app cx-site">
+    <div className="adam-clinic-app adam-clinic-site">
       <Suspense fallback={null}>
         <SiteScrollManager />
       </Suspense>
@@ -51,9 +49,10 @@ export default async function MarketingLayout({
         brandTitle={headerBrand}
         headerActions={headerActions}
       />
-      <main className="cx-site__main">{children}</main>
+      <main className="adam-clinic-site__main">{children}</main>
       <ApplyNowModal content={applyNowModal} />
       <ConditionalSiteFooter columns={footerColumns} meta={footerMeta} />
     </div>
   );
 }
+

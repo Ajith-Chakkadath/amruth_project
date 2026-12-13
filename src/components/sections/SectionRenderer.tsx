@@ -15,7 +15,7 @@ import HomeQuickInquirySection from "./home/HomeQuickInquirySection";
 import HomeWhyChooseSection from "./home/HomeWhyChooseSection";
 import HomeSpecialistsSection from "./home/HomeSpecialistsSection";
 import HomeTestimonialsSection from "./home/HomeTestimonialsSection";
-import GlobalStandardsSection from "./home/Globalstandardsection";
+import GlobalStandardsSection from "./home/GlobalStandardsSection";
 import ContactBlockSection from "./contact/ContactBlockSection";
 import AboutHeroSection from "./about/AboutHeroSection";
 import AboutMissionSection from "./about/AboutMissionSection";
@@ -40,6 +40,19 @@ import ServicesPageCtaSection from "./services/ServicesPageCtaSection";
 import DoctorsDirectorySection from "./doctors/DoctorsDirectorySection";
 import AppointmentBookingSection from "./appointments/AppointmentBookingSection";
 import ServicesRegulatorySection from "./services/ServicesRegulatorySection";
+import ServicesFooterSection from "./services/ServicesFooterSection";
+import ClientsPageHeroSection from "./clients/ClientsPageHeroSection";
+import ClientsSectorsSection from "./clients/ClientsSectorsSection";
+import ClientsComplianceSection from "./clients/ClientsComplianceSection";
+import ClientsTrustedBySection from "./clients/ClientsTrustedBySection";
+import ClientsPartnerCtaSection from "./clients/ClientsPartnerCtaSection";
+import ProductsCatalogShowcaseSection from "./products/ProductsCatalogShowcaseSection";
+import ProductsFooterSection from "./products/ProductsFooterSection";
+import ProjectsHeroSection from "./projects/ProjectsHeroSection";
+import ProjectsGridSection from "./projects/ProjectsGridSection";
+import ProjectsIntegritySection from "./projects/ProjectsIntegritySection";
+import ProjectsPartnersSection from "./projects/ProjectsPartnersSection";
+import AboutFooterSection from "./about/AboutFooterSection";
 export default function SectionRenderer({
   pageSlug,
   section,
@@ -200,15 +213,21 @@ export default function SectionRenderer({
     case "servicesRegulatory":
       return <ServicesRegulatorySection content={section.data as never} />;
     case "servicesFooter":
-      return null;
+      return <ServicesFooterSection content={section.data as never} />;
     case "clientsPageHero":
+      return <ClientsPageHeroSection content={section.data as never} />;
     case "clientsSectors":
+      return <ClientsSectorsSection content={section.data as never} />;
     case "clientsCompliance":
+      return <ClientsComplianceSection content={section.data as never} />;
     case "clientsTrustedBy":
+      return <ClientsTrustedBySection content={section.data as never} />;
     case "clientsPartnerCta":
+      return <ClientsPartnerCtaSection content={section.data as never} />;
     case "productsCatalogShowcase":
+      return <ProductsCatalogShowcaseSection content={section.data as never} />;
     case "productsFooter":
-      return null;
+      return <ProductsFooterSection content={section.data as never} />;
     case "aboutHero":
       return <AboutHeroSection content={section.data as never} />;
     case "aboutMission":
@@ -220,26 +239,29 @@ export default function SectionRenderer({
     case "aboutInquiry":
       return <AboutInquirySection content={section.data as never} />;
     case "aboutFooter":
-      return null;
+      return <AboutFooterSection content={section.data as never} />;
     case "aboutOverview":
       return <AboutOverviewSection content={section.data as never} />;
     case "aboutIntro":
       return <AboutOverviewSection content={section.data as never} />;
     case "aboutVisionMission":
-      return <AboutMissionSection content={section.data as never} />;
+      return <AboutVisionMissionSection content={section.data as never} />;
     case "aboutFramework":
       return <AboutFrameworkSection content={section.data as never} />;
     case "aboutAdvantage":
       return <AboutAdvantageSection content={section.data as never} />;
     case "aboutValues":
-      return <AboutRegulatorySection content={section.data as never} />;
+      return <AboutValuesSection content={section.data as never} />;
     case "aboutCTA":
       return <AboutCta content={section.data as never} />;
     case "projectsHero":
+      return <ProjectsHeroSection content={section.data as never} />;
     case "projectsGrid":
+      return <ProjectsGridSection content={section.data as never} />;
     case "projectsIntegrity":
+      return <ProjectsIntegritySection content={section.data as never} />;
     case "projectsPartners":
-      return null;
+      return <ProjectsPartnersSection content={section.data as never} />;
     default:
       return null;
   }

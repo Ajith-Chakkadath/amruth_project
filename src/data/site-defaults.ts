@@ -55,26 +55,26 @@ export const defaultFooterMeta = {
 };
 
 export const defaultApplyNowModal = {
-  panelTitle: "Unlock Your Potential",
+  panelTitle: "Book an Appointment",
   panelDescription:
-    "Join a global community of innovators and business leaders in Dubai's premier business hub.",
-  panelHighlights: ["Elite Faculty", "Global Network", "Startup Incubator"],
-  formTitle: "Request Information",
-  formDescription: "Fill in the details below to receive a personalized program consultation.",
+    "Request a consultation with the Adam Clinic team and take the next step in your care.",
+  panelHighlights: ["Experienced Clinicians", "Patient-First Care", "Convenient Scheduling"],
+  formTitle: "Patient Information",
+  formDescription: "Share your details and our team will help arrange your appointment.",
   fullNameLabel: "FULL NAME",
   fullNamePlaceholder: "Enter your full name",
   phoneLabel: "PHONE NUMBER",
   phonePlaceholder: "+971      50 123 4567",
-  emailLabel: "WORK EMAIL",
-  emailPlaceholder: "email@company.com",
-  cityLabel: "SELECT CITY",
-  cityPlaceholder: "Choose City",
+  emailLabel: "EMAIL ADDRESS",
+  emailPlaceholder: "email@example.com",
+  cityLabel: "CITY",
+  cityPlaceholder: "Choose a city",
   cityOptions: ["Dubai", "Abu Dhabi", "Sharjah"],
-  experienceLabel: "EXPERIENCE",
-  experiencePlaceholder: "Years of Experience",
-  experienceOptions: ["0-2 Years", "3-5 Years", "6-10 Years", "10+ Years"],
+  experienceLabel: "VISIT TYPE",
+  experiencePlaceholder: "Choose a visit type",
+  experienceOptions: ["Primary Care", "Specialist Consultation", "Diagnostic Visit"],
   messageLabel: "MESSAGE (OPTIONAL)",
-  messagePlaceholder: "Tell us about your career goals...",
+  messagePlaceholder: "Tell us how we can help...",
   customFields: [] as Array<{
     label: string;
     placeholder: string;
@@ -82,7 +82,7 @@ export const defaultApplyNowModal = {
   }>,
   termsText: "I agree to the Terms of Service and Privacy Policy.",
   marketingConsentText: "I consent to receive promotional offers and communication via email and SMS.",
-  submitLabel: "ENROLL NOW",
+  submitLabel: "REQUEST APPOINTMENT",
 };
 
 /** Site-wide SEO fallbacks (admin Site Global + metadata). */
@@ -129,4 +129,3 @@ export const defaultPageSeoBySlug: Record<
       "Contact Adam Clinic LLC specialists. Get in touch by phone, email, or send us a message — we're here to help with appointments and patient support.",
   },
 };
-

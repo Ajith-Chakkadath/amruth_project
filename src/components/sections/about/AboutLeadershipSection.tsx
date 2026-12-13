@@ -1,6 +1,7 @@
+import MarketingImage from "@/components/sections/MarketingImage";
 import type { z } from "zod";
 import type { aboutLeadershipDataSchema } from "@/schemas/sections";
-import { theaAboutLeadershipDefaults } from "@/data/thea-about-sections";
+import { adamClinicAboutLeadershipDefaults } from "@/data/adam-clinic-about-sections";
 
 type AboutLeadershipContent = z.infer<typeof aboutLeadershipDataSchema>;
 
@@ -12,16 +13,16 @@ const ACCENT_BACKGROUNDS: Record<string, string> = {
 };
 
 export default function AboutLeadershipSection({ content }: { content: AboutLeadershipContent }) {
-  const title = content.title?.trim() || theaAboutLeadershipDefaults.title;
+  const title = content.title?.trim() || adamClinicAboutLeadershipDefaults.title;
   const description =
-    content.description?.trim() || theaAboutLeadershipDefaults.description;
+    content.description?.trim() || adamClinicAboutLeadershipDefaults.description;
   const viewAllLabel =
-    content.viewAllLabel?.trim() || theaAboutLeadershipDefaults.viewAllLabel;
-  const viewAllHref = content.viewAllHref?.trim() || theaAboutLeadershipDefaults.viewAllHref;
+    content.viewAllLabel?.trim() || adamClinicAboutLeadershipDefaults.viewAllLabel;
+  const viewAllHref = content.viewAllHref?.trim() || adamClinicAboutLeadershipDefaults.viewAllHref;
   const members =
     content.members && content.members.length > 0
       ? content.members
-      : theaAboutLeadershipDefaults.members;
+      : adamClinicAboutLeadershipDefaults.members;
 
   return (
     <section className="adam-about-team" aria-labelledby="adam-about-team-title">
@@ -50,10 +51,10 @@ export default function AboutLeadershipSection({ content }: { content: AboutLead
                   style={{ backgroundColor: member.image?.trim() ? undefined : bg }}
                 >
                   {member.image?.trim() ? (
-                    <img
+                    <MarketingImage
                       className="adam-about-team__image"
                       src={member.image}
-                      alt=""
+                      alt={member.name}
                       width={280}
                       height={340}
                       decoding="async"
@@ -73,3 +74,5 @@ export default function AboutLeadershipSection({ content }: { content: AboutLead
     </section>
   );
 }
+
+

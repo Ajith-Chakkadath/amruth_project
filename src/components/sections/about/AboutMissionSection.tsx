@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { aboutMissionDataSchema } from "@/schemas/sections";
-import { theaAboutMissionDefaults } from "@/data/thea-about-sections";
+import { adamClinicAboutMissionDefaults } from "@/data/adam-clinic-about-sections";
 import AboutMissionIcon from "./AboutMissionIcon";
 
 type AboutMissionContent = z.infer<typeof aboutMissionDataSchema>;
@@ -17,18 +17,18 @@ function resolveCards(content: AboutMissionContent) {
       bullets: undefined as string[] | undefined,
     }));
   }
-  return theaAboutMissionDefaults.cards;
+  return adamClinicAboutMissionDefaults.cards;
 }
 
 export default function AboutMissionSection({ content }: { content: AboutMissionContent }) {
   const sectionTitle =
     content.sectionTitle?.trim() ||
     content.label?.trim() ||
-    theaAboutMissionDefaults.sectionTitle;
+    adamClinicAboutMissionDefaults.sectionTitle;
   const sectionDescription =
     content.sectionDescription?.trim() ||
     content.description?.trim() ||
-    theaAboutMissionDefaults.sectionDescription;
+    adamClinicAboutMissionDefaults.sectionDescription;
   const cards = resolveCards(content).slice(0, 3);
 
   return (
@@ -62,3 +62,7 @@ export default function AboutMissionSection({ content }: { content: AboutMission
     </section>
   );
 }
+
+
+
+

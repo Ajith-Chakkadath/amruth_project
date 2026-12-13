@@ -3,6 +3,14 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { auth } from "@/auth";
 import { jsonData, jsonError } from "@/lib/api-response";
 
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+]);
+
 function sanitizeSegment(value: string) {
   return value
     .trim()
@@ -36,6 +44,16 @@ export async function POST(request: Request) {
   const folderValue = String(formData.get("folder") ?? "");
   if (!(file instanceof File)) {
     return jsonError("validation_error", "File is required", 422);
+  }
+  if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
+    return jsonError(
+      "validation_error",
+      "Only JPEG, PNG, WebP, and AVIF images are allowed",
+      422,
+    );
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return jsonError("validation_error", "Image must be 5 MB or smaller", 422);
   }
 
   const folder = sanitizeSegment(folderValue || "misc");

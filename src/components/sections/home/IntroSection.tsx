@@ -32,7 +32,7 @@ export default function IntroSection({
   const description =
     typeof content.description === "string" && content.description.trim() !== ""
       ? content.description
-      : "Cryptonexis Limited stands at the forefront of the UAE's evolving digital economy. As a pioneer in the regulated issuance of non-fungible tokens, we provide institutional clients with the legal and technical scaffolding required for sophisticated asset management.";
+      : "Adam Clinic delivers trusted medical care with modern facilities, experienced clinicians, and a patient-first approach.";
 
   const more =
     typeof content.more === "string" && content.more.trim() !== ""
@@ -45,44 +45,44 @@ export default function IntroSection({
   const cardLabel = content.cardLabel?.trim() || "LICENSING AUTHORITY";
   const cardDescription =
     content.cardDescription?.trim() ||
-    "Cryptonexis Limited is registered and regulated within the RAK Economic Zone, adhering to strict financial transparency and digital asset frameworks.";
+    "Our team combines evidence-based treatment with the personal attention every patient deserves.";
   const cardLinkLabel = content.cardLinkLabel?.trim() || "REVIEW CERTIFICATION";
   const cardHref = content.cardHref?.trim() || "/about";
 
   return (
-    <section className="cx-foundation" id={anchorId ?? undefined}>
-      <div className="section-shell cx-foundation__inner">
-        <div className="cx-foundation__left">
-          <h2 className="cx-foundation__title">
+    <section className="adam-clinic-foundation" id={anchorId ?? undefined}>
+      <div className="section-shell adam-clinic-foundation__inner">
+        <div className="adam-clinic-foundation__left">
+          <h2 className="adam-clinic-foundation__title">
             {titleLines.slice(0, 2).map((line, i) => (
               <span key={`${line}-${i}`}>{line}</span>
             ))}
           </h2>
-          <p className="cx-foundation__description">{description}</p>
-          <p className="cx-foundation__description">{more}</p>
+          <p className="adam-clinic-foundation__description">{description}</p>
+          <p className="adam-clinic-foundation__description">{more}</p>
 
-          <div className="cx-foundation__divider" aria-hidden="true" />
+          <div className="adam-clinic-foundation__divider" aria-hidden="true" />
 
-          <div className="cx-foundation__stats" role="list">
+          <div className="adam-clinic-foundation__stats" role="list">
             {stats.map((stat) => (
-              <div key={`${stat.value}-${stat.label}`} className="cx-foundation__stat" role="listitem">
-                <p className="cx-foundation__stat-value">{stat.value}</p>
-                <p className="cx-foundation__stat-label">{stat.label}</p>
+              <div key={`${stat.value}-${stat.label}`} className="adam-clinic-foundation__stat" role="listitem">
+                <p className="adam-clinic-foundation__stat-value">{stat.value}</p>
+                <p className="adam-clinic-foundation__stat-label">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <aside className="cx-foundation__right" aria-label="Licensing authority">
-          <div className="cx-foundation-card">
-            <div className="cx-foundation-card__icon" aria-hidden="true">
-              <span className="cx-foundation-card__icon-ring">
-                <SimpleIcon name="shield" className="cx-foundation-card__icon-svg" />
+        <aside className="adam-clinic-foundation__right" aria-label="Licensing authority">
+          <div className="adam-clinic-foundation-card">
+            <div className="adam-clinic-foundation-card__icon" aria-hidden="true">
+              <span className="adam-clinic-foundation-card__icon-ring">
+                <SimpleIcon name="shield" className="adam-clinic-foundation-card__icon-svg" />
               </span>
             </div>
-            <p className="cx-foundation-card__label">{cardLabel}</p>
-            <p className="cx-foundation-card__text">{cardDescription}</p>
-            <Link className="cx-foundation-card__link" href={cardHref}>
+            <p className="adam-clinic-foundation-card__label">{cardLabel}</p>
+            <p className="adam-clinic-foundation-card__text">{cardDescription}</p>
+            <Link className="adam-clinic-foundation-card__link" href={cardHref}>
               {cardLinkLabel}
             </Link>
           </div>
@@ -91,3 +91,5 @@ export default function IntroSection({
     </section>
   );
 }
+
+

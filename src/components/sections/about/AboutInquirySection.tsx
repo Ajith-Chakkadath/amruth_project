@@ -1,11 +1,12 @@
 "use client";
+import MarketingImage from "@/components/sections/MarketingImage";
 
 import { useState } from "react";
 import { Clock, Mail, MapPin, Phone, type LucideProps } from "lucide-react";
 import type { ComponentType } from "react";
 import type { z } from "zod";
 import type { aboutInquiryDataSchema } from "@/schemas/sections";
-import { theaAboutInquiryDefaults } from "@/data/thea-about-sections";
+import { adamClinicAboutInquiryDefaults } from "@/data/adam-clinic-about-sections";
 
 type AboutInquiryContent = z.infer<typeof aboutInquiryDataSchema>;
 
@@ -19,7 +20,7 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "err">("idle");
   const [feedback, setFeedback] = useState("");
 
-  const defaults = theaAboutInquiryDefaults;
+  const defaults = adamClinicAboutInquiryDefaults;
   const formFields = { ...defaults.formFields, ...content.formFields };
   const map = { ...defaults.map, ...content.map };
 
@@ -81,80 +82,80 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
   }
 
   return (
-    <section className="thea-about-inquiry" aria-labelledby="thea-about-inquiry-title">
-      <div className="thea-about-inquiry__shell">
-        <div className="thea-about-inquiry__inner">
-          <div className="thea-about-inquiry__form-panel">
-            <header className="thea-about-inquiry__header">
-              <h2 id="thea-about-inquiry-title" className="thea-about-inquiry__title">
+    <section className="adam-clinic-about-inquiry" aria-labelledby="adam-clinic-about-inquiry-title">
+      <div className="adam-clinic-about-inquiry__shell">
+        <div className="adam-clinic-about-inquiry__inner">
+          <div className="adam-clinic-about-inquiry__form-panel">
+            <header className="adam-clinic-about-inquiry__header">
+              <h2 id="adam-clinic-about-inquiry-title" className="adam-clinic-about-inquiry__title">
                 {title}
               </h2>
-              <p className="thea-about-inquiry__description">{description}</p>
+              <p className="adam-clinic-about-inquiry__description">{description}</p>
             </header>
 
             <form
-              className="thea-about-inquiry__form"
+              className="adam-clinic-about-inquiry__form"
               onSubmit={onSubmit}
               noValidate
               suppressHydrationWarning
             >
-              <div className="thea-about-inquiry__form-row">
-                <label className="thea-about-inquiry__field">
-                  <span className="thea-about-inquiry__label">{formFields.fullNameLabel}</span>
+              <div className="adam-clinic-about-inquiry__form-row">
+                <label className="adam-clinic-about-inquiry__field">
+                  <span className="adam-clinic-about-inquiry__label">{formFields.fullNameLabel}</span>
                   <input
                     suppressHydrationWarning
                     name="name"
                     type="text"
                     required
                     autoComplete="name"
-                    className="thea-about-inquiry__input"
+                    className="adam-clinic-about-inquiry__input"
                     placeholder={formFields.fullNamePlaceholder}
                   />
                 </label>
-                <label className="thea-about-inquiry__field">
-                  <span className="thea-about-inquiry__label">{formFields.emailLabel}</span>
+                <label className="adam-clinic-about-inquiry__field">
+                  <span className="adam-clinic-about-inquiry__label">{formFields.emailLabel}</span>
                   <input
                     suppressHydrationWarning
                     name="email"
                     type="email"
                     required
                     autoComplete="email"
-                    className="thea-about-inquiry__input"
+                    className="adam-clinic-about-inquiry__input"
                     placeholder={formFields.emailPlaceholder}
                   />
                 </label>
               </div>
 
-              <div className="thea-about-inquiry__form-row">
-                <label className="thea-about-inquiry__field">
-                  <span className="thea-about-inquiry__label">{formFields.facilityLabel}</span>
+              <div className="adam-clinic-about-inquiry__form-row">
+                <label className="adam-clinic-about-inquiry__field">
+                  <span className="adam-clinic-about-inquiry__label">{formFields.facilityLabel}</span>
                   <input
                     suppressHydrationWarning
                     name="facility"
                     type="text"
-                    className="thea-about-inquiry__input"
+                    className="adam-clinic-about-inquiry__input"
                     placeholder={formFields.facilityPlaceholder}
                   />
                 </label>
-                <label className="thea-about-inquiry__field">
-                  <span className="thea-about-inquiry__label">{formFields.departmentLabel}</span>
+                <label className="adam-clinic-about-inquiry__field">
+                  <span className="adam-clinic-about-inquiry__label">{formFields.departmentLabel}</span>
                   <input
                     suppressHydrationWarning
                     name="department"
                     type="text"
-                    className="thea-about-inquiry__input"
+                    className="adam-clinic-about-inquiry__input"
                     placeholder={formFields.departmentPlaceholder}
                   />
                 </label>
               </div>
 
-              <label className="thea-about-inquiry__field">
-                <span className="thea-about-inquiry__label">{formFields.requestTypeLabel}</span>
-                <span className="thea-about-inquiry__select-wrap">
+              <label className="adam-clinic-about-inquiry__field">
+                <span className="adam-clinic-about-inquiry__label">{formFields.requestTypeLabel}</span>
+                <span className="adam-clinic-about-inquiry__select-wrap">
                   <select
                     suppressHydrationWarning
                     name="requestType"
-                    className="thea-about-inquiry__select"
+                    className="adam-clinic-about-inquiry__select"
                     defaultValue={requestOptions[0]}
                   >
                     {requestOptions.map((option) => (
@@ -166,14 +167,14 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
                 </span>
               </label>
 
-              <label className="thea-about-inquiry__field thea-about-inquiry__field--area">
-                <span className="thea-about-inquiry__label">{formFields.messageLabel}</span>
+              <label className="adam-clinic-about-inquiry__field adam-clinic-about-inquiry__field--area">
+                <span className="adam-clinic-about-inquiry__label">{formFields.messageLabel}</span>
                 <textarea
                   suppressHydrationWarning
                   name="message"
                   required
                   rows={5}
-                  className="thea-about-inquiry__input thea-about-inquiry__textarea"
+                  className="adam-clinic-about-inquiry__input adam-clinic-about-inquiry__textarea"
                   placeholder={formFields.messagePlaceholder}
                 />
               </label>
@@ -181,7 +182,7 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
               <button
                 suppressHydrationWarning
                 type="submit"
-                className="thea-about-inquiry__submit"
+                className="adam-clinic-about-inquiry__submit"
                 disabled={status === "loading"}
               >
                 {status === "loading" ? "Submitting..." : submitLabel}
@@ -191,8 +192,8 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
                 <p
                   className={
                     status === "ok"
-                      ? "thea-about-inquiry__feedback thea-about-inquiry__feedback--ok"
-                      : "thea-about-inquiry__feedback thea-about-inquiry__feedback--err"
+                      ? "adam-clinic-about-inquiry__feedback adam-clinic-about-inquiry__feedback--ok"
+                      : "adam-clinic-about-inquiry__feedback adam-clinic-about-inquiry__feedback--err"
                   }
                   role="status"
                 >
@@ -202,38 +203,38 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
             </form>
           </div>
 
-          <aside className="thea-about-inquiry__aside" aria-label="Contact information">
-            <div className="thea-about-inquiry__contact-card">
-              <h3 className="thea-about-inquiry__contact-title">{contactCardTitle}</h3>
-              <ul className="thea-about-inquiry__contact-list">
+          <aside className="adam-clinic-about-inquiry__aside" aria-label="Contact information">
+            <div className="adam-clinic-about-inquiry__contact-card">
+              <h3 className="adam-clinic-about-inquiry__contact-title">{contactCardTitle}</h3>
+              <ul className="adam-clinic-about-inquiry__contact-list">
                 {contacts.map((item, index) => {
                   const Icon = CONTACT_ICONS[item.icon] ?? Phone;
                   return (
-                    <li key={`${item.label}-${index}`} className="thea-about-inquiry__contact-item">
-                      <span className="thea-about-inquiry__contact-icon" aria-hidden="true">
-                        <Icon className="thea-about-inquiry__contact-icon-svg" strokeWidth={1.75} />
+                    <li key={`${item.label}-${index}`} className="adam-clinic-about-inquiry__contact-item">
+                      <span className="adam-clinic-about-inquiry__contact-icon" aria-hidden="true">
+                        <Icon className="adam-clinic-about-inquiry__contact-icon-svg" strokeWidth={1.75} />
                       </span>
-                      <div className="thea-about-inquiry__contact-body">
-                        <span className="thea-about-inquiry__contact-label">{item.label}</span>
+                      <div className="adam-clinic-about-inquiry__contact-body">
+                        <span className="adam-clinic-about-inquiry__contact-label">{item.label}</span>
                         {item.icon === "mail" ? (
                           <a
-                            className="thea-about-inquiry__contact-value"
+                            className="adam-clinic-about-inquiry__contact-value"
                             href={`mailto:${item.value}`}
                           >
                             {item.value}
                           </a>
                         ) : item.icon === "phone" ? (
                           <a
-                            className="thea-about-inquiry__contact-value"
+                            className="adam-clinic-about-inquiry__contact-value"
                             href={`tel:${item.value.replace(/\s/g, "")}`}
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <span className="thea-about-inquiry__contact-value">{item.value}</span>
+                          <span className="adam-clinic-about-inquiry__contact-value">{item.value}</span>
                         )}
                         {item.note ? (
-                          <span className="thea-about-inquiry__contact-note">{item.note}</span>
+                          <span className="adam-clinic-about-inquiry__contact-note">{item.note}</span>
                         ) : null}
                       </div>
                     </li>
@@ -242,40 +243,40 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
               </ul>
             </div>
 
-            <div className="thea-about-inquiry__map-card">
-              <div className="thea-about-inquiry__map-media">
+            <div className="adam-clinic-about-inquiry__map-card">
+              <div className="adam-clinic-about-inquiry__map-media">
                 {mapImage ? (
-                  <img
+                  <MarketingImage
                     src={mapImage}
-                    alt=""
-                    className="thea-about-inquiry__map-image"
+                    alt="Adam Clinic location map"
+                    className="adam-clinic-about-inquiry__map-image"
                     width={480}
                     height={280}
                     decoding="async"
                     loading="lazy"
                   />
                 ) : (
-                  <div className="thea-about-inquiry__map-placeholder" aria-hidden="true" />
+                  <div className="adam-clinic-about-inquiry__map-placeholder" aria-hidden="true" />
                 )}
                 {mapHref ? (
                   <a
-                    className="thea-about-inquiry__map-marker"
+                    className="adam-clinic-about-inquiry__map-marker"
                     href={mapHref}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <MapPin className="thea-about-inquiry__map-marker-icon" strokeWidth={2} />
-                    <span className="thea-about-inquiry__map-marker-text">
-                      <span className="thea-about-inquiry__map-marker-title">{map.title}</span>
-                      <span className="thea-about-inquiry__map-marker-sub">{map.subtitle}</span>
+                    <MapPin className="adam-clinic-about-inquiry__map-marker-icon" strokeWidth={2} />
+                    <span className="adam-clinic-about-inquiry__map-marker-text">
+                      <span className="adam-clinic-about-inquiry__map-marker-title">{map.title}</span>
+                      <span className="adam-clinic-about-inquiry__map-marker-sub">{map.subtitle}</span>
                     </span>
                   </a>
                 ) : (
-                  <div className="thea-about-inquiry__map-marker thea-about-inquiry__map-marker--static">
-                    <MapPin className="thea-about-inquiry__map-marker-icon" strokeWidth={2} />
-                    <span className="thea-about-inquiry__map-marker-text">
-                      <span className="thea-about-inquiry__map-marker-title">{map.title}</span>
-                      <span className="thea-about-inquiry__map-marker-sub">{map.subtitle}</span>
+                  <div className="adam-clinic-about-inquiry__map-marker adam-clinic-about-inquiry__map-marker--static">
+                    <MapPin className="adam-clinic-about-inquiry__map-marker-icon" strokeWidth={2} />
+                    <span className="adam-clinic-about-inquiry__map-marker-text">
+                      <span className="adam-clinic-about-inquiry__map-marker-title">{map.title}</span>
+                      <span className="adam-clinic-about-inquiry__map-marker-sub">{map.subtitle}</span>
                     </span>
                   </div>
                 )}
@@ -287,3 +288,7 @@ export default function AboutInquirySection({ content }: { content: AboutInquiry
     </section>
   );
 }
+
+
+
+

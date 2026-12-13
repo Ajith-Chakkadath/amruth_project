@@ -32,7 +32,6 @@ function ensureHomeHasSections(sections: PageSection[]): PageSection[] {
 const patchBodySchema = z.object({
   title: z.string().min(1).optional(),
   slug: z.string().min(1).optional(),
-  status: z.enum(["draft", "published"]).optional(),
   sections: z
     .array(
       z.object({
@@ -180,7 +179,6 @@ export async function PATCH(request: Request, context: RouteContext) {
   const update: Record<string, unknown> = {};
   if (parsed.data.title !== undefined) update.title = parsed.data.title;
   if (normalizedSlug !== undefined) update.slug = normalizedSlug;
-  if (parsed.data.status !== undefined) update.status = parsed.data.status;
   if (normalizedSections !== undefined) update.sections = normalizedSections;
   if (parsed.data.seoTitle !== undefined) update.seoTitle = parsed.data.seoTitle;
   if (parsed.data.seoDescription !== undefined)

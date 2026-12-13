@@ -3,9 +3,18 @@ import { auth } from "@/auth";
 import { jsonData, jsonError } from "@/lib/api-response";
 import { buildS3ObjectKey, createPresignedUpload } from "@/lib/s3";
 
+const ALLOWED_IMAGE_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/avif",
+]);
+
 const bodySchema = z.object({
   fileName: z.string().min(1),
-  contentType: z.string().min(1),
+  contentType: z.string().refine((value) => ALLOWED_IMAGE_TYPES.has(value), {
+    message: "Only JPEG, PNG, WebP, and AVIF images are allowed",
+  }),
   folder: z.string().min(1),
 });
 

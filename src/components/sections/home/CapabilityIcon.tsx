@@ -1,3 +1,4 @@
+import MarketingImage from "@/components/sections/MarketingImage";
 import SimpleIcon from "../SimpleIcon";
 
 const CAPABILITY_ICON_SRC: Record<string, string> = {
@@ -27,10 +28,10 @@ export default function CapabilityIcon({
 
   if (src) {
     return (
-      <img
+      <MarketingImage
         src={src}
         alt=""
-        className={`cx-capability-card__icon-img${className ? ` ${className}` : ""}`}
+        className={`adam-clinic-capability-card__icon-img${className ? ` ${className}` : ""}`}
         width={26}
         height={26}
         decoding="async"
@@ -40,3 +41,4 @@ export default function CapabilityIcon({
 
   return <SimpleIcon name={normalized} className={className} />;
 }
+

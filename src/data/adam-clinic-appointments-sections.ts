@@ -1,0 +1,67 @@
+/** Default content for Adam Clinic appointments page. */
+
+export const adamClinicAppointmentBookingDefaults = {
+  breadcrumbSteps: ["Service Selection", "Date & Time", "Personal Details"],
+  title: "Book your appointment",
+  description: "Complete the steps below to secure your consultation with our specialists.",
+  step1Title: "Select a Service",
+  step2Title: "Choose Date & Time",
+  step3Title: "Personal Details",
+  timezoneNote: "All times are shown in Dubai time (GST, UTC+4)",
+  availableSlotsLabel: "AVAILABLE SLOTS",
+  firstNameLabel: "First Name",
+  lastNameLabel: "Last Name",
+  emailLabel: "Email Address",
+  phoneLabel: "Phone Number",
+  phonePlaceholder: "e.g. +971501234567",
+  reasonLabel: "Reason for Visit (Optional)",
+  confirmButtonLabel: "Confirm Appointment",
+  successMessage: "Appointment booked successfully.",
+  errorMessage: "Something went wrong. Please try again.",
+  services: [
+    {
+      id: "general",
+      title: "General Consultation",
+      duration: "15-30 mins",
+      price: "$50",
+      icon: "consultation",
+    },
+    {
+      id: "dental",
+      title: "Dental Checkup",
+      duration: "45 mins",
+      price: "$85",
+      icon: "dental",
+    },
+    {
+      id: "physio",
+      title: "Physiotherapy",
+      duration: "60 mins",
+      price: "$120",
+      icon: "physio",
+    },
+    {
+      id: "vaccine",
+      title: "Vaccination",
+      duration: "15 mins",
+      price: "$30",
+      icon: "vaccine",
+    },
+  ],
+  timeSlots: [
+    "09:00 AM",
+    "09:30 AM",
+    "10:00 AM",
+    "10:30 AM",
+    "11:00 AM",
+    "11:30 AM",
+    "01:00 PM",
+    "01:30 PM",
+    "02:00 PM",
+    "02:30 PM",
+    "03:00 PM",
+    "03:30 PM",
+  ],
+};
+
+

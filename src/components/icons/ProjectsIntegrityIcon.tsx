@@ -218,7 +218,7 @@ function CustomIntegritySvg({ name, className }: { name: string; className: stri
 }
 
 export default function ProjectsIntegrityIcon({ name, className, size = 22 }: Props) {
-  const svgClass = className ?? "cx-projects-integrity__icon-svg";
+  const svgClass = className ?? "adam-clinic-projects-integrity__icon-svg";
   const custom = CustomIntegritySvg({ name, className: svgClass });
   if (custom) return custom;
 
@@ -236,3 +236,5 @@ export default function ProjectsIntegrityIcon({ name, className, size = 22 }: Pr
 
   return <Shield className={svgClass} size={size} strokeWidth={1.5} aria-hidden />;
 }
+
+

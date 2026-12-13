@@ -1,6 +1,6 @@
 "use client";
+import MarketingImage from "@/components/sections/MarketingImage";
 
-/* eslint-disable @next/next/no-img-element */
 import type { z } from "zod";
 import { useState } from "react";
 import type { servicesAccordionDataSchema } from "@/schemas/sections";
@@ -66,7 +66,7 @@ export default function ServicesAccordionSection({ content }: { content: Service
                     </div>
 
                     <div className="services-accordion-page__media">
-                      <img
+                      <MarketingImage
                         src={card.iconImage ?? "/home/headquarters.png"}
                         alt={serviceIllustrationAlt(card.title)}
                         className="services-accordion-page__image"

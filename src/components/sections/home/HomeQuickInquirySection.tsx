@@ -10,7 +10,7 @@ type HomeQuickInquiryContent = z.infer<typeof homeQuickInquiryDataSchema>;
 
 const DEFAULT_CONTACTS = [
   { icon: "phone" as const, value: "+971 XXX XXXX" },
-  { icon: "mail" as const, value: "info@theamedical.ae" },
+  { icon: "mail" as const, value: "care@adamclinic.com" },
   { icon: "location" as const, value: "Dubai, United Arab Emirates" },
 ];
 
@@ -88,90 +88,90 @@ export default function HomeQuickInquirySection({
   }
 
   return (
-    <section className="thea-inquiry" id={anchorId ?? undefined}>
-      <div className="thea-inquiry__shell">
-        <div className="thea-inquiry__card">
-          <div className="thea-inquiry__info">
-            <h2 className="thea-inquiry__title">{title}</h2>
-            <p className="thea-inquiry__description">{description}</p>
-            <ul className="thea-inquiry__contacts">
+    <section className="adam-clinic-inquiry" id={anchorId ?? undefined}>
+      <div className="adam-clinic-inquiry__shell">
+        <div className="adam-clinic-inquiry__card">
+          <div className="adam-clinic-inquiry__info">
+            <h2 className="adam-clinic-inquiry__title">{title}</h2>
+            <p className="adam-clinic-inquiry__description">{description}</p>
+            <ul className="adam-clinic-inquiry__contacts">
               {contacts.map((item, index) => (
-                <li key={`${item.icon}-${index}`} className="thea-inquiry__contact">
-                  <span className="thea-inquiry__contact-icon" aria-hidden="true">
+                <li key={`${item.icon}-${index}`} className="adam-clinic-inquiry__contact">
+                  <span className="adam-clinic-inquiry__contact-icon" aria-hidden="true">
                     {item.icon === "phone" ? (
-                      <SitePhoneIcon className="thea-inquiry__contact-icon-svg" />
+                      <SitePhoneIcon className="adam-clinic-inquiry__contact-icon-svg" />
                     ) : (
                       <HeroFeatureIcon
                         name={item.icon}
-                        className="thea-inquiry__contact-icon-svg"
+                        className="adam-clinic-inquiry__contact-icon-svg"
                       />
                     )}
                   </span>
                   {item.icon === "mail" ? (
-                    <a className="thea-inquiry__contact-value" href={`mailto:${item.value}`}>
+                    <a className="adam-clinic-inquiry__contact-value" href={`mailto:${item.value}`}>
                       {item.value}
                     </a>
                   ) : item.icon === "phone" ? (
                     <a
-                      className="thea-inquiry__contact-value"
+                      className="adam-clinic-inquiry__contact-value"
                       href={`tel:${item.value.replace(/\s/g, "")}`}
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <span className="thea-inquiry__contact-value">{item.value}</span>
+                    <span className="adam-clinic-inquiry__contact-value">{item.value}</span>
                   )}
                 </li>
               ))}
             </ul>
           </div>
 
-          <form className="thea-inquiry__form" onSubmit={onSubmit} noValidate suppressHydrationWarning>
-            <div className="thea-inquiry__form-row">
-              <label className="thea-inquiry__field">
-                <span className="thea-inquiry__label">NAME</span>
+          <form className="adam-clinic-inquiry__form" onSubmit={onSubmit} noValidate suppressHydrationWarning>
+            <div className="adam-clinic-inquiry__form-row">
+              <label className="adam-clinic-inquiry__field">
+                <span className="adam-clinic-inquiry__label">NAME</span>
                 <input
                   suppressHydrationWarning
                   name="name"
                   type="text"
                   required
                   autoComplete="name"
-                  className="thea-inquiry__input"
+                  className="adam-clinic-inquiry__input"
                   placeholder="Enter your name"
                 />
               </label>
-              <label className="thea-inquiry__field">
-                <span className="thea-inquiry__label">EMAIL</span>
+              <label className="adam-clinic-inquiry__field">
+                <span className="adam-clinic-inquiry__label">EMAIL</span>
                 <input
                   suppressHydrationWarning
                   name="email"
                   type="email"
                   required
                   autoComplete="email"
-                  className="thea-inquiry__input"
+                  className="adam-clinic-inquiry__input"
                   placeholder="Enter your email"
                 />
               </label>
             </div>
 
-            <label className="thea-inquiry__field">
-              <span className="thea-inquiry__label">FACILITY NAME</span>
+            <label className="adam-clinic-inquiry__field">
+              <span className="adam-clinic-inquiry__label">FACILITY NAME</span>
               <input
                 suppressHydrationWarning
                 name="facility"
                 type="text"
-                className="thea-inquiry__input"
+                className="adam-clinic-inquiry__input"
                 placeholder="Clinic or Hospital Name"
               />
             </label>
 
-            <label className="thea-inquiry__field">
-              <span className="thea-inquiry__label">SERVICE TYPE</span>
-              <span className="thea-inquiry__select-wrap">
+            <label className="adam-clinic-inquiry__field">
+              <span className="adam-clinic-inquiry__label">SERVICE TYPE</span>
+              <span className="adam-clinic-inquiry__select-wrap">
                 <select
                   suppressHydrationWarning
                   name="serviceType"
-                  className="thea-inquiry__select"
+                  className="adam-clinic-inquiry__select"
                   defaultValue={serviceOptions[0]}
                 >
                   {serviceOptions.map((option) => (
@@ -183,14 +183,14 @@ export default function HomeQuickInquirySection({
               </span>
             </label>
 
-            <label className="thea-inquiry__field thea-inquiry__field--area">
-              <span className="thea-inquiry__label">MESSAGE</span>
+            <label className="adam-clinic-inquiry__field adam-clinic-inquiry__field--area">
+              <span className="adam-clinic-inquiry__label">MESSAGE</span>
               <textarea
                 suppressHydrationWarning
                 name="message"
                 required
                 rows={4}
-                className="thea-inquiry__input thea-inquiry__textarea"
+                className="adam-clinic-inquiry__input adam-clinic-inquiry__textarea"
                 placeholder="Your requirements..."
               />
             </label>
@@ -198,7 +198,7 @@ export default function HomeQuickInquirySection({
             <button
               suppressHydrationWarning
               type="submit"
-              className="thea-inquiry__submit"
+              className="adam-clinic-inquiry__submit"
               disabled={status === "loading"}
             >
               {status === "loading" ? "Sending..." : submitLabel}
@@ -208,8 +208,8 @@ export default function HomeQuickInquirySection({
               <p
                 className={
                   status === "ok"
-                    ? "thea-inquiry__feedback thea-inquiry__feedback--ok"
-                    : "thea-inquiry__feedback thea-inquiry__feedback--err"
+                    ? "adam-clinic-inquiry__feedback adam-clinic-inquiry__feedback--ok"
+                    : "adam-clinic-inquiry__feedback adam-clinic-inquiry__feedback--err"
                 }
                 role="status"
               >
@@ -222,3 +222,7 @@ export default function HomeQuickInquirySection({
     </section>
   );
 }
+
+
+
+

@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   /* suppressHydrationWarning on html/body: browser extensions often inject attrs (e.g. cz-shortcut-listen). */
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="owtc-app" suppressHydrationWarning>
+      <body className="adam-clinic-app" suppressHydrationWarning>
         {children}
       </body>
     </html>

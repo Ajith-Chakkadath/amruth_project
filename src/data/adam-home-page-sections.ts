@@ -1,10 +1,10 @@
 import type { PageSection } from "@/types/section";
 import {
-  theaHomeServicesDefaults,
-  theaHomeSpecialistsDefaults,
-  theaHomeTestimonialsDefaults,
-  theaHomeWhyChooseDefaults,
-} from "@/data/thea-home-sections";
+  adamClinicHomeServicesDefaults,
+  adamClinicHomeSpecialistsDefaults,
+  adamClinicHomeTestimonialsDefaults,
+  adamClinicHomeWhyChooseDefaults,
+} from "@/data/adam-clinic-home-sections";
 
 export const ADAM_HOME_SECTION_TYPES = [
   "hero",
@@ -24,7 +24,7 @@ export const ADAM_HOME_SECTION_ORDER: Record<(typeof ADAM_HOME_SECTION_TYPES)[nu
 
 import {
   adamHomeHeroFeatureCardDefaults,
-} from "@/data/thea-hero-feature-icon-options";
+} from "@/data/adam-clinic-hero-feature-icon-options";
 
 export const adamHomeHeroDefaults = {
   badge: "Trustworthy Healthcare",
@@ -33,7 +33,7 @@ export const adamHomeHeroDefaults = {
     "Experience world-class healthcare with a personal touch. Our dedicated team is here to ensure your well-being at every step with advanced technology and compassionate care.",
   primaryAction: { label: "Get Started Today", href: "/contact" },
   secondaryAction: { label: "Learn More", href: "/about" },
-  backgroundImage: "/home/hero-doctor.svg",
+  backgroundImage: "/home/hero-doctor.jpg",
   overlayLabel: "",
   overlayText: "",
   featureCards: adamHomeHeroFeatureCardDefaults,
@@ -44,10 +44,10 @@ export const ADAM_HOME_SECTION_DEFAULTS: Record<
   Record<string, unknown>
 > = {
   hero: adamHomeHeroDefaults,
-  homeServicesGrid: theaHomeServicesDefaults,
-  homeWhyChoose: theaHomeWhyChooseDefaults,
-  homeSpecialists: theaHomeSpecialistsDefaults,
-  homeTestimonials: theaHomeTestimonialsDefaults,
+  homeServicesGrid: adamClinicHomeServicesDefaults,
+  homeWhyChoose: adamClinicHomeWhyChooseDefaults,
+  homeSpecialists: adamClinicHomeSpecialistsDefaults,
+  homeTestimonials: adamClinicHomeTestimonialsDefaults,
 };
 
 export function isAdamHomeSectionType(type: string): type is (typeof ADAM_HOME_SECTION_TYPES)[number] {
@@ -118,3 +118,5 @@ export function normalizeAdamHomeSections(
     };
   });
 }
+
+

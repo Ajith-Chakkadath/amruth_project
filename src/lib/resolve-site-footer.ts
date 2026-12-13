@@ -3,15 +3,12 @@ import { defaultFooterColumns, defaultFooterMeta } from "@/data/site-defaults";
 
 export type SiteFooterMeta = typeof defaultFooterMeta;
 
-function isLegacyTheaFooter(
+function isLegacyMedicalFooter(
   columns: FooterColumn[] | undefined,
   meta: SiteFooterMeta | undefined,
 ): boolean {
-  const brand = (meta?.brand ?? "").toLowerCase();
-  const copyright = (meta?.copyright ?? "").toLowerCase();
   const description = (meta?.description ?? "").toLowerCase();
 
-  if (brand.includes("thea") || copyright.includes("thea")) return true;
   if (description.includes("medical distribution") || description.includes("medical store")) {
     return true;
   }
@@ -34,7 +31,7 @@ function isLegacyTheaFooter(
   return false;
 }
 
-/** Maps legacy THEA site-global footer data to Adam Clinic reference defaults. */
+/** Maps legacy medical site-global footer data to Adam Clinic reference defaults. */
 export function resolveFooterContent(
   storedColumns: FooterColumn[] | undefined,
   storedMeta: SiteFooterMeta | undefined,
@@ -49,7 +46,7 @@ export function resolveFooterContent(
         : defaultFooterMeta.legal,
   };
 
-  if (isLegacyTheaFooter(columns, meta)) {
+  if (isLegacyMedicalFooter(columns, meta)) {
     return {
       columns: defaultFooterColumns,
       meta: defaultFooterMeta,

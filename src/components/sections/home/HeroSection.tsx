@@ -1,33 +1,17 @@
 import type { z } from "zod";
 import type { heroDataSchema } from "@/schemas/sections";
 import HeroFeatureIcon from "@/components/sections/home/HeroFeatureIcon";
-import { adamHomeHeroFeatureCardDefaults } from "@/data/thea-hero-feature-icon-options";
+import { adamHomeHeroFeatureCardDefaults } from "@/data/adam-clinic-hero-feature-icon-options";
 
 type HeroContent = z.infer<typeof heroDataSchema>;
 type HeroFeatureCard = (typeof adamHomeHeroFeatureCardDefaults)[number];
 
-const LEGACY_HERO_IMAGES = new Set([
-  "/home/hero-bg.jpg",
-  "/home/hero-bg.svg",
-  "/home/hero-building.jpg",
-  "/home/thea-hero-products.png",
-  "",
-]);
-
-const DEFAULT_HERO_IMAGE = "/home/hero-doctor.svg";
-
-function resolveHeroImage(src?: string) {
-  const trimmed = src?.trim() ?? "";
-  if (!trimmed || LEGACY_HERO_IMAGES.has(trimmed)) {
-    return DEFAULT_HERO_IMAGE;
-  }
-  return trimmed;
-}
+const DEFAULT_HERO_IMAGE = "/home/hero-doctor.jpg";
 
 function StarIcon() {
   return (
     <svg
-      className="thea-hero__badge-icon"
+      className="adam-clinic-hero__badge-icon"
       viewBox="0 0 16 16"
       width="14"
       height="14"
@@ -69,7 +53,7 @@ export default function HeroSection({
   pageSlug?: string;
   anchorId?: string;
 }) {
-  const heroImage = resolveHeroImage(content.backgroundImage);
+  const heroImage = DEFAULT_HERO_IMAGE;
   const featureCards = resolveFeatureCards(content);
 
   const badge =
@@ -94,35 +78,35 @@ export default function HeroSection({
   const regularLines = titleLines.length > 1 ? titleLines.slice(0, -1) : [];
 
   return (
-    <section className="cx-hero thea-hero" id={anchorId ?? undefined}>
-      <div className="thea-hero__shell">
-        <div className="thea-hero__inner">
-          <div className="thea-hero__copy">
-            <p className="thea-hero__badge">
+    <section className="adam-clinic-hero adam-clinic-hero" id={anchorId ?? undefined}>
+      <div className="adam-clinic-hero__shell">
+        <div className="adam-clinic-hero__inner">
+          <div className="adam-clinic-hero__copy">
+            <p className="adam-clinic-hero__badge">
               <StarIcon />
               <span>{badge}</span>
             </p>
 
-            <h1 className="thea-hero__title">
+            <h1 className="adam-clinic-hero__title">
               {regularLines.map((line) => (
-                <span key={line} className="thea-hero__title-line">
+                <span key={line} className="adam-clinic-hero__title-line">
                   {line}
                 </span>
               ))}
-              <span className="thea-hero__title-accent">{accentLine}</span>
+              <span className="adam-clinic-hero__title-accent">{accentLine}</span>
             </h1>
 
-            <p className="thea-hero__description">{description}</p>
+            <p className="adam-clinic-hero__description">{description}</p>
 
-            <div className="thea-hero__actions">
+            <div className="adam-clinic-hero__actions">
               <a
-                className="thea-hero__btn thea-hero__btn--primary"
+                className="adam-clinic-hero__btn adam-clinic-hero__btn--primary"
                 href={content.primaryAction.href}
               >
                 {primaryLabel}
               </a>
               <a
-                className="thea-hero__btn thea-hero__btn--secondary"
+                className="adam-clinic-hero__btn adam-clinic-hero__btn--secondary"
                 href={content.secondaryAction.href}
               >
                 {secondaryLabel}
@@ -130,11 +114,12 @@ export default function HeroSection({
             </div>
           </div>
 
-          <div className="thea-hero__visual">
-            <div className="thea-hero__card">
-              <div className="thea-hero__card-surface">
+          <div className="adam-clinic-hero__visual">
+            <div className="adam-clinic-hero__card">
+              <div className="adam-clinic-hero__card-surface">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  className="thea-hero__image"
+                  className="adam-clinic-hero__image"
                   src={heroImage}
                   alt="Professional doctor ready to provide care"
                   width={584}
@@ -147,28 +132,28 @@ export default function HeroSection({
           </div>
         </div>
 
-        <div className="thea-hero__features">
+        <div className="adam-clinic-hero__features">
           {featureCards.map((card, index) => {
             const tone = card.iconTone === "red" ? "red" : "blue";
             return (
               <article
                 key={`${card.title}-${index}`}
-                className="thea-hero__feature-card"
+                className="adam-clinic-hero__feature-card"
               >
-                <div className={`thea-hero__feature-icon thea-hero__feature-icon--${tone}`}>
+                <div className={`adam-clinic-hero__feature-icon adam-clinic-hero__feature-icon--${tone}`}>
                   <HeroFeatureIcon name={card.icon} />
                 </div>
-                <h2 className="thea-hero__feature-title">{card.title}</h2>
-                <p className="thea-hero__feature-desc">{card.description}</p>
+                <h2 className="adam-clinic-hero__feature-title">{card.title}</h2>
+                <p className="adam-clinic-hero__feature-desc">{card.description}</p>
                 <a
-                  className={`thea-hero__feature-link thea-hero__feature-link--${tone}`}
+                  className={`adam-clinic-hero__feature-link adam-clinic-hero__feature-link--${tone}`}
                   href={card.href}
                 >
                   <span>{card.linkLabel}</span>
                   {tone === "red" ? (
                     <HeroFeatureIcon
                       name="phone"
-                      className="thea-hero__feature-link-icon"
+                      className="adam-clinic-hero__feature-link-icon"
                     />
                   ) : null}
                 </a>
@@ -180,3 +165,8 @@ export default function HeroSection({
     </section>
   );
 }
+
+
+
+
+

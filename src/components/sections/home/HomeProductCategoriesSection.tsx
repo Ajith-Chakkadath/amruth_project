@@ -1,3 +1,4 @@
+import MarketingImage from "@/components/sections/MarketingImage";
 import type { z } from "zod";
 import type { homeProductCategoriesDataSchema } from "@/schemas/sections";
 import { categoryIllustrationAlt } from "@/lib/image-alt";
@@ -44,21 +45,21 @@ function CategoryCard({ category }: { category: CategoryItem }) {
 
   return (
     <article
-      className={`thea-products__card thea-products__card--${layout} thea-products__card--${theme}`}
+      className={`adam-clinic-products__card adam-clinic-products__card--${layout} adam-clinic-products__card--${theme}`}
     >
       {category.image?.trim() ? (
-        <img
-          className="thea-products__card-image"
+        <MarketingImage
+          className="adam-clinic-products__card-image"
           src={category.image}
           alt={categoryIllustrationAlt(category.title)}
           loading="lazy"
           decoding="async"
         />
       ) : null}
-      <div className="thea-products__card-overlay">
-        <h3 className="thea-products__card-title">{category.title}</h3>
+      <div className="adam-clinic-products__card-overlay">
+        <h3 className="adam-clinic-products__card-title">{category.title}</h3>
         {hasDescription ? (
-          <p className="thea-products__card-desc">{category.description}</p>
+          <p className="adam-clinic-products__card-desc">{category.description}</p>
         ) : null}
       </div>
     </article>
@@ -85,17 +86,17 @@ export default function HomeProductCategoriesSection({
   const bottomRight = smallCards[1] ?? categories[3];
 
   return (
-    <section className="thea-products" id={anchorId ?? undefined}>
-      <div className="thea-products__shell">
-        <h2 className="thea-products__title">{title}</h2>
+    <section className="adam-clinic-products" id={anchorId ?? undefined}>
+      <div className="adam-clinic-products__shell">
+        <h2 className="adam-clinic-products__title">{title}</h2>
 
-        <div className="thea-products__grid">
-          <div className="thea-products__col thea-products__col--tall">
+        <div className="adam-clinic-products__grid">
+          <div className="adam-clinic-products__col adam-clinic-products__col--tall">
             <CategoryCard category={tall} />
           </div>
-          <div className="thea-products__col thea-products__col--stack">
+          <div className="adam-clinic-products__col adam-clinic-products__col--stack">
             <CategoryCard category={wide} />
-            <div className="thea-products__row">
+            <div className="adam-clinic-products__row">
               <CategoryCard category={bottomLeft} />
               <CategoryCard category={bottomRight} />
             </div>
@@ -105,3 +106,4 @@ export default function HomeProductCategoriesSection({
     </section>
   );
 }
+

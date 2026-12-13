@@ -32,7 +32,7 @@ export default function ApplyNowCard({ content }: { content: ApplyNowModalConten
   return (
     <div className="apply-now-card">
       <aside className="apply-now-panel">
-        <h1>{content.panelTitle}</h1>
+        <h1 id="apply-now-modal-title">{content.panelTitle}</h1>
         <p>{content.panelDescription}</p>
         <ul>
           {content.panelHighlights.map((item) => (

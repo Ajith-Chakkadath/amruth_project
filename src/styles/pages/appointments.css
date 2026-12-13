@@ -1,0 +1,658 @@
+/* Adam Clinic — Appointment booking page */
+
+.adam-clinic-site .adam-appointment {
+  --adam-appt-blue: #2563eb;
+  --adam-appt-blue-soft: #dbeafe;
+  --adam-appt-bg: #f8fafc;
+  padding: clamp(40px, 5vw, 56px) 0 clamp(64px, 8vw, 88px);
+  background: var(--adam-appt-bg);
+}
+
+.adam-clinic-site .adam-appointment__shell {
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-appointment__breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.adam-clinic-site .adam-appointment__breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adam-clinic-site .adam-appointment__breadcrumb-link {
+  padding: 0;
+  border: none;
+  font: inherit;
+  color: #94a3b8;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.adam-clinic-site .adam-appointment__breadcrumb-link:hover,
+.adam-clinic-site .adam-appointment__breadcrumb-link:focus-visible {
+  color: #1f89e5;
+  outline: none;
+}
+
+.adam-clinic-site .adam-appointment__breadcrumb-sep {
+  color: #cbd5e1;
+}
+
+.adam-clinic-site .adam-appointment__breadcrumb-item.is-active .adam-appointment__breadcrumb-link,
+.adam-clinic-site .adam-appointment__breadcrumb-current {
+  color: #1f89e5;
+  font-weight: 600;
+}
+
+.adam-clinic-site .adam-appointment__header {
+  margin-bottom: clamp(24px, 3vw, 32px);
+}
+
+.adam-clinic-site .adam-appointment__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.adam-clinic-site .adam-appointment__description {
+  margin: 0;
+  max-width: 40rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+  line-height: 1.65;
+  color: #64748b;
+}
+
+.adam-clinic-site .adam-appointment__steps {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 28px);
+}
+
+.adam-clinic-site .adam-appointment__card {
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+}
+
+.adam-clinic-site .adam-appointment__step-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.adam-clinic-site .adam-appointment__step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.adam-clinic-site .adam-appointment__service {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-align: left;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adam-clinic-site .adam-appointment__service:hover {
+  border-color: #cbd5e1;
+}
+
+.adam-clinic-site .adam-appointment__service.is-selected {
+  border-color: var(--adam-appt-blue);
+  box-shadow: 0 0 0 1px var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__service-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #2563eb;
+  background: #f1f5f9;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.adam-clinic-site .adam-appointment__service.is-selected .adam-appointment__service-icon-wrap {
+  color: #ffffff;
+  background: var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__service-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.adam-clinic-site .adam-appointment__service-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.adam-clinic-site .adam-appointment__service-name {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.adam-clinic-site .adam-appointment__service-meta {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #64748b;
+}
+
+.adam-clinic-site .adam-appointment__service-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__service-check-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.adam-clinic-site .adam-appointment__schedule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 3vw, 28px);
+}
+
+.adam-clinic-site .adam-appointment__calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.adam-clinic-site .adam-appointment__calendar-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.adam-clinic-site .adam-appointment__calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  color: #475569;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.adam-clinic-site .adam-appointment__calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.adam-clinic-site .adam-appointment__calendar-weekday {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.adam-clinic-site .adam-appointment__calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.adam-clinic-site .adam-appointment__calendar-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #334155;
+  background: transparent;
+  cursor: pointer;
+}
+
+.adam-clinic-site .adam-appointment__calendar-day.is-empty {
+  pointer-events: none;
+}
+
+.adam-clinic-site .adam-appointment__calendar-day:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.adam-clinic-site .adam-appointment__calendar-day.is-selected {
+  color: #ffffff;
+  background: var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__slots-label {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+
+.adam-clinic-site .adam-appointment__slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.adam-clinic-site .adam-appointment__slot {
+  padding: 10px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.adam-clinic-site .adam-appointment__slot.is-selected {
+  border-color: var(--adam-appt-blue);
+  color: #ffffff;
+  background: var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__slot:disabled {
+  color: #cbd5e1;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.adam-clinic-site .adam-appointment__timezone {
+  margin: 14px 0 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.adam-clinic-site .adam-appointment__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adam-clinic-site .adam-appointment__form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adam-clinic-site .adam-appointment__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adam-clinic-site .adam-appointment__field-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.adam-clinic-site .adam-appointment__field input,
+.adam-clinic-site .adam-appointment__field textarea,
+.adam-clinic-site .adam-appointment__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: #0f172a;
+  background: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adam-clinic-site .adam-appointment__field input:focus,
+.adam-clinic-site .adam-appointment__field textarea:focus,
+.adam-clinic-site .adam-appointment__input:focus {
+  outline: 2px solid #bfdbfe;
+  border-color: var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__field input.is-invalid,
+.adam-clinic-site .adam-appointment__field textarea.is-invalid,
+.adam-clinic-site .adam-appointment__input.is-invalid {
+  border-color: #dc2626;
+}
+
+.adam-clinic-site .adam-appointment__field input.is-invalid:focus,
+.adam-clinic-site .adam-appointment__field textarea.is-invalid:focus,
+.adam-clinic-site .adam-appointment__input.is-invalid:focus {
+  outline: 2px solid #fecaca;
+  border-color: #dc2626;
+}
+
+.adam-clinic-site .adam-appointment__field-error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #dc2626;
+}
+
+.adam-clinic-site .adam-appointment__field-hint {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #64748b;
+}
+
+.adam-clinic-site .adam-appointment__field-hint.is-error {
+  color: #dc2626;
+}
+
+.adam-clinic-site .adam-appointment__field textarea,
+.adam-clinic-site .adam-appointment__textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.adam-clinic-site .adam-appointment__feedback {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.adam-clinic-site .adam-appointment__feedback.is-success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.adam-clinic-site .adam-appointment__feedback.is-error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.adam-clinic-site .adam-appointment__toast {
+  position: fixed;
+  right: clamp(16px, 3vw, 24px);
+  bottom: clamp(16px, 3vw, 24px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(calc(100vw - 32px), 420px);
+  padding: 14px 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  animation: adam-appointment-toast-in 0.25s ease;
+}
+
+.adam-clinic-site .adam-appointment__toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #16a34a;
+}
+
+.adam-clinic-site .adam-appointment__toast-icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.adam-clinic-site .adam-appointment__toast-text {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #14532d;
+}
+
+.adam-clinic-site .adam-appointment__toast-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+  color: #64748b;
+  background: transparent;
+  cursor: pointer;
+}
+
+.adam-clinic-site .adam-appointment__toast-dismiss:hover,
+.adam-clinic-site .adam-appointment__toast-dismiss:focus-visible {
+  color: #0f172a;
+  background: #f1f5f9;
+  outline: none;
+}
+
+@keyframes adam-appointment-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .adam-clinic-site .adam-appointment__toast {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}
+
+.adam-clinic-site .adam-appointment__step3 {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vw, 20px);
+}
+
+.adam-clinic-site .adam-appointment__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 20px) clamp(18px, 3vw, 24px);
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #eef6ff;
+}
+
+.adam-clinic-site .adam-appointment__summary-copy {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.adam-clinic-site .adam-appointment__summary-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.adam-clinic-site .adam-appointment__summary-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--adam-appt-blue);
+}
+
+.adam-clinic-site .adam-appointment__summary-service {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.adam-clinic-site .adam-appointment__summary-datetime {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #64748b;
+}
+
+.adam-clinic-site .adam-appointment__confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(100%, 220px);
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--adam-appt-blue);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adam-clinic-site .adam-appointment__confirm:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.adam-clinic-site .adam-appointment__confirm:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@media (max-width: 768px) {
+  .adam-clinic-site .adam-appointment__services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adam-clinic-site .adam-appointment__schedule {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adam-clinic-site .adam-appointment__slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adam-clinic-site .adam-appointment__form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adam-clinic-site .adam-appointment__summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adam-clinic-site .adam-appointment__confirm {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .adam-clinic-site .adam-appointment__slots-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

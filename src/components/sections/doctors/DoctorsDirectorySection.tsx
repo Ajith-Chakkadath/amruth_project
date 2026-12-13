@@ -1,19 +1,20 @@
 "use client";
+import MarketingImage from "@/components/sections/MarketingImage";
 
 import { useEffect, useMemo, useState } from "react";
 import type { z } from "zod";
 import type { doctorsDirectoryDataSchema } from "@/schemas/sections";
-import { theaDoctorsDirectoryDefaults } from "@/data/thea-doctors-sections";
+import { adamClinicDoctorsDirectoryDefaults } from "@/data/adam-clinic-doctors-sections";
 import { doctorMatchesSpecialtyFilter } from "@/lib/doctors-directory-filters";
 import { doctorPortraitAlt } from "@/lib/image-alt";
 
 type Content = z.infer<typeof doctorsDirectoryDataSchema>;
 
 const DOCTOR_IMAGES = [
-  "/home/specialists/doctor-1.svg",
-  "/home/specialists/doctor-2.svg",
-  "/home/specialists/doctor-3.svg",
-  "/home/specialists/doctor-4.svg",
+  "/home/clinic-specialists/doctor-1.svg",
+  "/home/clinic-specialists/doctor-2.svg",
+  "/home/clinic-specialists/doctor-3.svg",
+  "/home/clinic-specialists/doctor-4.svg",
 ];
 
 function SearchIcon({ className }: { className?: string }) {
@@ -84,22 +85,22 @@ function ChevronIcon({ className }: { className?: string }) {
 }
 
 export default function DoctorsDirectorySection({ content }: { content: Content }) {
-  const title = content.title?.trim() || theaDoctorsDirectoryDefaults.title;
+  const title = content.title?.trim() || adamClinicDoctorsDirectoryDefaults.title;
   const description =
-    content.description?.trim() || theaDoctorsDirectoryDefaults.description;
+    content.description?.trim() || adamClinicDoctorsDirectoryDefaults.description;
   const searchPlaceholder =
-    content.searchPlaceholder?.trim() || theaDoctorsDirectoryDefaults.searchPlaceholder;
+    content.searchPlaceholder?.trim() || adamClinicDoctorsDirectoryDefaults.searchPlaceholder;
   const viewProfileLabel =
-    content.viewProfileLabel?.trim() || theaDoctorsDirectoryDefaults.viewProfileLabel;
+    content.viewProfileLabel?.trim() || adamClinicDoctorsDirectoryDefaults.viewProfileLabel;
   const loadMoreLabel =
-    content.loadMoreLabel?.trim() || theaDoctorsDirectoryDefaults.loadMoreLabel;
+    content.loadMoreLabel?.trim() || adamClinicDoctorsDirectoryDefaults.loadMoreLabel;
   const initialVisibleCount =
-    content.initialVisibleCount ?? theaDoctorsDirectoryDefaults.initialVisibleCount;
-  const loadMoreStep = content.loadMoreStep ?? theaDoctorsDirectoryDefaults.loadMoreStep;
+    content.initialVisibleCount ?? adamClinicDoctorsDirectoryDefaults.initialVisibleCount;
+  const loadMoreStep = content.loadMoreStep ?? adamClinicDoctorsDirectoryDefaults.loadMoreStep;
   const filters =
-    content.filters?.length > 0 ? content.filters : theaDoctorsDirectoryDefaults.filters;
+    content.filters?.length > 0 ? content.filters : adamClinicDoctorsDirectoryDefaults.filters;
   const doctors =
-    content.doctors?.length > 0 ? content.doctors : theaDoctorsDirectoryDefaults.doctors;
+    content.doctors?.length > 0 ? content.doctors : adamClinicDoctorsDirectoryDefaults.doctors;
 
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
@@ -244,7 +245,7 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
         {visibleDoctors.length > 0 ? (
           <div className="adam-doctors__grid">
             {visibleDoctors.map((doctor, index) => {
-              const fallback = theaDoctorsDirectoryDefaults.doctors[index];
+              const fallback = adamClinicDoctorsDirectoryDefaults.doctors[index];
               const image =
                 doctor.image?.trim() ||
                 fallback?.image ||
@@ -255,13 +256,13 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
               return (
                 <article key={`${doctor.name}-${index}`} className="adam-doctors__card">
                   <div className="adam-doctors__media">
-                    <img
+                    <MarketingImage
                       className="adam-doctors__image"
                       src={image}
                       alt={doctorPortraitAlt(doctor.name, doctor.specialtyLabel)}
                       width={320}
                       height={280}
-                      loading="lazy"
+                      loading={index === 0 ? "eager" : "lazy"}
                       decoding="async"
                     />
                     <span className="adam-doctors__rating">
@@ -306,3 +307,5 @@ export default function DoctorsDirectorySection({ content }: { content: Content 
     </section>
   );
 }
+
+

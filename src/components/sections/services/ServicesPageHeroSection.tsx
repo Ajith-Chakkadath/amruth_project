@@ -1,23 +1,29 @@
 import type { z } from "zod";
 import type { servicesPageHeroDataSchema } from "@/schemas/sections";
-import { theaServicesPageHeroDefaults } from "@/data/thea-services-sections";
+import { adamClinicServicesPageHeroDefaults } from "@/data/adam-clinic-services-sections";
 
 type Content = z.infer<typeof servicesPageHeroDataSchema>;
 
 export default function ServicesPageHeroSection({ content }: { content: Content }) {
-  const badge = content.badge?.trim() || theaServicesPageHeroDefaults.badge;
-  const title = content.title?.trim() || theaServicesPageHeroDefaults.title;
-  const description = content.description?.trim() || theaServicesPageHeroDefaults.description;
+  const badge = content.badge?.trim() || adamClinicServicesPageHeroDefaults.badge;
+  const title = content.title?.trim() || adamClinicServicesPageHeroDefaults.title;
+  const description = content.description?.trim() || adamClinicServicesPageHeroDefaults.description;
 
   return (
-    <section className="thea-services-hero thea-services-hero--centered">
-      <div className="thea-services-hero__shell">
-        <div className="thea-services-hero__inner thea-services-hero__inner--centered">
-          <p className="thea-services-hero__badge">{badge}</p>
-          <h1 className="thea-services-hero__title">{title}</h1>
-          <p className="thea-services-hero__description">{description}</p>
+    <section className="adam-clinic-services-hero adam-clinic-services-hero--centered">
+      <div className="adam-clinic-services-hero__shell">
+        <div className="adam-clinic-services-hero__inner adam-clinic-services-hero__inner--centered">
+          <p className="adam-clinic-services-hero__badge">{badge}</p>
+          <h1 className="adam-clinic-services-hero__title">{title}</h1>
+          <p className="adam-clinic-services-hero__description">{description}</p>
         </div>
       </div>
     </section>
   );
 }
+
+
+
+
+
+

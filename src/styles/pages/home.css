@@ -1,0 +1,1906 @@
+/* -------------------------------------------------------------------------- */
+/* Adam Clinic — hero section (reference layout)                         */
+/* -------------------------------------------------------------------------- */
+
+.adam-clinic-site .adam-clinic-hero {
+  --adam-clinic-blue: #2563eb;
+  --adam-clinic-text: #6b7280;
+  --adam-clinic-heading: #111827;
+  --adam-clinic-bg: #F6F7F8;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: clamp(48px, 5vw, 72px) 0 clamp(56px, 7vw, 88px);
+  background: #F6F7F8 !important;
+  background-image: none !important;
+  overflow: visible;
+}
+
+.adam-clinic-site .adam-clinic-hero__shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 5vw, 64px);
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.adam-clinic-site .adam-clinic-hero__badge-icon {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  max-width: 13px;
+  max-height: 13px;
+  display: block;
+}
+
+.adam-clinic-site .adam-clinic-hero__inner {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 56px);
+  width: 100%;
+  overflow: visible;
+}
+
+.adam-clinic-site .adam-clinic-hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+  min-width: 0;
+}
+
+.adam-clinic-site .adam-clinic-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 clamp(20px, 2.5vw, 28px);
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--adam-clinic-blue);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.2;
+}
+
+.adam-clinic-site .adam-clinic-services__icon-svg {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.adam-clinic-site .adam-clinic-hero__illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+
+.adam-clinic-site .adam-clinic-hero__title {
+  margin: 0 0 clamp(18px, 2.2vw, 24px);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--adam-clinic-heading);
+}
+
+.adam-clinic-site .adam-clinic-hero__title-line,
+.adam-clinic-site .adam-clinic-hero__title-accent {
+  display: block;
+}
+
+.adam-clinic-site .adam-clinic-hero__title-accent {
+  color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-hero__description {
+  margin: 0;
+  max-width: 32rem;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.05vw, 17px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--adam-clinic-text);
+}
+
+.adam-clinic-site .adam-clinic-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(24px, 3vw, 32px);
+}
+
+.adam-clinic-site .adam-clinic-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.adam-clinic-site .adam-clinic-hero__btn:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+.adam-clinic-site .adam-clinic-hero__btn--primary {
+  background: var(--adam-clinic-blue);
+  color: #ffffff;
+  border: 1px solid var(--adam-clinic-blue);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+
+.adam-clinic-site .adam-clinic-hero__btn--primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.34);
+}
+
+.adam-clinic-site .adam-clinic-hero__btn--secondary {
+  background: #ffffff;
+  color: var(--adam-clinic-heading);
+  border: 1px solid #d1d5db;
+  box-shadow: none;
+}
+
+.adam-clinic-site .adam-clinic-hero__btn--secondary:hover {
+  border-color: #9ca3af;
+  background: #fafafa;
+}
+
+.adam-clinic-site .adam-clinic-hero__visual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px) clamp(8px, 1.5vw, 16px) clamp(24px, 3vw, 40px)
+    clamp(32px, 4vw, 48px);
+  overflow: visible;
+}
+
+.adam-clinic-site .adam-clinic-hero__card {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: min(100%, 480px);
+  box-sizing: border-box;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+.adam-clinic-site .adam-clinic-hero__card-surface {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e5e7eb;
+  box-shadow:
+    0 0 0 1px rgba(230, 244, 255, 0.5),
+    0 12px 28px rgba(186, 230, 253, 0.08),
+    0 0 36px 6px rgba(219, 234, 254, 0.22);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.adam-clinic-site .adam-clinic-hero__illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.adam-clinic-site .adam-clinic-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 20px;
+  filter: none;
+  box-shadow:
+    0 0 0 1px rgba(230, 244, 255, 0.5),
+    0 12px 28px rgba(186, 230, 253, 0.08),
+    0 0 36px 6px rgba(219, 234, 254, 0.22);
+}
+
+.adam-clinic-site .adam-clinic-hero__features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(20px, 2.5vw, 28px);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-icon--blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-icon--red {
+  background: #fff1f2;
+  color: #ef4444;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-icon svg {
+  display: block;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.2vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--adam-clinic-heading);
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--adam-clinic-text);
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-link-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-link--blue {
+  color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-link--red {
+  color: #EF4444;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-link--red .adam-clinic-hero__feature-link-icon {
+  color: #f97316;
+}
+
+.adam-clinic-site .adam-clinic-hero__feature-link:hover,
+.adam-clinic-site .adam-clinic-hero__feature-link:focus-visible {
+  opacity: 0.8;
+}
+
+/* Large laptop / desktop — match reference proportions */
+@media (min-width: 1024px) {
+  .adam-clinic-site .adam-clinic-hero__inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(40px, 4vw, 56px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__title {
+    font-size: clamp(3.125rem, 4.8vw, 4.25rem);
+    line-height: 1.06;
+    margin-bottom: clamp(22px, 2.2vw, 30px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__description {
+    font-size: 16px;
+    max-width: 30rem;
+  }
+
+  .adam-clinic-site .adam-clinic-hero__visual {
+    justify-content: flex-end;
+    padding-left: clamp(48px, 5vw, 64px);
+    padding-bottom: clamp(40px, 4vw, 56px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card {
+    width: min(100%, clamp(420px, 44vw, 584px));
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card-surface {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .adam-clinic-site .adam-clinic-hero__shell {
+    padding-inline: clamp(32px, 3vw, 48px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__title {
+    font-size: clamp(3.375rem, 5vw, 4.5rem);
+    line-height: 1.05;
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card {
+    width: min(100%, 584px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card-surface {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 1440px) {
+  .adam-clinic-site .adam-clinic-hero__title {
+    font-size: 4.5rem;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 901px) {
+  .adam-clinic-site .adam-clinic-hero__title {
+    font-size: clamp(2.125rem, 3.2vw, 2.625rem);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card {
+    width: min(100%, clamp(360px, 42vw, 440px));
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card-surface {
+    aspect-ratio: 1 / 1;
+  }
+
+  .adam-clinic-site .adam-clinic-hero__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .adam-clinic-site .adam-clinic-hero__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 5vw, 40px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__copy {
+    order: 1;
+    max-width: none;
+  }
+
+  .adam-clinic-site .adam-clinic-hero__visual {
+    order: 2;
+    justify-content: center;
+    padding: 0 clamp(16px, 4vw, 24px) clamp(28px, 5vw, 40px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card {
+    width: min(100%, clamp(300px, 88vw, 400px));
+    margin-inline: auto;
+  }
+
+  .adam-clinic-site .adam-clinic-hero__card-surface {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    max-height: none;
+  }
+
+  .adam-clinic-site .adam-clinic-hero__features {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-clinic-hero__shell {
+    gap: clamp(32px, 5vw, 48px);
+  }
+
+  .adam-clinic-site .adam-clinic-hero {
+    padding-bottom: clamp(48px, 6vw, 72px);
+  }
+}
+
+@media (max-width: 600px) {
+  .adam-clinic-site .adam-specialists__card {
+  padding: clamp(16px, 2vw, 20px);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  text-align: left;
+  }
+}
+
+.adam-clinic-site .adam-specialists__media {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #e5e7eb;
+}
+
+.adam-clinic-site .adam-specialists__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.adam-clinic-site .adam-specialists__name {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-weight: 700;
+  color: var(--adam-heading);
+}
+
+.adam-clinic-site .adam-specialists__specialty {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--adam-blue);
+}
+
+.adam-clinic-site .adam-why {
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: #EBF1F6;
+}
+
+.adam-clinic-site .adam-why__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.adam-clinic-site .adam-why__title {
+  margin: 0 0 clamp(16px, 2vw, 20px);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--adam-heading);
+}
+
+.adam-clinic-site .adam-why__description {
+  margin: 0 0 clamp(28px, 3.5vw, 36px);
+  max-width: 34rem;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.05vw, 17px);
+  line-height: 1.7;
+  color: var(--adam-text);
+}
+
+.adam-clinic-site .adam-why__features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px) clamp(20px, 3vw, 32px);
+}
+
+.adam-clinic-site .adam-why__feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.adam-clinic-site .adam-why__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.adam-clinic-site .adam-why__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.adam-clinic-site .adam-why__feature-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--adam-heading);
+}
+
+.adam-clinic-site .adam-why__figure {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+  aspect-ratio: 4 / 3;
+}
+
+.adam-clinic-site .adam-why__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .adam-clinic-site .adam-specialists__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adam-clinic-site .adam-testimonials__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .adam-clinic-site .adam-expertise__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .adam-clinic-site .adam-specialists__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .adam-clinic-site .adam-why__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-why__media {
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .adam-clinic-site .adam-testimonials__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .adam-clinic-site .adam-expertise__grid,
+  .adam-clinic-site .adam-specialists__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-why__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Adam Clinic — Testimonials section                                           */
+/* -------------------------------------------------------------------------- */
+
+.adam-clinic-site .adam-testimonials {
+  --adam-testimonial-navy: #0f172a;
+  --adam-testimonial-card: #1e293b;
+  --adam-testimonial-blue: #3b82f6;
+  padding: clamp(56px, 7vw, 88px) 0;
+  background: var(--adam-testimonial-navy);
+}
+
+.adam-clinic-site .adam-testimonials__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-testimonials__header {
+  text-align: center;
+  margin-bottom: clamp(36px, 4.5vw, 48px);
+}
+
+.adam-clinic-site .adam-testimonials__eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--adam-testimonial-blue);
+}
+
+.adam-clinic-site .adam-testimonials__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.adam-clinic-site .adam-testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 28px);
+}
+
+.adam-clinic-site .adam-testimonials__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(24px, 3vw, 32px);
+  border-radius: 16px;
+  background: var(--adam-testimonial-card);
+}
+
+.adam-clinic-site .adam-testimonials__stars {
+  display: flex;
+  gap: 4px;
+}
+
+.adam-clinic-site .adam-testimonials__star {
+  color: #fbbf24;
+}
+
+.adam-clinic-site .adam-testimonials__star--empty {
+  color: rgba(251, 191, 36, 0.25);
+}
+
+.adam-clinic-site .adam-testimonials__quote {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1.65;
+  color: #f1f5f9;
+}
+
+.adam-clinic-site .adam-testimonials__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.adam-clinic-site .adam-testimonials__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.adam-clinic-site .adam-testimonials__name {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  font-style: normal;
+  color: #ffffff;
+}
+
+.adam-clinic-site .adam-testimonials__role {
+  margin: 4px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+@media (max-width: 1024px) {
+  .adam-clinic-site .adam-testimonials__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Adam Clinic — Product categories section                                            */
+/* -------------------------------------------------------------------------- */
+
+.adam-clinic-site .adam-clinic-products {
+  --adam-clinic-blue: #005691;
+  --adam-clinic-bg: #f8f9fb;
+  padding: clamp(56px, 7vw, 88px) 0 clamp(64px, 8vw, 96px);
+  background: #F3F4F6;
+}
+
+.adam-clinic-site .adam-clinic-products__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-clinic-products__title {
+  margin: 0 0 clamp(32px, 4vw, 48px);
+  font-family: "Montserrat", var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-products__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.adam-clinic-site .adam-clinic-products__col {
+  min-height: 0;
+}
+
+.adam-clinic-site .adam-clinic-products__col--tall {
+  display: flex;
+  flex-direction: column;
+}
+
+.adam-clinic-site .adam-clinic-products__col--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+}
+
+.adam-clinic-site .adam-clinic-products__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+.adam-clinic-site .adam-clinic-products__card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  min-height: 180px;
+}
+
+.adam-clinic-site .adam-clinic-products__col--tall .adam-clinic-products__card {
+  height: 100%;
+  min-height: 480px;
+}
+
+.adam-clinic-site .adam-clinic-products__card--wide {
+  min-height: 220px;
+  flex: 1;
+}
+
+.adam-clinic-site .adam-clinic-products__card--small {
+  min-height: 200px;
+  height: 100%;
+}
+
+.adam-clinic-site .adam-clinic-products__card--pharma {
+  background: linear-gradient(145deg, #1a3a5c 0%, #0d2840 100%);
+}
+
+.adam-clinic-site .adam-clinic-products__card--equipment {
+  background: linear-gradient(135deg, #2a9a8e 0%, #1a6b8a 100%);
+}
+
+.adam-clinic-site .adam-clinic-products__card--surgical {
+  background: linear-gradient(145deg, #1a3040 0%, #0a1820 100%);
+}
+
+.adam-clinic-site .adam-clinic-products__card--consumables {
+  background: linear-gradient(145deg, #c4a882 0%, #a88868 100%);
+}
+
+.adam-clinic-site .adam-clinic-products__card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.adam-clinic-site .adam-clinic-products__card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+}
+
+.adam-clinic-site .adam-clinic-products__card-title {
+  margin: 0;
+  font-family: "Montserrat", var(--font-display);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.adam-clinic-site .adam-clinic-products__card-desc {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 36ch;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .adam-clinic-site .adam-clinic-products__col {
+    min-height: clamp(560px, 62vh, 720px);
+  }
+
+  .adam-clinic-site .adam-clinic-products__col--tall .adam-clinic-products__card {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .adam-clinic-site .adam-clinic-products__card--wide {
+    flex: 1 1 0;
+    min-height: 200px;
+  }
+
+  .adam-clinic-site .adam-clinic-products__row {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .adam-clinic-site .adam-clinic-products__card--small {
+    min-height: 0;
+    height: 100%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .adam-clinic-site .adam-clinic-products__col {
+    min-height: 800px;
+  }
+
+  .adam-clinic-site .adam-clinic-products__col--tall .adam-clinic-products__card {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: 100%;
+  }
+
+  .adam-clinic-site .adam-clinic-products__card--wide {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .adam-clinic-site .adam-clinic-products__row {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .adam-clinic-site .adam-clinic-products__card--small {
+    min-height: 0;
+    height: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .adam-clinic-site .adam-clinic-products__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-clinic-products__col {
+    min-height: 0;
+  }
+
+  .adam-clinic-site .adam-clinic-products__col--tall {
+    display: block;
+  }
+
+  .adam-clinic-site .adam-clinic-products__col--tall .adam-clinic-products__card {
+    min-height: 360px;
+    height: auto;
+  }
+
+  .adam-clinic-site .adam-clinic-products__card--wide {
+    flex: none;
+    min-height: 220px;
+  }
+
+  .adam-clinic-site .adam-clinic-products__row {
+    flex: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .adam-clinic-site .adam-clinic-products__row {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-clinic-products__col--tall .adam-clinic-products__card {
+    min-height: 300px;
+  }
+
+  .adam-clinic-site .adam-clinic-products__card--wide,
+  .adam-clinic-site .adam-clinic-products__card--small {
+    min-height: 180px;
+    height: auto;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Adam Clinic — Trusted by institutions                                               */
+/* -------------------------------------------------------------------------- */
+
+.adam-clinic-site .adam-clinic-trusted {
+  --adam-clinic-blue: #005691;
+  --adam-clinic-muted: #8b939e;
+  padding: clamp(48px, 6vw, 72px) 0;
+  background: #ffffff;
+}
+
+.adam-clinic-site .adam-clinic-trusted__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.adam-clinic-site .adam-clinic-trusted__title {
+  margin: 0 0 clamp(36px, 5vw, 52px);
+  font-family: "Montserrat", var(--font-display);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-trusted__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 48px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.adam-clinic-site .adam-clinic-trusted__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 100px;
+  flex: 0 1 120px;
+}
+
+.adam-clinic-site .adam-clinic-trusted__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--adam-clinic-muted);
+}
+
+.adam-clinic-site .adam-clinic-trusted__icon {
+  width: 36px;
+  height: 36px;
+}
+
+.adam-clinic-site .adam-clinic-trusted__label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--adam-clinic-muted);
+}
+
+@media (max-width: 600px) {
+  .adam-clinic-site .adam-clinic-trusted__grid {
+    gap: 28px 20px;
+  }
+
+  .adam-clinic-site .adam-clinic-trusted__item {
+    flex: 0 1 calc(50% - 20px);
+    min-width: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Adam Clinic — Quick inquiry                                                         */
+/* -------------------------------------------------------------------------- */
+
+.adam-clinic-site .adam-clinic-inquiry {
+  --adam-clinic-blue: #005691;
+  --adam-clinic-text: #414750;
+  --adam-clinic-muted: #8b939e;
+  --adam-clinic-green: #1a8f5c;
+  --adam-clinic-bg: #f8f9fb;
+  padding: clamp(48px, 6vw, 72px) 0 clamp(56px, 7vw, 88px);
+  background: #F8F9FB;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 56px);
+  padding: clamp(32px, 4vw, 48px);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+}
+
+.adam-clinic-site .adam-clinic-inquiry__title {
+  margin: 0 0 16px;
+  font-family: "Montserrat", var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-inquiry__description {
+  margin: 0 0 28px;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1vw, 15px);
+  line-height: 1.7;
+  color: var(--adam-clinic-text);
+  max-width: 38ch;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__contact {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__contact-icon {
+  display: inline-flex;
+  color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-inquiry__contact-icon-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__contact-value {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--adam-clinic-text);
+  text-decoration: none;
+}
+
+.adam-clinic-site a.adam-clinic-inquiry__contact-value:hover,
+.adam-clinic-site a.adam-clinic-inquiry__contact-value:focus-visible {
+  color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-inquiry__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__input,
+.adam-clinic-site .adam-clinic-inquiry__select {
+  width: 100%;
+  padding: 8px 0 10px;
+  border: none;
+  border-bottom: 1px solid #d1d5db;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--adam-clinic-text);
+  outline: none;
+  transition: border-color 160ms ease;
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__input:focus,
+.adam-clinic-site .adam-clinic-inquiry__select:focus {
+  border-bottom-color: var(--adam-clinic-blue);
+}
+
+.adam-clinic-site .adam-clinic-inquiry__input::placeholder,
+.adam-clinic-site .adam-clinic-inquiry__textarea::placeholder {
+  color: #b0b8c4;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__select-wrap {
+  position: relative;
+  display: block;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 24px;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--adam-clinic-muted);
+  border-bottom: 2px solid var(--adam-clinic-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__submit {
+  margin-top: 8px;
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #3DBE8B;
+  font-family: "Montserrat", var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__submit:hover:not(:disabled),
+.adam-clinic-site .adam-clinic-inquiry__submit:focus-visible:not(:disabled) {
+  background: #157a4f;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__feedback {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.adam-clinic-site .adam-clinic-inquiry__feedback--ok {
+  color: var(--adam-clinic-green);
+}
+
+.adam-clinic-site .adam-clinic-inquiry__feedback--err {
+  color: #c53030;
+}
+
+@media (max-width: 900px) {
+  .adam-clinic-site .adam-clinic-inquiry__card {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .adam-clinic-site .adam-clinic-inquiry__description {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .adam-clinic-site .adam-clinic-inquiry__form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-clinic-inquiry__card {
+    padding: 24px 20px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Adam Clinic — Why choose section                                                    */
+/* -------------------------------------------------------------------------- */
+
+.adam-clinic-site .adam-clinic-why {
+  --adam-clinic-why-blue: #004a8c;
+  --adam-clinic-why-teal: #26c6da;
+  --adam-clinic-why-muted: #b0c4de;
+  padding: clamp(48px, 6vw, 72px) 0 clamp(56px, 7vw, 88px);
+  background: #f8f9fb;
+}
+
+.adam-clinic-site .adam-clinic-why__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 4vw, 48px);
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-clinic-why__panel {
+  position: relative;
+  overflow: visible;
+  border-radius: clamp(20px, 2.5vw, 28px);
+  background: var(--adam-clinic-why-blue);
+  padding: clamp(40px, 5vw, 64px);
+}
+
+.adam-clinic-site .adam-clinic-why__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.adam-clinic-site .adam-clinic-why__copy {
+  min-width: 0;
+}
+
+.adam-clinic-site .adam-clinic-why__title {
+  margin: 0 0 clamp(32px, 4vw, 48px);
+  font-family: "Montserrat", var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  max-width: 20ch;
+}
+
+.adam-clinic-site .adam-clinic-why__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 32px);
+}
+
+.adam-clinic-site .adam-clinic-why__item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+}
+
+.adam-clinic-site .adam-clinic-why__item-body {
+  min-width: 0;
+}
+
+.adam-clinic-site .adam-clinic-why__icon-wrap {
+  display: inline-flex;
+  align-items: flex-start;
+  padding-top: 1px;
+  color: var(--adam-clinic-why-teal);
+}
+
+.adam-clinic-site .adam-clinic-why__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.adam-clinic-site .adam-clinic-why__item-title {
+  margin: 0 0 6px;
+  font-family: "Montserrat", var(--font-display);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.adam-clinic-site .adam-clinic-why__item-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--adam-clinic-why-muted);
+  max-width: 42ch;
+}
+
+.adam-clinic-site .adam-clinic-why__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: visible;
+}
+
+.adam-clinic-site .adam-clinic-why__visual {
+  position: relative;
+  width: min(100%, 480px);
+  margin-left: auto;
+  overflow: visible;
+}
+
+/* Decorative accent — bottom-left, extends to corner behind photo */
+.adam-clinic-site .adam-clinic-why__frame {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 237px;
+  height: 271px;
+  border-radius: 32px;
+  /* border: 2px solid rgba(255, 255, 255, 0.24); */
+  background: rgba(130, 190, 230, 0.22);
+  transform: translate(-20%, 14%);
+  pointer-events: none;
+}
+
+.adam-clinic-site .adam-clinic-why__figure {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(20px, 2.5vw, 28px);
+  overflow: hidden;
+}
+
+.adam-clinic-site .adam-clinic-why__image,
+.adam-clinic-site .adam-clinic-why__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.adam-clinic-site .adam-clinic-why__placeholder {
+  background: linear-gradient(160deg, #5a9fd4 0%, #3d7fb0 100%);
+}
+
+/* Desktop / large laptop */
+@media (min-width: 1025px) {
+  .adam-clinic-site .adam-clinic-why__inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(40px, 4vw, 56px);
+  }
+
+  .adam-clinic-site .adam-clinic-why__item-text {
+    max-width: 38ch;
+  }
+}
+
+@media (min-width: 1280px) {
+  .adam-clinic-site .adam-clinic-why__panel {
+    padding: 64px;
+  }
+
+  .adam-clinic-site .adam-clinic-why__inner {
+    gap: 56px;
+  }
+
+  .adam-clinic-site .adam-clinic-why__title {
+    font-size: 2.25rem;
+    margin-bottom: 48px;
+    max-width: 18ch;
+  }
+
+  .adam-clinic-site .adam-clinic-why__visual {
+    width: min(100%, 520px);
+    max-width: 520px;
+  }
+
+  .adam-clinic-site .adam-clinic-why__figure {
+    border-radius: 28px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .adam-clinic-site .adam-clinic-why__frame {
+    width: 237px;
+    height: 271px;
+    transform: translate(-30px, 28px);
+  }
+}
+
+@media (min-width: 1440px) {
+  .adam-clinic-site .adam-clinic-why__shell {
+    padding-inline: clamp(32px, 3vw, 48px);
+  }
+
+  .adam-clinic-site .adam-clinic-why__visual {
+    width: min(100%, 560px);
+    max-width: 560px;
+  }
+}
+
+/* Tablet / mobile — stack copy above image */
+@media (max-width: 1024px) {
+  .adam-clinic-site .adam-clinic-why {
+    padding: clamp(40px, 5vw, 56px) 0 clamp(48px, 6vw, 72px);
+  }
+
+  .adam-clinic-site .adam-clinic-why__shell {
+    padding-inline: clamp(20px, 4vw, 32px);
+  }
+
+  .adam-clinic-site .adam-clinic-why__panel {
+    overflow: hidden;
+    padding: clamp(32px, 4.5vw, 48px);
+  }
+
+  .adam-clinic-site .adam-clinic-why__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(28px, 4vw, 40px);
+  }
+
+  .adam-clinic-site .adam-clinic-why__title {
+    max-width: none;
+    margin-bottom: clamp(24px, 3.5vw, 36px);
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+  }
+
+  .adam-clinic-site .adam-clinic-why__item-text {
+    max-width: none;
+  }
+
+  .adam-clinic-site .adam-clinic-why__media {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .adam-clinic-site .adam-clinic-why__visual {
+    width: min(100%, 440px);
+    margin-inline: auto;
+    margin-left: auto;
+  }
+
+  .adam-clinic-site .adam-clinic-why__frame {
+    width: min(220px, 50vw);
+    height: min(252px, calc(50vw * (271 / 237)));
+    transform: translate(-14%, 10%);
+  }
+}
+
+@media (max-width: 640px) {
+  .adam-clinic-site .adam-clinic-why__panel {
+    padding: clamp(28px, 5vw, 36px) clamp(20px, 4vw, 28px);
+    border-radius: 20px;
+  }
+
+  .adam-clinic-site .adam-clinic-why__title {
+    font-size: clamp(1.375rem, 6vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .adam-clinic-site .adam-clinic-why__list {
+    gap: clamp(18px, 4vw, 24px);
+  }
+
+  .adam-clinic-site .adam-clinic-why__item {
+    column-gap: 14px;
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  .adam-clinic-site .adam-clinic-why__icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .adam-clinic-site .adam-clinic-why__item-title {
+    font-size: clamp(0.9375rem, 3.8vw, 1.0625rem);
+  }
+
+  .adam-clinic-site .adam-clinic-why__item-text {
+    font-size: clamp(0.8125rem, 3.2vw, 0.9375rem);
+    line-height: 1.6;
+  }
+
+  .adam-clinic-site .adam-clinic-why__visual {
+    width: 100%;
+  }
+
+  .adam-clinic-site .adam-clinic-why__figure {
+    border-radius: 20px;
+    aspect-ratio: 5 / 6;
+    width: 100%;
+    max-width: min(100%, 400px);
+    margin-inline: auto;
+  }
+
+  .adam-clinic-site .adam-clinic-why__frame {
+    width: min(200px, 48vw);
+    height: min(228px, calc(48vw * (271 / 237)));
+    border-radius: 24px;
+    transform: translate(-12%, 8%);
+  }
+}
+
+@media (max-width: 400px) {
+  .adam-clinic-site .adam-clinic-why__shell {
+    padding-inline: 16px;
+  }
+
+  .adam-clinic-site .adam-clinic-why__panel {
+    padding: 24px 18px;
+  }
+
+  .adam-clinic-site .adam-clinic-why__frame {
+    width: min(168px, 44vw);
+    height: min(192px, calc(44vw * (271 / 237)));
+    border-radius: 20px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Adam Clinic — reference homepage sections                                  */
+/* -------------------------------------------------------------------------- */
+
+.adam-clinic-site .adam-expertise {
+  padding: clamp(48px, 6vw, 72px) 0 clamp(56px, 7vw, 84px);
+  background: #f6f7f8;
+}
+
+.adam-clinic-site .adam-expertise__shell,
+.adam-clinic-site .adam-specialists__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3vw, 24px);
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-expertise__header {
+  margin: 0 0 clamp(28px, 4vw, 38px);
+  text-align: center;
+}
+
+.adam-clinic-site .adam-expertise__eyebrow,
+.adam-clinic-site .adam-specialists__eyebrow,
+.adam-clinic-site .adam-why__eyebrow {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1683e8;
+}
+
+.adam-clinic-site .adam-expertise__title,
+.adam-clinic-site .adam-specialists__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+
+.adam-clinic-site .adam-expertise__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 26px);
+}
+
+.adam-clinic-site .adam-expertise__card {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+}
+
+.adam-clinic-site .adam-expertise__media {
+  aspect-ratio: 1.78 / 1;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.adam-clinic-site .adam-expertise__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.adam-clinic-site .adam-expertise__body {
+  min-height: 142px;
+  padding: 16px 16px 18px;
+}
+
+.adam-clinic-site .adam-expertise__card-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #111827;
+}
+
+.adam-clinic-site .adam-expertise__card-text {
+  margin: 0;
+  min-height: 42px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.adam-clinic-site .adam-expertise__link,
+.adam-clinic-site .adam-specialists__view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: #1683e8;
+  text-decoration: none;
+}
+
+.adam-clinic-site .adam-specialists {
+  padding: clamp(52px, 7vw, 82px) 0 clamp(58px, 7vw, 84px);
+  background: #f6f7f8;
+}
+
+.adam-clinic-site .adam-specialists__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 38px);
+}
+
+.adam-clinic-site .adam-specialists__view-all {
+  margin: 0 0 3px;
+  white-space: nowrap;
+}
+
+.adam-clinic-site .adam-specialists__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.adam-clinic-site .adam-specialists__card {
+  padding: 10px 10px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.05);
+}
+
+.adam-clinic-site .adam-specialists__media {
+  margin-bottom: 12px;
+  border-radius: 8px;
+  aspect-ratio: 1 / 1.08;
+}
+
+.adam-clinic-site .adam-specialists__name {
+  margin: 0 0 3px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.adam-clinic-site .adam-specialists__specialty {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.adam-clinic-site .adam-why {
+  padding: clamp(56px, 8vw, 92px) 0;
+  background: #edf4f9;
+}
+
+.adam-clinic-site .adam-why__shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3vw, 24px);
+  box-sizing: border-box;
+}
+
+.adam-clinic-site .adam-why__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr);
+  gap: clamp(36px, 7vw, 92px);
+  align-items: center;
+}
+
+.adam-clinic-site .adam-why__copy {
+  max-width: 560px;
+}
+
+.adam-clinic-site .adam-why__title {
+  margin: 0 0 18px;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+
+.adam-clinic-site .adam-why__description {
+  margin: 0 0 28px;
+  max-width: 54ch;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.65;
+  color: #64748b;
+}
+
+.adam-clinic-site .adam-why__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adam-clinic-site .adam-why__feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adam-clinic-site .adam-why__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1683e8;
+}
+
+.adam-clinic-site .adam-why__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.adam-clinic-site .adam-why__feature-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.adam-clinic-site .adam-why__media {
+  min-width: 0;
+}
+
+.adam-clinic-site .adam-why__figure {
+  margin: 0;
+  aspect-ratio: 1.35 / 1;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+}
+
+.adam-clinic-site .adam-why__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .adam-clinic-site .adam-why__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-why__copy {
+    max-width: none;
+  }
+
+  .adam-clinic-site .adam-why__figure {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 600px) {
+  .adam-clinic-site .adam-expertise__grid,
+  .adam-clinic-site .adam-specialists__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adam-clinic-site .adam-specialists__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .adam-clinic-site .adam-why__features {
+    grid-template-columns: 1fr;
+  }
+}

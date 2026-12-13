@@ -87,7 +87,7 @@ export default function SiteFooter({
   const contactColumn = normalizedColumns.find(isContactColumn);
 
   return (
-    <footer className="site-footer site-footer--thea site-footer--adam">
+    <footer className="site-footer site-footer--adam-clinic site-footer--adam">
       <div className="site-footer__inner">
         <div className="site-footer__grid">
           <div className="site-footer__brand-col">
@@ -176,3 +176,5 @@ export default function SiteFooter({
     </footer>
   );
 }
+
+
