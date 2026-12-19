@@ -1,0 +1,67 @@
+name: MEETNEX Backend CI/CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    timeout-minutes: 15
+
+    env:
+      APP_DIR: /var/www/meetnex
+      PM2_APP: meetnex-backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+
+      - name: Ensure app directory exists
+        run: |
+          sudo mkdir -p "$APP_DIR"
+          sudo chown -R $(whoami):$(whoami) "$APP_DIR"
+
+      # 🔥 IMPORTANT: DO NOT DELETE SERVER FILES
+      - name: Sync code (safe)
+        run: |
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.env' \
+            --exclude='node_modules' \
+            --exclude='ecosystem.config.js' \
+            . "$APP_DIR/"
+
+      # 🔥 Install only if needed (fast deploy)
+      - name: Install dependencies (if missing)
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          if [ ! -d "node_modules" ]; then
+            npm ci --no-audit --no-fund
+          else
+            echo "Skipping install (node_modules exists)"
+          fi
+
+      # 🔥 Restart PM2 safely (no delete)
+      - name: Restart PM2 app
+        working-directory: ${{ env.APP_DIR }}
+        run: |
+          pm2 describe "$PM2_APP" >/dev/null 2>&1 \
+            && pm2 restart "$PM2_APP" --update-env \
+            || pm2 start ecosystem.config.js
+
+          pm2 save
+
+      # 🔍 Health check
+      # - name: Verify backend
+      #   run: |
+      #     for i in {1..5}; do
+      #       curl -fsS http://127.0.0.1:8080/ && exit 0 || sleep 2
+      #     done
+      #     echo "❌ Backend failed"
+      #     exit 1

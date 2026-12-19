@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <title>Payment Test UI</title>
+
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: 40px auto; }
+    input, button { width: 100%; padding: 10px; margin-bottom: 10px; }
+    button { background: #3399cc; color: #fff; border: none; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 10px; }
+  </style>
+</head>
+
+<body>
+
+<h2>Event Registration + Payment</h2>
+
+<!-- TOKEN -->
+<input id="token" placeholder="JWT Token">
+
+<!-- REGISTRATION -->
+<h3>Registration</h3>
+<input id="eventId" placeholder="Event ID">
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+<input id="place" placeholder="Place">
+<input id="tier" placeholder="Ticket Tier (VIP / GENERAL)">
+<label>
+  <input type="checkbox" id="rememberMe"> Remember Me
+</label>
+
+<button onclick="register()">Register</button>
+<pre id="regResult"></pre>
+
+<!-- PAYMENT INFO -->
+<h3>Payment Info</h3>
+<input id="regIdDisplay" placeholder="Registration ID" readonly>
+<button onclick="loadPaymentInfo()">Get Payment Info</button>
+<pre id="payInfoResult"></pre>
+
+<!-- COUPON -->
+<h3>Coupon</h3>
+<input id="couponCode" placeholder="Coupon Code">
+<button onclick="applyCoupon()">Apply Coupon</button>
+
+<!-- PAYMENT -->
+<h3>Pay</h3>
+<input id="amount" placeholder="Amount" readonly>
+<button onclick="createOrder()">Pay with Razorpay</button>
+<pre id="orderResult"></pre>
+
+<!-- VERIFY -->
+<h3>Verify Payment</h3>
+<input id="orderId" placeholder="Order ID">
+<input id="paymentId" placeholder="Payment ID">
+<input id="signature" placeholder="Signature">
+<button onclick="verify()">Verify</button>
+<pre id="verifyResult"></pre>
+
+<script>
+const BASE_URL = "http://localhost:8080";
+
+let registrationId = "";
+let appliedCoupon = null;
+
+const getToken = () => document.getElementById("token").value.trim();
+
+function show(id, data) {
+  document.getElementById(id).innerText = JSON.stringify(data, null, 2);
+}
+
+// ✅ REGISTER (FIXED)
+async function register() {
+  const eventId = document.getElementById("eventId").value.trim();
+
+  const payload = {
+    name: document.getElementById("name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    place: document.getElementById("place").value.trim(),
+    rememberMe: document.getElementById("rememberMe").checked,
+    ticketTier: document.getElementById("tier").value.trim()
+  };
+
+  console.log("REGISTER PAYLOAD:", payload);
+
+  if (!eventId) {
+    alert("Event ID required");
+    return;
+  }
+
+  if (!payload.name || !payload.email) {
+    alert("Name & Email required");
+    return;
+  }
+
+  try {
+    const res = await fetch(`${BASE_URL}/api/user/registrations/${eventId}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${getToken()}`
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await res.json();
+    show("regResult", data);
+
+    if (data.success) {
+      registrationId = data.data.registrationId;
+      document.getElementById("regIdDisplay").value = registrationId;
+      alert("✅ Registered successfully");
+    } else {
+      alert(data.message);
+    }
+
+  } catch (err) {
+    console.error(err);
+    alert("Registration failed");
+  }
+}
+
+// PAYMENT INFO
+async function loadPaymentInfo() {
+  const res = await fetch(`${BASE_URL}/api/user/payments/info/${registrationId}`, {
+    headers: { "Authorization": `Bearer ${getToken()}` }
+  });
+
+  const data = await res.json();
+  show("payInfoResult", data);
+
+  if (data.success) {
+    document.getElementById("amount").value =
+      data.data.priceBreakdown.totalAmount;
+  }
+}
+
+// APPLY COUPON
+async function applyCoupon() {
+  const res = await fetch(`${BASE_URL}/api/user/payments/apply-coupon`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${getToken()}`
+    },
+    body: JSON.stringify({
+      registrationId,
+      couponCode: document.getElementById("couponCode").value.trim()
+    })
+  });
+
+  const data = await res.json();
+  show("payInfoResult", data);
+
+  if (data.success) {
+    appliedCoupon = data.data.couponCode;
+    document.getElementById("amount").value =
+      data.data.priceBreakdown.totalAmount;
+  }
+}
+
+// CREATE ORDER
+async function createOrder() {
+  const body = { registrationId };
+  if (appliedCoupon) body.couponCode = appliedCoupon;
+
+  const res = await fetch(`${BASE_URL}/api/user/payments/create-order`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${getToken()}`
+    },
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json();
+  show("orderResult", data);
+
+  if (data.success) {
+    const options = {
+      key: data.data.keyId,
+      amount: data.data.amount,
+      currency: data.data.currency,
+      order_id: data.data.orderId,
+
+      name: "Event Payment",
+      description: "Ticket Payment",
+
+      handler: function (response) {
+        document.getElementById("orderId").value =
+          response.razorpay_order_id;
+        document.getElementById("paymentId").value =
+          response.razorpay_payment_id;
+        document.getElementById("signature").value =
+          response.razorpay_signature;
+
+        alert("✅ Payment successful. Now verify.");
+      },
+
+      theme: { color: "#3399cc" }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.open();
+  }
+}
+
+// VERIFY
+async function verify() {
+  const res = await fetch(`${BASE_URL}/api/user/payments/verify`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${getToken()}`
+    },
+    body: JSON.stringify({
+      razorPay_order_id: document.getElementById("orderId").value,
+      razorPay_payment_id: document.getElementById("paymentId").value,
+      razorPay_signature: document.getElementById("signature").value,
+      registrationId
+    })
+  });
+
+  const data = await res.json();
+  show("verifyResult", data);
+}
+</script>
+
+</body>
+</html>

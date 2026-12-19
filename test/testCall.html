@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>VideoSDK Call Test</title>
+</head>
+<body>
+
+<h2>Video / Audio Call Test</h2>
+
+<input id="roomId" placeholder="Room ID" /><br><br>
+<input id="token" placeholder="Token" /><br><br>
+
+<select id="callType">
+  <option value="video">Video Call</option>
+  <option value="audio">Audio Call</option>
+</select><br><br>
+
+<button onclick="joinCall()">Join Call</button>
+<button onclick="leaveCall()">Leave Call</button>
+
+<h3>Local Video</h3>
+<video id="localVideo" autoplay muted playsinline width="300"></video>
+
+<h3>Remote Participants</h3>
+<div id="remoteContainer"></div>
+
+<!-- ✅ FIXED SDK (newer working CDN) -->
+<script src="https://cdn.videosdk.live/rtc-js-prebuilt/0.3.30/rtc-js-prebuilt.js"></script>
+<script>
+console.log(window.VideoSDK);
+
+let meeting;
+
+// ---------------- JOIN CALL ----------------
+function joinCall() {
+  const roomId = document.getElementById("roomId").value;
+  const token = document.getElementById("token").value;
+  const callType = document.getElementById("callType").value;
+
+  if (!roomId || !token) {
+    alert("Enter roomId and token");
+    return;
+  }
+
+  if (!window.VideoSDK) {
+    alert("VideoSDK failed to load. Check CDN or internet.");
+    return;
+  }
+
+  // ✅ IMPORTANT FIX
+  VideoSDK.config(token);
+
+  meeting = VideoSDK.initMeeting({
+    meetingId: roomId,
+    name: "User",
+    micEnabled: true,
+    webcamEnabled: callType === "video",
+  });
+
+  meeting.join();
+
+  // ---------------- LOCAL USER ----------------
+  meeting.on("meeting-joined", () => {
+    console.log("Joined meeting");
+
+    const localParticipant = meeting.localParticipant;
+
+    localParticipant.on("stream-enabled", (stream) => {
+      if (stream.kind === "video") {
+        const video = document.getElementById("localVideo");
+        video.srcObject = new MediaStream([stream.track]);
+        video.play();
+      }
+
+      if (stream.kind === "audio") {
+        const audio = document.createElement("audio");
+        audio.autoplay = true;
+        audio.srcObject = new MediaStream([stream.track]);
+        document.body.appendChild(audio);
+      }
+    });
+  });
+
+  // ---------------- REMOTE PARTICIPANTS ----------------
+  meeting.on("participant-joined", (participant) => {
+    const div = document.createElement("div");
+    div.id = participant.id;
+
+    const video = document.createElement("video");
+    video.autoplay = true;
+    video.playsInline = true;
+    video.width = 300;
+
+    div.appendChild(video);
+    document.getElementById("remoteContainer").appendChild(div);
+
+    participant.on("stream-enabled", (stream) => {
+      if (stream.kind === "video") {
+        video.srcObject = new MediaStream([stream.track]);
+        video.play();
+      }
+
+      if (stream.kind === "audio") {
+        const audio = document.createElement("audio");
+        audio.autoplay = true;
+        audio.srcObject = new MediaStream([stream.track]);
+        div.appendChild(audio);
+      }
+    });
+  });
+
+  // ---------------- REMOVE PARTICIPANT ----------------
+  meeting.on("participant-left", (participant) => {
+    const el = document.getElementById(participant.id);
+    if (el) el.remove();
+  });
+}
+
+// ---------------- LEAVE CALL ----------------
+function leaveCall() {
+  if (meeting) {
+    meeting.leave();
+    location.reload();
+  }
+}
+</script>
+
+</body>
+</html>
